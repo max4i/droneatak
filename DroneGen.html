@@ -8,7 +8,7 @@
     <style>
         body {
             background-color: #0b0d12;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 50% 30%, #1a202c 0%, transparent 70%),
                 linear-gradient(to bottom, #07080a, #0d1017);
             color: #d1d5db;
@@ -34,13 +34,21 @@
             color: #9ca3af;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.02em;
             transition: all 0.2s ease;
             box-shadow: 0 4px 6px rgba(0,0,0,0.4);
             text-align: center;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 0.7rem;
+            padding: 10px 4px;
+        }
+        @media (min-width: 640px) {
+            .nav-btn { font-size: 0.75rem; }
+        }
+        @media (min-width: 1024px) {
+            .nav-btn { font-size: 0.75rem; }
         }
         .nav-btn:hover {
             border-color: #f59e0b;
@@ -74,7 +82,7 @@
         .corner-tr { top: 0; right: 0; background-image: url('images/naroznik_prawy_gorny.png'); }
         .corner-bl { bottom: 0; left: 0; background-image: url('images/naroznik_lewy_dolny.png'); }
         .corner-br { bottom: 0; right: 0; background-image: url('images/naroznik_prawy_dolny.png'); }
-        
+
         .metal-bar-h, .metal-bar-v {
             position: absolute;
             z-index: 10;
@@ -152,7 +160,6 @@
             font-size: 0.72rem;
         }
 
-        /* Styl ramki grafiki identyczny jak w nadajniku */
         .sim-thumb-card-framed {
             position: relative;
             box-sizing: border-box;
@@ -188,7 +195,6 @@
             border: 1px solid rgba(245, 158, 11, 0.3);
         }
 
-        /* Lightbox z ramką ozdobną jak w nadajniku */
         .lightbox-overlay {
             display: none;
             position: fixed;
@@ -279,15 +285,16 @@
         </section>
 
         <!-- PRZYCISKI NAWIGACYJNE -->
-        <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 w-full" aria-label="Główna nawigacja">
-            <a href="index.html" class="nav-btn py-3 px-1 text-xs rounded">Główna</a>
-            <a href="nadajnik.html" class="nav-btn py-3 px-1 text-xs rounded">Nadajnik</a>
-            <a href="DroneGen.html" class="nav-btn active py-3 px-1 text-xs rounded">DroneGen</a>
-            <a href="symulator.html" class="nav-btn py-3 px-1 text-xs rounded">Symulator</a>
-            <a href="odbiornik.html" class="nav-btn py-3 px-1 text-xs rounded">Odbiornik</a>
-            <a href="pobieranie.html" class="nav-btn py-3 px-1 text-xs rounded">Pobieranie</a>
-            <a href="inne_projekty.html" class="nav-btn py-3 px-1 text-xs rounded">Inne projekty</a>
-            <a href="kontakt.html" class="nav-btn py-3 px-1 text-xs rounded">Kontakt</a>
+        <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2 w-full" aria-label="Główna nawigacja">
+            <a href="index.html" class="nav-btn rounded">Główna</a>
+            <a href="nadajnik.html" class="nav-btn rounded">Nadajnik</a>
+            <a href="DroneGen.html" class="nav-btn active rounded">DroneGen</a>
+            <a href="symulator.html" class="nav-btn rounded">Symulator</a>
+            <a href="odbiornik.html" class="nav-btn rounded">Odbiornik</a>
+            <a href="scanner.html" class="nav-btn rounded">Police drone scanner</a>
+            <a href="pobieranie.html" class="nav-btn rounded">Pobieranie</a>
+            <a href="inne_projekty.html" class="nav-btn rounded">Inne projekty</a>
+            <a href="kontakt.html" class="nav-btn rounded">Kontakt</a>
         </nav>
 
         <!-- OKNO TREŚCI PODSTRONY -->
@@ -303,7 +310,7 @@
                 <div class="metal-bar-v bar-right"></div>
 
                 <div class="frame-content p-4 sm:p-6 flex flex-col">
-                    
+
                     <!-- NAGŁÓWEK NEONOWY -->
                     <div class="w-full pb-4 border-b border-amber-500/20 mb-6">
                         <h1 class="neon-title sm:text-2xl">DroneGen Mx — Taktyczny Konfigurator Nadajnika ODID</h1>
@@ -312,7 +319,7 @@
                         </p>
                     </div>
 
-                    <!-- === DWIE GRAFIKI NA GÓRZE (gen1.jpg i gen2.jpg) WYCENTROWANE I DOPASOWANE DO SZEROKOŚCI OKNA === -->
+                    <!-- === DWIE GRAFIKI NA GÓRZE (gen1.jpg i gen2.jpg) === -->
                     <div class="config-item mb-6">
                         <h2 class="sec-heading">Prezentacja Sprzętowa i Układ Urządzenia</h2>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-2">
@@ -336,22 +343,18 @@
                             </div>
                         </div>
                         <div class="sec-body mt-2">
-                            <p>Urządzenie DroneGen Mx zamknięte jest w obudowie wykonanej w technologii druku 3D, gwarantującej niską masę oraz odporność mechaniczną. W skład zestawu wchodzi wydajna antena typu GP 5/8 o zysku 6 dBi. System dostępny jest w wariancie z wbudowanym modułem GNSS (GPS) oraz w wersji stacjonarnej[cite: 8].</p>
+                            <p>Urządzenie DroneGen Mx zamknięte jest w obudowie wykonanej w technologii druku 3D, gwarantującej niską masę oraz odporność mechaniczną. W skład zestawu wchodzi wydajna antena typu GP 5/8 o zysku 6 dBi. System dostępny jest w wariancie z wbudowanym modułem GNSS (GPS) oraz w wersji stacjonarnej.</p>
                         </div>
                     </div>
 
-                    <!-- ========================================================== -->
                     <!-- SNAP 5: POŁOŻENIE -->
-                    <!-- ========================================================== -->
                     <div class="config-item">
                         <h2 class="sec-heading">snap5 — Położenie bazowe i współrzędne</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <!-- Lewa strona: Opis -->
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> Centrum ugrupowania roju (szerokość i długość geograficzna), odsunięcie stanowiska operatora na wschód w metrach, przesunięcie północne (0–100 m w trybie GPS) oraz źródło pozycji (współrzędne statyczne lub aktywny moduł GNSS/GPS)[cite: 8].</p>
-                                <p><strong>Wpływ na generator:</strong> Definiuje globalną bazę geograficzną, wokół której algorytm rozmieszcza roje dronów. Pozwala na precyzyjne symulowanie punktu startu nalotu w odniesieniu do realnego terenu operacyjnego z dokładnością do pełnych koordynatów z Google Maps[cite: 8].</p>
+                                <p><strong>Co podlega konfiguracji:</strong> Centrum ugrupowania roju (szerokość i długość geograficzna), odsunięcie stanowiska operatora na wschód w metrach, przesunięcie północne (0–100 m w trybie GPS) oraz źródło pozycji (współrzędne statyczne lub aktywny moduł GNSS/GPS).</p>
+                                <p><strong>Wpływ na generator:</strong> Definiuje globalną bazę geograficzną, wokół której algorytm rozmieszcza roje dronów. Pozwala na precyzyjne symulowanie punktu startu nalotu w odniesieniu do realnego terenu operacyjnego z dokładnością do pełnych koordynatów z Google Maps.</p>
                             </div>
-                            <!-- Prawa strona: Grafika z ramką ozdobną -->
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap5.jpg', 'snap5 — Położenie bazowe i współrzędne')">
                                     <div class="metal-corner corner-tl" style="width:20px;height:20px;"></div>
@@ -366,18 +369,14 @@
                         </div>
                     </div>
 
-                    <!-- ========================================================== -->
                     <!-- SNAP 6: WYSOKOŚĆ -->
-                    <!-- ========================================================== -->
                     <div class="config-item">
                         <h2 class="sec-heading">snap6 — Wysokość przelotowa i wahania</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <!-- Lewa strona: Opis -->
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> Wysokość przelotowa roju (w metrach AGL, max 2000 m), wysokość operatora (domyślnie 5 m, max 10 m), wahania wysokości roju (±% max 25%) oraz wahania rozstawu (±% max 25%)[cite: 8].</p>
-                                <p><strong>Wpływ na generator:</strong> Ustala pułap operacyjny formacji nad tłem terenu. Wprowadzenie wahaniowych zakłóceń procentowych sprawia, że pozycje celów w roju nie są statyczne, lecz dynamicznie falują, co uwiarygadnia symulację w systemach rozpoznania i uniemożliwia algorytmom C-UAS łatwe odfiltrowanie sztucznego wzorca[cite: 8].</p>
+                                <p><strong>Co podlega konfiguracji:</strong> Wysokość przelotowa roju (w metrach AGL, max 2000 m), wysokość operatora (domyślnie 5 m, max 10 m), wahania wysokości roju (±% max 25%) oraz wahania rozstawu (±% max 25%).</p>
+                                <p><strong>Wpływ na generator:</strong> Ustala pułap operacyjny formacji nad tłem terenu. Wprowadzenie wahaniowych zakłóceń procentowych sprawia, że pozycje celów w roju nie są statyczne, lecz dynamicznie falują, co uwiarygadnia symulację w systemach rozpoznania i uniemożliwia algorytmom C-UAS łatwe odfiltrowanie sztucznego wzorca.</p>
                             </div>
-                            <!-- Prawa strona: Grafika z ramką ozdobną -->
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap6.jpg', 'snap6 — Wysokość przelotowa i wahania')">
                                     <div class="metal-corner corner-tl" style="width:20px;height:20px;"></div>
@@ -392,18 +391,14 @@
                         </div>
                     </div>
 
-                    <!-- ========================================================== -->
                     <!-- SNAP 7: GEOMETRIA -->
-                    <!-- ========================================================== -->
                     <div class="config-item">
                         <h2 class="sec-heading">snap7 — Geometria szyku i liczebność roju</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <!-- Lewa strona: Opis -->
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> Liczba dronów w roju (1–400 szt.), rozstaw między celami w metrach (max 500 m), kształt formacji (kwadrat, okrąg, chmura, szyk V, random, hex, spiral), kierunek obrotu formacji (0–360°) oraz pole powierzchni (zacienione, wyliczane automatycznie)[cite: 8].</p>
-                                <p><strong>Wpływ na generator:</strong> Określa gęstość ugrupowania i zajmowaną przestrzeń powietrzną w kilometrach kwadratowych. Zmiana geometrii drastycznie wpływa na strukturę rozgłaszanych pakietów Remote ID oraz obciążenie czasowe cyklu obliczeniowego procesora[cite: 8].</p>
+                                <p><strong>Co podlega konfiguracji:</strong> Liczba dronów w roju (1–400 szt.), rozstaw między celami w metrach (max 500 m), kształt formacji (kwadrat, okrąg, chmura, szyk V, random, hex, spiral), kierunek obrotu formacji (0–360°) oraz pole powierzchni (zacienione, wyliczane automatycznie).</p>
+                                <p><strong>Wpływ na generator:</strong> Określa gęstość ugrupowania i zajmowaną przestrzeń powietrzną w kilometrach kwadratowych. Zmiana geometrii drastycznie wpływa na strukturę rozgłaszanych pakietów Remote ID oraz obciążenie czasowe cyklu obliczeniowego procesora.</p>
                             </div>
-                            <!-- Prawa strona: Grafika z ramką ozdobną -->
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap7.jpg', 'snap7 — Geometria szyku i liczebność roju')">
                                     <div class="metal-corner corner-tl" style="width:20px;height:20px;"></div>
@@ -418,18 +413,14 @@
                         </div>
                     </div>
 
-                    <!-- ========================================================== -->
                     <!-- SNAP 8: TOŻSAMOŚĆ -->
-                    <!-- ========================================================== -->
                     <div class="config-item">
                         <h2 class="sec-heading">snap8 — Tożsamość OpenDroneID i klasyfikacja EU</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <!-- Lewa strona: Opis -->
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> UASID formacji (max 15 znaków), ID operatora, prefiks MAC Wi-Fi, typ drona (multirotor, samolot, helikopter itp.), kategoria OpenDroneID EU (Specific, Open, Certified) oraz klasa EU (domyślnie C6 BVLOS)[cite: 8].</p>
-                                <p><strong>Wpływ na generator:</strong> Wprowadza zgodność cyfrową z międzynarodowymi standardami OpenDroneID. Określa, jak urządzenie jest identyfikowane przez skanery cywilne i wojskowe oraz w jakiej klasie operacyjnej symulowany jest nalot[cite: 8].</p>
+                                <p><strong>Co podlega konfiguracji:</strong> UASID formacji (max 15 znaków), ID operatora, prefiks MAC Wi-Fi, typ drona (multirotor, samolot, helikopter itp.), kategoria OpenDroneID EU (Specific, Open, Certified) oraz klasa EU (domyślnie C6 BVLOS).</p>
+                                <p><strong>Wpływ na generator:</strong> Wprowadza zgodność cyfrową z międzynarodowymi standardami OpenDroneID. Określa, jak urządzenie jest identyfikowane przez skanery cywilne i wojskowe oraz w jakiej klasie operacyjnej symulowany jest nalot.</p>
                             </div>
-                            <!-- Prawa strona: Grafika z ramką ozdobną -->
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap8.jpg', 'snap8 — Tożsamość OpenDroneID i klasyfikacja EU')">
                                     <div class="metal-corner corner-tl" style="width:20px;height:20px;"></div>
@@ -444,18 +435,14 @@
                         </div>
                     </div>
 
-                    <!-- ========================================================== -->
                     <!-- SNAP 9: RADIO -->
-                    <!-- ========================================================== -->
                     <div class="config-item">
                         <h2 class="sec-heading">snap9 — Radio i parametry transmisji TX</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <!-- Lewa strona: Opis -->
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> Kanał Wi-Fi w zoptymalizowanym pasmie 2.4 GHz (kanały 1, 6, 11), moc nadawcza TX w dBm zgodnie z możliwościami sprzętowymi (21, 20, 18.5, 17, 15, 13, 11, 8, 5, 2 dBm), interwały min/max (50–500 ms) oraz tryb symulacji awarii[cite: 8].</p>
-                                <p><strong>Wpływ na generator:</strong> Steruje fizyczną warstwą radiową. Interwał 50–80 ms zapewnia szybkie wykrycie, natomiast 150–250 ms zapobiega kolizjom pakietów w eterze przy dużym roju 400 celów. Regulacja mocy pozwala dostosować zasięg emisyjny[cite: 8].</p>
+                                <p><strong>Co podlega konfiguracji:</strong> Kanał Wi-Fi w zoptymalizowanym pasmie 2.4 GHz (kanały 1, 6, 11), moc nadawcza TX w dBm zgodnie z możliwościami sprzętowymi (21, 20, 18.5, 17, 15, 13, 11, 8, 5, 2 dBm), interwały min/max (50–500 ms) oraz tryb symulacji awarii.</p>
+                                <p><strong>Wpływ na generator:</strong> Steruje fizyczną warstwą radiową. Interwał 50–80 ms zapewnia szybkie wykrycie, natomiast 150–250 ms zapobiega kolizjom pakietów w eterze przy dużym roju 400 celów. Regulacja mocy pozwala dostosować zasięg emisyjny.</p>
                             </div>
-                            <!-- Prawa strona: Grafika z ramką ozdobną -->
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap9.jpg', 'snap9 — Radio i parametry transmisji TX')">
                                     <div class="metal-corner corner-tl" style="width:20px;height:20px;"></div>
@@ -470,18 +457,14 @@
                         </div>
                     </div>
 
-                    <!-- ========================================================== -->
                     <!-- SNAP 10: TERMINAL -->
-                    <!-- ========================================================== -->
                     <div class="config-item">
                         <h2 class="sec-heading">snap10 — Terminal transmisji szeregowej</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <!-- Lewa strona: Opis -->
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> Podgląd strumienia logów TX/RX oraz funkcja czyszczenia bufora komunikacji z mikrokontrolerem[cite: 8].</p>
-                                <p><strong>Wpływ na generator:</strong> Umożliwia diagnostykę w czasie rzeczywistym, weryfikację poprawności przesyłanych komend protokołu szeregowego oraz natychmiastowe wychwycenie ewentualnych błędów transmisji[cite: 8].</p>
+                                <p><strong>Co podlega konfiguracji:</strong> Podgląd strumienia logów TX/RX oraz funkcja czyszczenia bufora komunikacji z mikrokontrolerem.</p>
+                                <p><strong>Wpływ na generator:</strong> Umożliwia diagnostykę w czasie rzeczywistym, weryfikację poprawności przesyłanych komend protokołu szeregowego oraz natychmiastowe wychwycenie ewentualnych błędów transmisji.</p>
                             </div>
-                            <!-- Prawa strona: Grafika z ramką ozdobną -->
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap10.jpg', 'snap10 — Terminal transmisji szeregowej')">
                                     <div class="metal-corner corner-tl" style="width:20px;height:20px;"></div>
@@ -496,18 +479,14 @@
                         </div>
                     </div>
 
-                    <!-- ========================================================== -->
                     <!-- SNAP 11: STATUS -->
-                    <!-- ========================================================== -->
                     <div class="config-item">
                         <h2 class="sec-heading">snap11 — Status modułu i telemetria administratora</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <!-- Lewa strona: Opis -->
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> Panel podglądu statystyk nadawania: przepływność pakietowa (PPS), licznik ramek wysanych (TX OK) i odrzuconych (TX ERR), czas pełnego cyklu roju, wolna pamięć operacyjna (RAM) oraz status fixu satelitarnego GPS[cite: 8].</p>
-                                <p><strong>Wpływ na generator:</strong> Dostarcza kluczowych informacji diagnostycznych o obciążeniu systemu i efektywności emisji radiowej w warunkach polowych[cite: 8].</p>
+                                <p><strong>Co podlega konfiguracji:</strong> Panel podglądu statystyk nadawania: przepływność pakietowa (PPS), licznik ramek wysanych (TX OK) i odrzuconych (TX ERR), czas pełnego cyklu roju, wolna pamięć operacyjna (RAM) oraz status fixu satelitarnego GPS.</p>
+                                <p><strong>Wpływ na generator:</strong> Dostarcza kluczowych informacji diagnostycznych o obciążeniu systemu i efektywności emisji radiowej w warunkach polowych.</p>
                             </div>
-                            <!-- Prawa strona: Grafika z ramką ozdobną -->
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap11.jpg', 'snap11 — Status modułu i telemetria administratora')">
                                     <div class="metal-corner corner-tl" style="width:20px;height:20px;"></div>
@@ -522,18 +501,14 @@
                         </div>
                     </div>
 
-                    <!-- ========================================================== -->
                     <!-- SNAP 12: PORT -->
-                    <!-- ========================================================== -->
                     <div class="config-item">
                         <h2 class="sec-heading">snap12 — Skanowanie portów szeregowych COM</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <!-- Lewa strona: Opis -->
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> Wybór aktywnego portu COM oraz inicjalizacja prędkości 115200 bps dla połączenia szeregowego z mikrokontrolerem[cite: 8].</p>
-                                <p><strong>Wpływ na generator:</strong> Umożliwia stabilne nawiązanie i utrzymanie dwukierunkowej sesji komunikacyjnej między aplikacją PC a modułem nadawczym[cite: 8].</p>
+                                <p><strong>Co podlega konfiguracji:</strong> Wybór aktywnego portu COM oraz inicjalizacja prędkości 115200 bps dla połączenia szeregowego z mikrokontrolerem.</p>
+                                <p><strong>Wpływ na generator:</strong> Umożliwia stabilne nawiązanie i utrzymanie dwukierunkowej sesji komunikacyjnej między aplikacją PC a modułem nadawczym.</p>
                             </div>
-                            <!-- Prawa strona: Grafika z ramką ozdobną -->
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap12.jpg', 'snap12 — Skanowanie portów szeregowych COM')">
                                     <div class="metal-corner corner-tl" style="width:20px;height:20px;"></div>

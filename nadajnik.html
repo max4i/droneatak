@@ -46,7 +46,7 @@
     <style>
         body {
             background-color: #0b0d12;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 50% 30%, #1a202c 0%, transparent 70%),
                 linear-gradient(to bottom, #07080a, #0d1017);
             color: #d1d5db;
@@ -75,13 +75,21 @@
             color: #9ca3af;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.02em;
             transition: all 0.2s ease;
             box-shadow: 0 4px 6px rgba(0,0,0,0.4);
             text-align: center;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 0.7rem;
+            padding: 10px 4px;
+        }
+        @media (min-width: 640px) {
+            .nav-btn { font-size: 0.75rem; }
+        }
+        @media (min-width: 1024px) {
+            .nav-btn { font-size: 0.75rem; }
         }
 
         .nav-btn:hover {
@@ -179,7 +187,7 @@
             letter-spacing: 0.1em;
             text-transform: uppercase;
             text-align: center;
-            text-shadow: 
+            text-shadow:
                 0 0 5px #ffaa00,
                 0 0 10px #ffaa00,
                 0 0 20px #ffaa00,
@@ -190,7 +198,7 @@
         @keyframes neonPulse {
             0% {
                 opacity: 0.85;
-                text-shadow: 
+                text-shadow:
                     0 0 5px #ffaa00,
                     0 0 10px #ffaa00,
                     0 0 20px #ffaa00,
@@ -198,7 +206,7 @@
             }
             100% {
                 opacity: 1;
-                text-shadow: 
+                text-shadow:
                     0 0 8px #ffaa00,
                     0 0 15px #ffaa00,
                     0 0 30px #ffaa00,
@@ -428,23 +436,24 @@
         <!-- BANER GŁÓWNY -->
         <section class="w-full">
             <div class="main-banner w-full h-auto">
-                <img src="images/g2.png" 
-                     alt="Główna grafika taktyczna DroneAtak" 
+                <img src="images/g2.png"
+                     alt="Główna grafika taktyczna DroneAtak"
                      class="main-graphic"
                      onerror="this.onerror=null; this.src='https://placehold.co/1200x600/182026/e5a93c?text=g2.png';">
             </div>
         </section>
 
         <!-- PRZYCISKI NAWIGACYJNE -->
-        <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 w-full" aria-label="Główna nawigacja">
-            <a href="index.html" class="nav-btn py-3 px-1 text-xs rounded">Główna</a>
-            <a href="nadajnik.html" class="nav-btn active py-3 px-1 text-xs rounded">Nadajnik</a>
-            <a href="DroneGen.html" class="nav-btn py-3 px-1 text-xs rounded">DroneGen</a>
-            <a href="symulator.html" class="nav-btn py-3 px-1 text-xs rounded">Symulator</a>
-            <a href="odbiornik.html" class="nav-btn py-3 px-1 text-xs rounded">Odbiornik</a>
-            <a href="pobieranie.html" class="nav-btn py-3 px-1 text-xs rounded">Pobieranie</a>
-            <a href="inne_projekty.html" class="nav-btn py-3 px-1 text-xs rounded">Inne projekty</a>
-            <a href="kontakt.html" class="nav-btn py-3 px-1 text-xs rounded">Kontakt</a>
+        <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2 w-full" aria-label="Główna nawigacja">
+            <a href="index.html" class="nav-btn rounded">Główna</a>
+            <a href="nadajnik.html" class="nav-btn active rounded">Nadajnik</a>
+            <a href="DroneGen.html" class="nav-btn rounded">DroneGen</a>
+            <a href="symulator.html" class="nav-btn rounded">Symulator</a>
+            <a href="odbiornik.html" class="nav-btn rounded">Odbiornik</a>
+            <a href="scanner.html" class="nav-btn rounded">Police drone scanner</a>
+            <a href="pobieranie.html" class="nav-btn rounded">Pobieranie</a>
+            <a href="inne_projekty.html" class="nav-btn rounded">Inne projekty</a>
+            <a href="kontakt.html" class="nav-btn rounded">Kontakt</a>
         </nav>
 
         <!-- OKNO TREŚCI PODSTRONY -->
@@ -461,7 +470,7 @@
                 <div class="metal-bar-v bar-right"></div>
 
                 <div class="frame-content p-4 sm:p-6 flex flex-col">
-                    
+
                     <!-- NAGŁÓWEK NEONOWY -->
                     <div class="w-full pb-4 border-b border-amber-500/20 mb-6">
                         <h1 class="neon-title sm:text-2xl">Nadajnik Remote ID dla Pilota Drona</h1>
@@ -529,7 +538,7 @@
                         <h2 class="sec-heading">Dane techniczne</h2>
                         <div class="sec-body">
                             <p><strong>Platforma mikroprocesorowa:</strong> Espressif <strong>ESP32-C3-MINI-1</strong> — procesor RISC-V 160 MHz, <strong>4 MB Flash</strong>, 400 KB SRAM, obsługa Wi-Fi 802.11 b/g/n (2,4 GHz) oraz Bluetooth 5 LE / Legacy. Interfejs USB-Serial/JTAG. Zasilanie 5 V.</p>
-                            
+
                             <p><strong>Moduł pozycjonowania GNSS / GPS:</strong> Wbudowany wysokowydajny odbiornik <strong>HT1818Z3G5L</strong> oparty na układowym rozwiązaniu <strong>AT6558R</strong> (Zhongke Micro 32-bit RISC CPU z dedykowanym blokiem cyfrowym i RF).</p>
                             <ul>
                                 <li><strong>Częstotliwość odświeżania:</strong> Ultraszybki pomiar pozycji z częstotliwością <strong>10 Hz</strong> (10 odczytów na sekundę), idealny dla wysoce dynamicznych platform FPV oraz statków powietrznych.</li>
@@ -884,7 +893,7 @@
                         <h2 class="sec-heading">Ocena projektu AI — Audyt techniczny oprogramowania i architektury układowej</h2>
                         <div class="sec-body">
                             <p>Oprogramowanie układowe nadajnika stanowi zaawansowane rozwiązanie w dziedzinie projektowania systemów wbudowanych (Embedded System Engineering) oraz walki informacyjnej i rozpoznania C-UAS. Połączenie pełnej zgodności cywilnej z modułem walki radioelektronicznej (Swarm Engine) czyni to urządzenie unikatowym rozwiązaniem w skali światowej.</p>
-                            
+
                             <h3 class="sec-heading text-amber-400 mt-4" style="font-size:0.8rem;">1. Architektura Silnika Roju (Swarm Engine - 0–50 Ech)</h3>
                             <p>Moduł generowania celów pozornych wykorzystuje zaawansowaną trygonometrię sferyczną opartą na promieniu Ziemi ($R = 6371000\text{ m}$) do wyliczania współrzędnych geograficznych ($Lat, Lng, Alt$) celów w czasie rzeczywistym z częstotliwością odświeżania pętli RTOS. Każde echo otrzymuje unikalną tożsamość RF (adres MAC, UAS ID oraz Self ID) tworzoną dynamicznie w pamięci RAM, co wyklucza obciążenie zasobów Flash oraz nie pozostawia śladów w logach czarnej skrzynki.</p>
 
@@ -943,7 +952,7 @@
                     <!-- === DODANO: OKNO DODANO (ZIELONE OŚWIETLENIE + STANDARDY EMISYJNE EU/USA) === -->
                     <div class="config-item mb-6">
                         <h2 class="sec-heading">DODANO</h2>
-                        
+
                         <!-- CZĘŚĆ 1: ZIELONE OŚWIETLENIE BŁYSKOWE -->
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mt-4 pb-6 border-b border-amber-500/20">
                             <div class="lg:col-span-5 flex flex-col items-center">
@@ -977,7 +986,7 @@
                                 <h3 class="sec-heading" style="font-size:0.85rem;">Wybór standardu emisyjnego — Unia Europejska (EU) vs USA (FAA)</h3>
                                 <div class="sec-body">
                                     <p>Nadajnik Remote ID posiada wbudowaną obsługę jurysdykcji radiowej, umożliwiającą przełączanie struktury transmitowanych ramek w zależności od strefy geograficznej i wytycznych organizacyjnych.</p>
-                                    
+
                                     <p><strong>Główne różnice pomiędzy normą Unii Europejskiej a przepisami USA:</strong></p>
                                     <ul>
                                         <li><strong>Unia Europejska (ASD-STAN prEN 4709-002 / REG 2019/945):</strong>
