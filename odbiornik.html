@@ -5,25 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Google -->
-    <title>Taktyczny Odbiornik Remote ID Mx ECHO – ESP32-C5, Wi-Fi 2.4/5GHz & BLE | DroneAtak</title>
-    <meta name="description" content="Taktyczny odbiornik Remote ID DroneAtak MX oparty na dwupasmowym module ESP32-C5 (Wi-Fi 2.4/5 GHz + BLE). Dekodowanie OpenDroneID, agregacja do 300 celów, integracja z ATAK/CoT.">
-    <meta name="keywords" content="odbiornik Remote ID, skaner Remote ID, DroneAtak, ESP32-C5, OpenDroneID, C-UAS, ATAK, CoT, Wi-Fi 5GHz, BLE, detekcja dronów, WOT, Wojsko Polskie, ASTM F3411">
+    <title>Taktyczny Odbiornik Remote ID Mx – ESP32-C3, Wi-Fi 2.4 GHz & BLE | DroneAtak</title>
+    <meta name="description" content="Taktyczny odbiornik Remote ID DroneAtak MX oparty na module ESP32-C3 (Wi-Fi 2.4 GHz + BLE). Dekodowanie OpenDroneID, agregacja do 256 celów, program Windows od Win7 32-bit.">
+    <meta name="keywords" content="odbiornik Remote ID, skaner Remote ID, DroneAtak, ESP32-C3, OpenDroneID, C-UAS, Wi-Fi 2.4GHz, BLE, detekcja dronów, ASTM F3411, odbiornik RID">
     <meta name="robots" content="index, follow">
     <meta name="author" content="DroneAtak">
     <link rel="canonical" href="https://droneatak.pl/odbiornik.html">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Taktyczny Odbiornik Remote ID Mx ECHO – DroneAtak">
-    <meta property="og:description" content="Dwupasmowy odbiornik Remote ID na bazie ESP32-C5 z obsługą Wi-Fi 2.4/5 GHz, dekodowaniem OpenDroneID i eksportem do ATAK.">
+    <meta property="og:title" content="Taktyczny Odbiornik Remote ID Mx – DroneAtak">
+    <meta property="og:description" content="Odbiornik Remote ID na bazie ESP32-C3 z dekodowaniem OpenDroneID i programem Windows od Win7 32-bit.">
     <meta property="og:url" content="https://droneatak.pl/odbiornik.html">
     <meta property="og:image" content="https://droneatak.pl/images/g2.png">
     <meta property="og:locale" content="pl_PL">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Taktyczny Odbiornik Remote ID Mx ECHO – DroneAtak">
-    <meta name="twitter:description" content="Dwupasmowy skaner Remote ID i system ostrzegania przed bezzałogowcami.">
+    <meta name="twitter:title" content="Taktyczny Odbiornik Remote ID Mx – DroneAtak">
+    <meta name="twitter:description" content="Skaner Remote ID i system ostrzegania przed bezzałogowcami.">
     <meta name="twitter:image" content="https://droneatak.pl/images/g2.png">
 
     <!-- Schema.org JSON-LD -->
@@ -31,12 +31,9 @@
     {
       "@context": "https://schema.org",
       "@type": "Product",
-      "name": "Taktyczny Odbiornik Remote ID DroneAtak MX ECHO",
-      "description": "Dwupasmowy odbiornik i skaner Remote ID oparty na module ESP32-C5 z obsługą Wi-Fi 2.4/5 GHz oraz BLE do dekodowania roju dronów.",
-      "brand": {
-        "@type": "Brand",
-        "name": "DroneAtak"
-      },
+      "name": "Taktyczny Odbiornik Remote ID DroneAtak MX",
+      "description": "Odbiornik i skaner Remote ID oparty na module ESP32-C3 z obsługą Wi-Fi 2.4 GHz oraz BLE do dekodowania roju dronów.",
+      "brand": { "@type": "Brand", "name": "DroneAtak" },
       "category": "Electronics > Communications > Radio Receivers",
       "url": "https://droneatak.pl/odbiornik.html"
     }
@@ -46,7 +43,7 @@
     <style>
         body {
             background-color: #0b0d12;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 50% 30%, #1a202c 0%, transparent 70%),
                 linear-gradient(to bottom, #07080a, #0d1017);
             color: #d1d5db;
@@ -55,48 +52,50 @@
             padding: 0;
             min-height: 100vh;
         }
-
         .main-banner {
             width: 100%;
             overflow: hidden;
             border-radius: 4px;
             box-shadow: 0 15px 35px rgba(0,0,0,0.8);
         }
-
         .main-graphic {
             width: 100%;
             height: auto;
             display: block;
         }
-
         .nav-btn {
             background: linear-gradient(180deg, #1f242d 0%, #12151c 100%);
             border: 1px solid #374151;
             color: #9ca3af;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.02em;
             transition: all 0.2s ease;
             box-shadow: 0 4px 6px rgba(0,0,0,0.4);
             text-align: center;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 0.7rem;
+            padding: 10px 4px;
         }
-
+        @media (min-width: 640px) {
+            .nav-btn { font-size: 0.75rem; }
+        }
+        @media (min-width: 1024px) {
+            .nav-btn { font-size: 0.75rem; }
+        }
         .nav-btn:hover {
             border-color: #f59e0b;
             color: #f59e0b;
             box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
         }
-
         .nav-btn.active {
             background: linear-gradient(180deg, #2a2215 0%, #18130a 100%);
             border-color: #f59e0b;
             color: #f59e0b;
             box-shadow: inset 0 0 8px rgba(245, 158, 11, 0.4), 0 0 10px rgba(245, 158, 11, 0.2);
         }
-
         .metal-frame-container {
             position: relative;
             box-sizing: border-box;
@@ -105,7 +104,6 @@
             box-shadow: 0 15px 35px rgba(0,0,0,0.8), inset 0 0 15px rgba(0,0,0,0.5);
             height: auto;
         }
-
         .metal-corner {
             position: absolute;
             width: 32px;
@@ -115,7 +113,6 @@
             background-size: contain;
             background-repeat: no-repeat;
         }
-
         .corner-tl { top: 0; left: 0; background-image: url('images/naroznik_lewy_gorny.png'); }
         .corner-tr { top: 0; right: 0; background-image: url('images/naroznik_prawy_gorny.png'); }
         .corner-bl { bottom: 0; left: 0; background-image: url('images/naroznik_lewy_dolny.png'); }
@@ -126,43 +123,14 @@
             z-index: 10;
             pointer-events: none;
         }
-
-        .bar-top {
-            top: 0; left: 32px; right: 32px; height: 16px;
-            background-image: url('images/listwa_gorna.png');
-            background-repeat: repeat-x;
-            background-position: center top;
-            background-size: auto 100%;
-        }
-
-        .bar-bottom {
-            bottom: 0; left: 32px; right: 32px; height: 16px;
-            background-image: url('images/listwa_dolna.png');
-            background-repeat: repeat-x;
-            background-position: center bottom;
-            background-size: auto 100%;
-        }
-
-        .bar-left {
-            top: 32px; bottom: 32px; left: 0; width: 16px;
-            background-image: url('images/listwa_lewa.png');
-            background-repeat: repeat-y;
-            background-position: left center;
-            background-size: 100% auto;
-        }
-
-        .bar-right {
-            top: 32px; bottom: 32px; right: 0; width: 16px;
-            background-image: url('images/listwa_prawa.png');
-            background-repeat: repeat-y;
-            background-position: right center;
-            background-size: 100% auto;
-        }
+        .bar-top { top: 0; left: 32px; right: 32px; height: 16px; background-image: url('images/listwa_gorna.png'); background-repeat: repeat-x; background-size: auto 100%; }
+        .bar-bottom { bottom: 0; left: 32px; right: 32px; height: 16px; background-image: url('images/listwa_dolna.png'); background-repeat: repeat-x; background-size: auto 100%; }
+        .bar-left { top: 32px; bottom: 32px; left: 0; width: 16px; background-image: url('images/listwa_lewa.png'); background-repeat: repeat-y; background-size: 100% auto; }
+        .bar-right { top: 32px; bottom: 32px; right: 0; width: 16px; background-image: url('images/listwa_prawa.png'); background-repeat: repeat-y; background-size: 100% auto; }
 
         .frame-content {
             position: relative;
             width: 100%;
-            height: auto;
             display: flex;
             flex-direction: column;
             border-radius: 4px;
@@ -171,7 +139,6 @@
             background-position: center;
             box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.7);
         }
-
         .neon-title {
             color: #ffaa00;
             font-size: 1.5rem;
@@ -179,82 +146,15 @@
             letter-spacing: 0.1em;
             text-transform: uppercase;
             text-align: center;
-            text-shadow: 
-                0 0 5px #ffaa00,
-                0 0 10px #ffaa00,
-                0 0 20px #ffaa00,
-                0 0 40px #ff6600;
-            animation: neonPulse 1.8s infinite alternate;
+            text-shadow: 0 0 5px #ffaa00, 0 0 10px #ffaa00, 0 0 20px #ffaa00, 0 0 40px #ff6600;
         }
-
-        @keyframes neonPulse {
-            0% {
-                opacity: 0.85;
-                text-shadow: 
-                    0 0 5px #ffaa00,
-                    0 0 10px #ffaa00,
-                    0 0 20px #ffaa00,
-                    0 0 40px #ff6600;
-            }
-            100% {
-                opacity: 1;
-                text-shadow: 
-                    0 0 8px #ffaa00,
-                    0 0 15px #ffaa00,
-                    0 0 30px #ffaa00,
-                    0 0 60px #ff6600,
-                    0 0 90px #ff6600;
-            }
-        }
-
-        .sim-thumb-card {
-            border: 1px solid #374151;
-            background: rgba(10, 12, 16, 0.8);
-            border-radius: 4px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            width: 100%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            aspect-ratio: 4 / 3;
-        }
-
-        .sim-thumb-card:hover {
-            border-color: #f59e0b;
-            box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
-        }
-
-        .sim-thumb-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .sim-thumb-card.screen {
-            aspect-ratio: auto;
-        }
-        .sim-thumb-card.screen img {
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-            display: block;
-        }
-
         .config-item {
             border: 1px solid rgba(55, 65, 81, 0.5);
             background: rgba(15, 18, 25, 0.6);
-            padding: 1rem;
+            padding: 1.25rem;
             border-radius: 4px;
-            transition: border-color 0.3s ease;
+            margin-bottom: 1.25rem;
         }
-
-        .config-item:hover {
-            border-color: rgba(245, 158, 11, 0.5);
-        }
-
         .sec-heading {
             color: #f59e0b;
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -272,7 +172,7 @@
             color: #cbd5e1;
             line-height: 1.65;
         }
-        .sec-body p { margin-bottom: 0.6rem; }
+        .sec-body p { margin-bottom: 0.5rem; }
         .sec-body ul { list-style: none; padding-left: 0; }
         .sec-body li {
             position: relative;
@@ -305,41 +205,40 @@
             margin-bottom: 4px;
             font-family: ui-monospace, monospace;
         }
-
-        .spec-table {
+        .sim-thumb-card-framed {
+            position: relative;
+            box-sizing: border-box;
+            background: rgba(15, 18, 25, 0.85);
+            padding: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8), inset 0 0 15px rgba(0,0,0,0.5);
+            border-radius: 4px;
+            cursor: pointer;
             width: 100%;
-            border-collapse: collapse;
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 0.75rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
         }
-        .spec-table th,
-        .spec-table td {
-            text-align: left;
-            padding: 8px 12px;
-            border-bottom: 1px solid rgba(55, 65, 81, 0.5);
-            vertical-align: top;
+        .sim-thumb-card-framed:hover {
+            border-color: #f59e0b;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.4), inset 0 0 15px rgba(0,0,0,0.5);
         }
-        .spec-table th {
-            color: #f59e0b;
-            font-weight: 800;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            font-size: 0.68rem;
-            background: rgba(245, 158, 11, 0.05);
-            width: 38%;
+        .sim-thumb-inner {
+            position: relative;
+            width: 100%;
+            border-radius: 2px;
+            overflow: hidden;
+            background-image: url('images/tlo_okna.jpg');
+            background-repeat: repeat;
+            background-position: center;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.7);
+            padding: 6px;
         }
-        .spec-table td {
-            color: #cbd5e1;
+        .sim-thumb-inner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 2px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
         }
-        .spec-table tr:hover td,
-        .spec-table tr:hover th {
-            background: rgba(245, 158, 11, 0.04);
-        }
-        .spec-table .cert-num {
-            color: #fbbf24;
-            font-weight: 700;
-        }
-
         .lightbox-overlay {
             display: none;
             position: fixed;
@@ -352,7 +251,6 @@
             padding: 20px;
         }
         .lightbox-overlay.active { display: flex; }
-
         .lightbox-frame {
             position: relative;
             width: 75vw;
@@ -364,13 +262,6 @@
         @media (max-width: 900px) {
             .lightbox-frame { width: 95vw; padding: 12px; }
         }
-
-        .lightbox-frame .metal-corner { width: 32px; height: 32px; }
-        .lightbox-frame .bar-top,
-        .lightbox-frame .bar-bottom { left: 32px; right: 32px; height: 16px; }
-        .lightbox-frame .bar-left,
-        .lightbox-frame .bar-right { top: 32px; bottom: 32px; width: 16px; }
-
         .lightbox-img-wrapper {
             position: relative;
             width: 100%;
@@ -382,7 +273,6 @@
             box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
             padding: 8px;
         }
-
         .lightbox-img-wrapper img {
             width: 100%;
             height: auto;
@@ -390,7 +280,6 @@
             border-radius: 2px;
             border: 1px solid rgba(245, 158, 11, 0.3);
         }
-
         .lightbox-caption {
             text-align: center;
             color: #fbbf24;
@@ -402,7 +291,6 @@
             padding: 8px;
             border-top: 1px solid rgba(245, 158, 11, 0.25);
         }
-
         .lightbox-close {
             position: absolute;
             top: 10px;
@@ -430,6 +318,27 @@
             color: #fff;
             box-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
         }
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(180deg, #2a2215 0%, #18130a 100%);
+            border: 1px solid #f59e0b;
+            color: #f59e0b;
+            padding: 10px 22px;
+            border-radius: 4px;
+            font-family: ui-monospace, monospace;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+        }
+        .download-btn:hover {
+            background: linear-gradient(180deg, #3a2f1a 0%, #241b0d 100%);
+            color: #ffd166;
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.6);
+        }
     </style>
 </head>
 <body class="p-4 md:p-8 flex flex-col min-h-screen">
@@ -439,23 +348,21 @@
         <!-- BANER GŁÓWNY -->
         <section class="w-full">
             <div class="main-banner w-full h-auto">
-                <img src="images/g2.png" 
-                     alt="Główna grafika taktyczna" 
-                     class="main-graphic"
-                     onerror="this.onerror=null; this.src='https://placehold.co/1200x600/182026/e5a93c?text=Baner+Główny';">
+                <img src="images/g2.png" alt="Główna grafika taktyczna" class="main-graphic" onerror="this.onerror=null; this.src='https://placehold.co/1200x600/182026/e5a93c?text=Baner+Główny';">
             </div>
         </section>
 
         <!-- PRZYCISKI NAWIGACYJNE -->
-        <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 w-full" aria-label="Główna nawigacja">
-            <a href="index.html" class="nav-btn py-3 px-1 text-xs rounded">Główna</a>
-            <a href="nadajnik.html" class="nav-btn py-3 px-1 text-xs rounded">Nadajnik</a>
-            <a href="DroneGen.html" class="nav-btn py-3 px-1 text-xs rounded">DroneGen</a>
-            <a href="symulator.html" class="nav-btn py-3 px-1 text-xs rounded">Symulator</a>
-            <a href="odbiornik.html" class="nav-btn active py-3 px-1 text-xs rounded">Odbiornik</a>
-            <a href="pobieranie.html" class="nav-btn py-3 px-1 text-xs rounded">Pobieranie</a>
-            <a href="inne_projekty.html" class="nav-btn py-3 px-1 text-xs rounded">Inne projekty</a>
-            <a href="kontakt.html" class="nav-btn py-3 px-1 text-xs rounded">Kontakt</a>
+        <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2 w-full" aria-label="Główna nawigacja">
+            <a href="index.html" class="nav-btn rounded">Główna</a>
+            <a href="nadajnik.html" class="nav-btn rounded">Nadajnik</a>
+            <a href="DroneGen.html" class="nav-btn rounded">DroneGen</a>
+            <a href="symulator.html" class="nav-btn rounded">Symulator</a>
+            <a href="odbiornik.html" class="nav-btn active rounded">Odbiornik</a>
+            <a href="scanner.html" class="nav-btn rounded">Police drone scanner</a>
+            <a href="pobieranie.html" class="nav-btn rounded">Pobieranie</a>
+            <a href="inne_projekty.html" class="nav-btn rounded">Inne projekty</a>
+            <a href="kontakt.html" class="nav-btn rounded">Kontakt</a>
         </nav>
 
         <!-- OKNO TREŚCI PODSTRONY -->
@@ -465,172 +372,160 @@
                 <div class="metal-corner corner-tr"></div>
                 <div class="metal-corner corner-bl"></div>
                 <div class="metal-corner corner-br"></div>
-
                 <div class="metal-bar-h bar-top"></div>
                 <div class="metal-bar-h bar-bottom"></div>
                 <div class="metal-bar-v bar-left"></div>
                 <div class="metal-bar-v bar-right"></div>
 
                 <div class="frame-content p-4 sm:p-6 flex flex-col">
-                    
+
                     <!-- NAGŁÓWEK NEONOWY -->
                     <div class="w-full pb-4 border-b border-amber-500/20 mb-6">
-                        <h1 class="neon-title sm:text-2xl">Taktyczny Odbiornik Remote ID (Mx ECHO)</h1>
+                        <h1 class="neon-title sm:text-2xl">Taktyczny Odbiornik Remote ID Mx</h1>
                         <p class="text-center text-zinc-400 font-mono text-xs mt-2 tracking-widest">
-                            DRONE ATAK MX • dwupasmowy skaner i dekoder OpenDroneID oparty na ESP32-C5.
+                            DRONE ATAK MX • skaner i dekoder OpenDroneID oparty na ESP32-C3.
                         </p>
                     </div>
 
-                    <!-- === ZDJĘCIA ODBIORNIKA NA GÓRZE (o1.jfif do o4.jfif) === -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 w-full">
-                        <div class="sim-thumb-card" onclick="openLightbox('images/o1.jfif', 'Odbiornik Remote ID Mx ECHO — obudowa i moduł')">
-                            <img src="images/o1.jfif" alt="o1.jfif" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=o1.jfif';">
-                        </div>
-                        <div class="sim-thumb-card" onclick="openLightbox('images/o2.jfif', 'Odbiornik Remote ID Mx ECHO — widok układu')">
-                            <img src="images/o2.jfif" alt="o2.jfif" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=o2.jfif';">
-                        </div>
-                        <div class="sim-thumb-card" onclick="openLightbox('images/o3.jfif', 'Odbiornik Remote ID Mx ECHO — testy polowe')">
-                            <img src="images/o3.jfif" alt="o3.jfif" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=o3.jfif';">
-                        </div>
-                        <div class="sim-thumb-card" onclick="openLightbox('images/o4.jfif', 'Odbiornik Remote ID Mx ECHO — wersja robocza')">
-                            <img src="images/o4.jfif" alt="o4.jfif" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=o4.jfif';">
-                        </div>
-                    </div>
-
-                    <!-- === OGÓLNY OPIS ODBIORNIKA === -->
+                    <!-- === DWIE GRAFIKI NA GÓRZE (o1.jpg i o2.jpg) === -->
                     <div class="config-item mb-6">
-                        <h2 class="sec-heading">O odbiorniku — ogólne informacje</h2>
-                        <div class="sec-body">
-                            <p><strong>Taktyczny Odbiornik Remote ID DroneAtak MX ECHO</strong> to zaawansowany skaner i dekoder sygnałów Remote ID, zaprojektowany z myślą o mobilnych zespołach C-UAS, jednostkach WOT oraz operatorach poszukujących skutecznego narzędzia do wykrywania i identyfikacji bezzałogowych statków powietrznych. Urządzenie nasłuchuje eter w dwóch pasmach jednocześnie, dekoduje pakiety OpenDroneID (ASTM F3411 / ASD-STAN) i prezentuje zebrane dane na wbudowanym wyświetlaczu lub przesyła je bezpośrednio do oprogramowania TAK/ATAK przez Wi-Fi.</p>
-                            <p>Dzięki zastosowaniu nowoczesnego układu ESP32-C5 odbiornik obsługuje nie tylko tradycyjne pasmo 2,4 GHz, ale również <strong>pasmo 5 GHz</strong>, co pozwala na detekcję dronów korzystających z nowoczesnych protokołów transmisyjnych i unikających zatłoczonego pasma 2,4 GHz.</p>
+                        <h2 class="sec-heading">Prezentacja sprzętowa</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-2">
+                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/o1.jpg', 'Odbiornik Remote ID Mx — widok obudowy')">
+                                <div class="metal-corner corner-tl" style="width:18px;height:18px;"></div>
+                                <div class="metal-corner corner-tr" style="width:18px;height:18px;"></div>
+                                <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
+                                <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
+                                <div class="sim-thumb-inner">
+                                    <img src="images/o1.jpg" alt="o1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=o1.jpg';">
+                                </div>
+                            </div>
+                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/o2.jpg', 'Odbiornik Remote ID Mx — widok układu i anteny GP 5/8')">
+                                <div class="metal-corner corner-tl" style="width:18px;height:18px;"></div>
+                                <div class="metal-corner corner-tr" style="width:18px;height:18px;"></div>
+                                <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
+                                <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
+                                <div class="sim-thumb-inner">
+                                    <img src="images/o2.jpg" alt="o2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=o2.jpg';">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sec-body mt-2">
+                            <p><strong>Do czego służy:</strong> Odbiornik Mx to przenośne urządzenie nasłuchowe, które w czasie rzeczywistym wykrywa drony emitujące sygnał Remote ID (OpenDroneID). Urządzenie dekoduje pakiety identyfikacyjne nadawane przez bezzałogowce i przekazuje je do komputera przez port USB. Dzięki temu operator na bieżąco widzi, jakie drony znajdują się w pobliżu, skąd nadlatują i jakimi parametrami lotu.</p>
+                            <p><strong>Zastosowanie:</strong> mobilne zespoły C-UAS, jednostki WOT, ochrona imprez masowych, straż pożarna, służby ratownicze oraz wszędzie tam, gdzie potrzebna jest szybka identyfikacja bezzałogowców w promieniu kilkuset metrów.</p>
                             <div class="mt-3">
-                                <span class="badge-tech">ESP32-C5 Dual-Band</span>
-                                <span class="badge-tech">Wi-Fi 2.4 / 5 GHz</span>
-                                <span class="badge-tech">BLE 5 / Coded PHY</span>
-                                <span class="badge-tech">Agregacja do 300 celów</span>
-                                <span class="badge-tech">Eksport CoT do ATAK</span>
-                                <span class="badge-tech">Zasilanie USB-C 5V</span>
+                                <span class="badge-tech">ESP32-C3</span>
+                                <span class="badge-tech">Wi-Fi 2.4 GHz</span>
+                                <span class="badge-tech">BLE 5</span>
+                                <span class="badge-tech">OpenDroneID / ASTM F3411</span>
+                                <span class="badge-tech">USB-C 5V</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- === DANE TECHNICZNE === -->
-                    <div class="config-item mb-6">
-                        <h2 class="sec-heading">Dane techniczne</h2>
-                        <div class="sec-body">
-                            <p><strong>Platforma:</strong> Espressif <strong>ESP32-C5</strong> — pierwszy w rodzinie ESP32 dwupasmowy mikrokontroler RISC-V obsługujący <strong>Wi-Fi 6 (802.11ax) w pasmach 2,4 GHz i 5 GHz</strong> oraz <strong>Bluetooth 5 (LE)</strong>. Zapewnia ultra-niskie zużycie energii i dużą moc obliczeniową do jednoczesnego skanowania wielu kanałów radiowych.</p>
-                            <p><strong>Pasmo radiowe i czułość:</strong></p>
-                            <ul>
-                                <li><strong>Pasmo 2,4 GHz:</strong> skanowanie kanałów 1–13 (Wi-Fi Beacon / NAN) oraz BLE (Legacy + Extended Coded PHY).</li>
-                                <li><strong>Pasmo 5 GHz:</strong> skanowanie kanałów 5 GHz (Wi-Fi 802.11 a/n/ax) — detekcja nowoczesnych łączy transmisyjnych dronów.</li>
-                                <li><strong>Czułość odbiornika:</strong> do -102 dBm, co pozwala na wykrywanie słabych sygnałów Remote ID z dużej odległości (nawet do ~1500 m w otwartej przestrzeni z odpowiednią anteną).</li>
-                            </ul>
-                            <p><strong>Zasilanie i pobór:</strong> 5 V przez USB-C, pobór prądu ok. 0,25 A (1,25 W). Zasilanie z powerbanku 10 000 mAh wystarcza na ponad 30 godzin ciągłej pracy.</p>
-
-                            <div class="mt-4">
-                                <h3 class="sec-heading" style="font-size:0.8rem; margin-top:1rem;">Certyfikaty ESP32-C5</h3>
-                                <table class="spec-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Certyfikat / region</th>
-                                            <th>Numer / data</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <th>FCC (USA)</th>
-                                            <td>Zgodność FCC Part 15C / 15E — 2024/2025</td>
-                                        </tr>
-                                        <tr>
-                                            <th>CE (Unia Europejska)</th>
-                                            <td>Zgodność RED 2014/53/EU (Wi-Fi 2.4/5GHz + BLE)</td>
-                                        </tr>
-                                        <tr>
-                                            <th>SRRC (Chiny)</th>
-                                            <td>Certyfikacja radiowa SRRC</td>
-                                        </tr>
-                                        <tr>
-                                            <th>RoHS / REACH</th>
-                                            <td>Zgodność środowiskowa UE</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- === ZASTOSOWANIE === -->
-                    <div class="config-item mb-6">
-                        <h2 class="sec-heading">Zastosowanie taktyczne</h2>
-                        <div class="sec-body">
-                            <p>Odbiornik MX ECHO został zaprojektowany z myślą o realnych potrzebach pododdziałów i służb:</p>
-                            <ul>
-                                <li><strong>Wczesne ostrzeganie (Early Warning):</strong> wykrywanie obecności dronów w stasowaniu zanim wejdą w bezpośredni zasięg wzroku lub słuchu.</li>
-                                <li><strong>Identyfikacja zagrożeń:</strong> natychmiastowe odczytanie numeru seryjnego drona, pozycji pilota, wysokości i typu statku z pakietów Remote ID.</li>
-                                <li><strong>Współpraca z ATAK:</strong> przekazywanie wykrytych celów jako punkty CoT do terminali operatorów w sieci lokalnej (Wi-Fi AP / UDP / TCP).</li>
-                                <li><strong>Mobilność i dyskrecja:</strong> niewielkie gabaryty i brak emisji własnej (urządzenie działa w trybie czystego nasłuchu) zapewniają wysoki poziom OPSEC.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- === PANEL WWW — INTERFEJS ODBIORNIKA === -->
-                    <div class="config-item mb-6">
-                        <h2 class="sec-heading">Panel WWW — interfejs odbiornika i logi</h2>
-                        <div class="sec-body">
-                            <p>Poniżej przedstawiono zrzuty ekranu z panelu zarządzania i podglądu odbiornika MX ECHO. Interfejs jest dostępny przez przeglądarkę po połączeniu z siecią Wi-Fi generowaną przez urządzenie. Kliknij grafikę, aby ją powiększyć.</p>
-                        </div>
-                    </div>
-
-                    <!-- ELEMENT 1: o_panel1.jpg -->
-                    <div class="config-item grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mb-4">
-                        <div class="lg:col-span-6 flex justify-center lg:justify-start">
-                            <div class="sim-thumb-card screen" onclick="openLightbox('images/o_panel1.jpg', 'Panel główny odbiornika — lista wykrytych dronów')">
-                                <img src="images/o_panel1.jpg" alt="o_panel1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=o_panel1.jpg';">
-                            </div>
-                        </div>
-                        <div class="lg:col-span-6">
-                            <h3 class="sec-heading">Panel główny — lista wykrytych dronów</h3>
-                            <div class="sec-body">
-                                <p>Główny ekran panelu WWW przedstawia tabelę wykrytych w eterze bezzałogowców. Każdy wiersz zawiera:</p>
-                                <ul>
-                                    <li><strong>UAS ID / Serial:</strong> unikalny numer seryjny drona odczytany z pakietu Remote ID.</li>
-                                    <li><strong>Typ statku:</strong> kategoria (np. Multirotor, Fixed-wing).</li>
-                                    <li><strong>Pozycja GPS:</strong> aktualne współrzędne drona (szerokość, długość, wysokość AGL).</li>
-                                    <li><strong>Pozycja operatora:</strong> odczytana z komunikatu Remote ID pozycja stacji kontroli.</li>
-                                    <li><strong>RSSI:</strong> siła sygnału radiowego (dBm) określająca szacowaną odległość od źródła.</li>
-                                    <li><strong>Czas ostatniego pakietu:</strong> znacznik czasu wskazujący, kiedy odebrano ostatnią ramkę.</li>
-                                </ul>
-                                <p>System potrafi przetwarzać i agregować <strong>do 300 obiektów jednocześnie</strong>, co pozwala na skuteczne monitorowanie nawet dużych rojów i intensywnego ruchu bezzałogowców w rejonie odpowiedzialności.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ELEMENT 2: o_panel2.jpg -->
-                    <div class="config-item grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mb-4">
-                        <div class="lg:col-span-6 flex justify-center lg:justify-start">
-                            <div class="sim-thumb-card screen" onclick="openLightbox('images/o_panel2.jpg', 'Konfiguracja skanera i ustawienia pasma 2.4 / 5 GHz')">
-                                <img src="images/o_panel2.jpg" alt="o_panel2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=o_panel2.jpg';">
-                            </div>
-                        </div>
-                        <div class="lg:col-span-6">
-                            <h3 class="sec-heading">Konfiguracja skanera i ustawienia pasma</h3>
-                            <div class="sec-body">
-                                <p>Drugi zrzut ekranu przedstawia panel konfiguracyjny odbiornika:</p>
-                                <ul>
-                                    <li><strong>Wybór pasma nasłuchu:</strong> przełącznik między 2,4 GHz, 5 GHz lub trybem dualnym (jednoczesne skanowanie obu pasm).</li>
-                                    <li><strong>Filtrowanie sygnałów:</strong> możliwość ustawienia filtrów RSSI (odrzucanie słabych, odległych sygnałów) oraz filtrowania po typie protokołu (BLE / Wi-Fi Beacon).</li>
-                                    <li><strong>Eksport CoT do ATAK:</strong> konfiguracja adresu IP odbiorcy (np. tablet z ATAK w sieci lokalnej) oraz portu UDP/TCP.</li>
-                                    <li><strong>Zarządzanie logami:</strong> zapisywanie historii wykryć do pamięci Flash z możliwością pobrania w formacie CSV.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- === PODSUMOWANIE === -->
+                    <!-- === PARAMETRY / CO ODBIERA === -->
                     <div class="config-item">
-                        <h2 class="sec-heading">Podsumowanie</h2>
+                        <h2 class="sec-heading">Co odbiera i pokazuje — parametry techniczne</h2>
                         <div class="sec-body">
-                            <p>Taktyczny odbiornik Remote ID DroneAtak MX ECHO na bazie czipu ESP32-C5 to nowoczesne, dwupasmowe narzędzie do detekcji i analizy ruchu bezzałogowców. Obsługa pasma 5 GHz, agregacja do 300 celów, natywna integracja z oprogramowaniem ATAK oraz kompaktowa konstrukcja czynią go idealnym rozwiązaniem dla formacji poszukujących niezawodnych systemów świadomości sytuacyjnej w przestrzeni powietrznej.</p>
+                            <p><strong>Platforma sprzętowa:</strong> Espressif <strong>ESP32-C3</strong> — jednordzeniowy mikrokontroler RISC-V 160 MHz z wbudowanym radiem <strong>Wi-Fi 2,4 GHz</strong> oraz <strong>Bluetooth 5 LE</strong>. Układ nasłuchuje jednocześnie dwóch kanałów radiowych: Wi-Fi (kanał 6) oraz BLE (advertising).</p>
+
+                            <p><strong>Co dokładnie odbiera:</strong></p>
+                            <ul>
+                                <li><strong>Wi-Fi 2,4 GHz — kanał 6:</strong> ramki zarządzające (beacon, action frame) z pakietami OpenDroneID, w tym ramki Wi-Fi NAN (Neighbor Awareness Networking) oraz rozgłoszenia Beacon z rozszerzeniem ASTM F3411.</li>
+                                <li><strong>Bluetooth 5 LE:</strong> pakiety advertising (reklamowe) zawierające ramki OpenDroneID — zarówno w formacie legacy (BLE 4.2), jak i extended advertising (BLE 5.0, Coded PHY).</li>
+                                <li><strong>Identyfikacja źródła:</strong> adres MAC urządzenia nadającego oraz typ nośnika (Wi-Fi Beacon / Wi-Fi NAN / BLE 4.2 / BLE 5.0).</li>
+                            </ul>
+
+                            <p><strong>Jakie systemy ID są dekodowane (zgodnie z ASTM F3411 / OpenDroneID):</strong></p>
+                            <ul>
+                                <li><strong>Basic ID (0x0):</strong> unikalny identyfikator drona (UAS ID) — numer seryjny, rejestracja CAA, UUID lub ID sesji; typ statku powietrznego (multirotor, samolot, helikopter, VTOL itd.).</li>
+                                <li><strong>Operator ID (0x5):</strong> identyfikator operatora (pilota) — numer rejestracyjny lub ID organizacji.</li>
+                                <li><strong>Self-ID (0x3):</strong> tekst opisowy nadawany przez drona (np. „Lot szkoleniowy”, „Misja patrolowa”).</li>
+                                <li><strong>Location/Vector (0x1):</strong> pozycja GPS drona (szerokość, długość, wysokość), prędkość pozioma i pionowa, kurs, dokładność, znacznik czasu.</li>
+                                <li><strong>System / Area (0x4):</strong> pozycja pilota (operatora), wysokość operatora, typ lokalizacji, klasa EU, kategoria, promień i pułap strefy operacyjnej.</li>
+                                <li><strong>Authentication (0x2):</strong> typ podpisu kryptograficznego i liczba stron uwierzytelnienia.</li>
+                            </ul>
+
+                            <p><strong>Ile celów jednocześnie:</strong> do <strong>256 dronów</strong> w pamięci odbiornika. Cel jest uznawany za „zaginiony”, jeśli nie odezwie się przez 130 sekund.</p>
+
+                            <p><strong>Interfejs:</strong> USB-C (port szeregowy COM, 921600 bps) — przesyła dane w formacie JSON do programu na Windows. Zasilanie 5 V z USB.</p>
+
+                            <p><strong>Antena:</strong> GP 5/8 dla pasma 2,4 GHz — zysk <strong>6 dBi</strong>, współczynnik fali stojącej <strong>SWR 1.01</strong> (praktycznie idealne dopasowanie). Antena typu ground plane z promiennikiem 5/8 fali zapewnia dookólny charakterystyki w płaszczyźnie poziomej i zwiększony zasięg w porównaniu do standardowego dipola.</p>
+
+                            <div class="mt-3">
+                                <span class="badge-tech">Wi-Fi kanał 6</span>
+                                <span class="badge-tech">BLE 4.2 / 5.0</span>
+                                <span class="badge-tech">256 celów</span>
+                                <span class="badge-tech">JSON / COM 921600</span>
+                                <span class="badge-tech">Antena GP 5/8 • 6 dBi • SWR 1.01</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- === PROGRAM NA WINDOWSA === -->
+                    <div class="config-item">
+                        <h2 class="sec-heading">Program na Windows — konfigurator i podgląd na żywo</h2>
+                        <div class="sec-body">
+                            <p><strong>Zgodność systemowa:</strong> program działa na <strong>Windows 7 (32-bit) i nowszych</strong> — Windows 8, 8.1, 10, 11 (zarówno 32-, jak i 64-bit). Nie wymaga instalacji — wystarczy uruchomić plik <code>.exe</code>.</p>
+
+                            <p><strong>Co można ustawić w programie:</strong></p>
+                            <ul>
+                                <li><strong>Port COM</strong> — wybór portu szeregowego, do którego podłączony jest odbiornik (z automatycznym wykrywaniem).</li>
+                                <li><strong>Prędkość transmisji</strong> — 115200, 230400, 460800 lub 921600 bps (domyślnie 921600).</li>
+                                <li><strong>Auto-wykrywanie portu i prędkości</strong> — program sam znajduje odbiornik i dopasowuje parametry transmisji.</li>
+                                <li><strong>Tryb mapy</strong> — Topo (OpenTopoMap), Sat (zdjęcia satelitarne), Hybrid (satelita + drogi).</li>
+                                <li><strong>Tryb offline</strong> — praca wyłącznie na kafelkach map zapisanych w lokalnej bazie SQLite (bez internetu).</li>
+                                <li><strong>Trasa drona</strong> — wybór, czy rysować trasę wszystkich dronów, jednego wybranego, oraz przez ile sekund wstecz.</li>
+                                <li><strong>Zapis loga KML</strong> — zapis pozycji dronów do pliku KML, który można otworzyć w Google Maps / Google Earth.</li>
+                            </ul>
+
+                            <p><strong>Co można zobaczyć w programie:</strong></p>
+                            <ul>
+                                <li><strong>Mapa taktyczna</strong> — pozycja każdego drona naniesiona na mapę, z etykietą UAS ID i modelem.</li>
+                                <li><strong>Lista wykrytych dronów</strong> — tabela z kolumnami: UAS ID, model, pasmo (Wi-Fi/BLE), RSSI (siła sygnału), wysokość, prędkość, wiek rekordu.</li>
+                                <li><strong>Szczegóły OpenDroneID</strong> — pełna specyfikacja ASTM F3411 dla wybranego drona: Basic ID, Operator ID, Self-ID, Location/Vector, System/Area, Authentication.</li>
+                                <li><strong>Terminal szeregowy</strong> — podgląd surowych ramek JSON przychodzących z odbiornika (do diagnostyki).</li>
+                                <li><strong>Statystyki</strong> — liczba odebranych pakietów Wi-Fi, BLE, trafień RID, aktywnych i zaginionych celów, obciążenie łącza.</li>
+                                <li><strong>Kolorowanie celów</strong> — drony znanych marek (DJI, Autel, Parrot itd.) na zielono, drony policyjne (KWP, KGP, POL) na czerwono, cele zaginione na pomarańczowo.</li>
+                            </ul>
+
+                            <p><strong>Pliki do pobrania:</strong> najnowsza wersja programu oraz firmware odbiornika dostępne są w repozytorium GitHub:</p>
+                            <p class="mt-3">
+                                <a href="https://github.com/max4i/Odbiornik-RID-MX-esp32-c3" target="_blank" rel="noopener noreferrer" class="download-btn">
+                                    ⬇ Pobierz z GitHub
+                                </a>
+                            </p>
+                            <p class="mt-2" style="font-size:0.7rem;color:#9ca3af;">
+                                Repozytorium: <code>https://github.com/max4i/Odbiornik-RID-MX-esp32-c3</code>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- === DWIE GRAFIKI PROGRAMU (o3.jpg i o4.jpg) === -->
+                    <div class="config-item">
+                        <h2 class="sec-heading">Interfejs programu — zrzuty ekranu</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-2">
+                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/o3.jpg', 'Program Odbiornik Mx — mapa taktyczna i lista celów')">
+                                <div class="metal-corner corner-tl" style="width:18px;height:18px;"></div>
+                                <div class="metal-corner corner-tr" style="width:18px;height:18px;"></div>
+                                <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
+                                <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
+                                <div class="sim-thumb-inner">
+                                    <img src="images/o3.jpg" alt="o3.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=o3.jpg';">
+                                </div>
+                            </div>
+                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/o4.jpg', 'Program Odbiornik Mx — szczegóły OpenDroneID wybranego drona')">
+                                <div class="metal-corner corner-tl" style="width:18px;height:18px;"></div>
+                                <div class="metal-corner corner-tr" style="width:18px;height:18px;"></div>
+                                <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
+                                <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
+                                <div class="sim-thumb-inner">
+                                    <img src="images/o4.jpg" alt="o4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=o4.jpg';">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sec-body mt-2">
+                            <p>Powyżej: widok mapy taktycznej z naniesionymi pozycjami dronów (po lewej) oraz panel szczegółów OpenDroneID dla wybranego celu (po prawej). Kliknięcie miniatury otwiera powiększenie.</p>
                         </div>
                     </div>
 
@@ -652,14 +547,11 @@
             <div class="metal-corner corner-tr"></div>
             <div class="metal-corner corner-bl"></div>
             <div class="metal-corner corner-br"></div>
-
             <div class="metal-bar-h bar-top"></div>
             <div class="metal-bar-h bar-bottom"></div>
             <div class="metal-bar-v bar-left"></div>
             <div class="metal-bar-v bar-right"></div>
-
             <button class="lightbox-close" onclick="closeLightbox()" aria-label="Zamknij">&times;</button>
-
             <div class="lightbox-img-wrapper">
                 <img id="lightbox-img" src="" alt="">
             </div>
