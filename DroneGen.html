@@ -4,6 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DroneGen Mx — Taktyczny Konfigurator i Nadajnik | DroneAtak</title>
+    <meta name="description" content="DroneGen Mx (v0.98) — konfigurator nadajnika OpenDroneID i modułu pozoracji roju (do 600 dronów, zależnie od wersji firmware): współrzędne, wysokość, geometria, parametry TX, terminal, telemetria i port COM.">
+    <meta name="keywords" content="DroneGen Mx, OpenDroneID, konfigurator nadajnika, rój dronów, 600 dronów, ESP32, 2.4 GHz, port COM, DroneAtak">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="DroneAtak">
+    <link rel="canonical" href="https://droneatak.pl/DroneGen.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="DroneGen Mx — Taktyczny Konfigurator i Nadajnik | DroneAtak">
+    <meta property="og:description" content="Przegląd opcji konfiguracyjnych nadajnika OpenDroneID i generatora roju w aplikacji DroneGen Mx v0.98.">
+    <meta property="og:url" content="https://droneatak.pl/DroneGen.html">
+    <meta property="og:image" content="https://droneatak.pl/images/gen1.jpg">
+    <meta property="og:locale" content="pl_PL">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
@@ -205,19 +218,31 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
+            overflow: auto;
         }
         .lightbox-overlay.active { display: flex; }
         .lightbox-frame {
             position: relative;
-            width: 75vw;
-            max-width: 1400px;
-            background: rgba(15, 18, 25, 0.95);
-            padding: 20px;
+            width: auto;
+            max-width: min(92vw, 1400px);
+            max-height: 92vh;
+            background: rgba(15, 18, 25, 0.96);
+            padding: 20px 24px 16px;
             box-shadow: 0 25px 60px rgba(0,0,0,0.95), inset 0 0 20px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+        @media (max-width: 900px) {
+            .lightbox-frame { max-width: 95vw; max-height: 92vh; padding: 14px 16px 12px; }
         }
         .lightbox-img-wrapper {
             position: relative;
-            width: 100%;
+            width: auto;
+            max-width: 100%;
+            max-height: calc(92vh - 115px);
             border-radius: 4px;
             overflow: hidden;
             background-image: url('images/tlo_okna.jpg');
@@ -225,42 +250,50 @@
             background-position: center;
             box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
             padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
         }
         .lightbox-img-wrapper img {
-            width: 100%;
-            height: auto;
             display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: calc(92vh - 135px);
+            object-fit: contain;
             border-radius: 2px;
             border: 1px solid rgba(245, 158, 11, 0.3);
         }
         .lightbox-caption {
+            width: 100%;
             text-align: center;
             color: #fbbf24;
             font-family: ui-monospace, monospace;
             font-size: 0.78rem;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            margin-top: 12px;
-            padding: 8px;
+            margin-top: 10px;
+            padding: 6px 8px 2px;
             border-top: 1px solid rgba(245, 158, 11, 0.25);
         }
         .lightbox-close {
             position: absolute;
-            top: 10px;
-            right: 10px;
+            top: 8px;
+            right: 8px;
             width: 40px;
             height: 40px;
-            background: rgba(20, 24, 32, 0.95);
-            border: 1px solid #f59e0b;
+            background: rgba(20, 24, 32, 0.98);
+            border: 2px solid #f59e0b;
             border-radius: 4px;
             color: #f59e0b;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 900;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 30;
+            z-index: 40;
             transition: all 0.2s ease;
             font-family: monospace;
             line-height: 1;
@@ -271,6 +304,9 @@
             color: #fff;
             box-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
         }
+        @media (prefers-reduced-motion: reduce) {
+            .nav-btn, .sim-thumb-card-framed, .lightbox-close { transition: none; }
+        }
     </style>
 </head>
 <body class="p-4 md:p-8 flex flex-col min-h-screen">
@@ -280,7 +316,7 @@
         <!-- BANER GŁÓWNY -->
         <section class="w-full">
             <div class="main-banner w-full h-auto">
-                <img src="images/g2.png" alt="Główna grafika taktyczna" class="main-graphic" onerror="this.onerror=null; this.src='https://placehold.co/1200x600/182026/e5a93c?text=Baner+Główny';">
+                <img src="images/g2.png" alt="Główna grafika taktyczna" class="main-graphic" onerror="this.style.display='none';">
             </div>
         </section>
 
@@ -315,8 +351,16 @@
                     <div class="w-full pb-4 border-b border-amber-500/20 mb-6">
                         <h1 class="neon-title sm:text-2xl">DroneGen Mx — Taktyczny Konfigurator Nadajnika ODID</h1>
                         <p class="text-center text-zinc-400 font-mono text-xs mt-2 tracking-widest">
-                            Wersja oprogramowania v0.98 • Moduł pozoracji roju i sterowania radiowego.
+                            Wersja oprogramowania v0.98 • Moduł pozoracji roju (do 600 dronów — zależnie od wersji firmware) i sterowania radiowego.
                         </p>
+                    </div>
+
+                    <!-- ZASADY UŻYCIA -->
+                    <div class="config-item mb-6">
+                        <h2 class="sec-heading">Warunki użycia i zgodność z zasadami projektu</h2>
+                        <div class="sec-body">
+                            <p>Narzędzie przeznaczone jest wyłącznie do celów szkoleniowych, testów systemów rozpoznania i detekcji (C-UAS) oraz eksperymentów w wyznaczonych strefach za zgodą ich zarządcy. Zabronione jest podszywanie się pod inne podmioty, wykorzystywanie cudzych identyfikatorów lub imitowanie służb — szczegółowe zasady znajdziesz na <a href="index.html" class="text-amber-400 underline hover:text-amber-300">stronie głównej</a>.</p>
+                        </div>
                     </div>
 
                     <!-- === DWIE GRAFIKI NA GÓRZE (gen1.jpg i gen2.jpg) === -->
@@ -329,7 +373,7 @@
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                 <div class="sim-thumb-inner">
-                                    <img src="images/gen1.jpg" alt="gen1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=gen1.jpg';">
+                                    <img src="images/gen1.jpg" alt="DroneGen — widok układu i obudowy 3D" onerror="this.style.display='none';">
                                 </div>
                             </div>
                             <div class="sim-thumb-card-framed" onclick="openLightbox('images/gen2.jpg', 'DroneGen — Widok montażu i anteny GP 5/8 (Wersja 2)')">
@@ -338,12 +382,12 @@
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                 <div class="sim-thumb-inner">
-                                    <img src="images/gen2.jpg" alt="gen2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=gen2.jpg';">
+                                    <img src="images/gen2.jpg" alt="DroneGen — widok montażu i anteny GP 5/8" onerror="this.style.display='none';">
                                 </div>
                             </div>
                         </div>
                         <div class="sec-body mt-2">
-                            <p>Urządzenie DroneGen Mx zamknięte jest w obudowie wykonanej w technologii druku 3D, gwarantującej niską masę oraz odporność mechaniczną. W skład zestawu wchodzi wydajna antena typu GP 5/8 o zysku 6 dBi. System dostępny jest w wariancie z wbudowanym modułem GNSS (GPS) oraz w wersji stacjonarnej.</p>
+                            <p>Urządzenie DroneGen Mx zamknięte jest w obudowie wykonanej w technologii druku 3D, zapewniającej niską masę oraz odporność mechaniczną. W zestawie znajduje się antena typu GP 5/8 o zysku 6 dBi. System dostępny jest w wariancie z modułem GNSS (GPS) oraz w wersji stacjonarnej.</p>
                         </div>
                     </div>
 
@@ -353,7 +397,7 @@
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                             <div class="lg:col-span-7 sec-body">
                                 <p><strong>Co podlega konfiguracji:</strong> Centrum ugrupowania roju (szerokość i długość geograficzna), odsunięcie stanowiska operatora na wschód w metrach, przesunięcie północne (0–100 m w trybie GPS) oraz źródło pozycji (współrzędne statyczne lub aktywny moduł GNSS/GPS).</p>
-                                <p><strong>Wpływ na generator:</strong> Definiuje globalną bazę geograficzną, wokół której algorytm rozmieszcza roje dronów. Pozwala na precyzyjne symulowanie punktu startu nalotu w odniesieniu do realnego terenu operacyjnego z dokładnością do pełnych koordynatów z Google Maps.</p>
+                                <p><strong>Wpływ na generator:</strong> Definiuje globalną bazę geograficzną, wokół której algorytm rozmieszcza obiekty w symulacji. Pozwala na odniesienie punktu startu do zadanego terenu szkoleniowego z dokładnością do współrzędnych geograficznych.</p>
                             </div>
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap5.jpg', 'snap5 — Położenie bazowe i współrzędne')">
@@ -362,7 +406,7 @@
                                     <div class="metal-corner corner-bl" style="width:20px;height:20px;"></div>
                                     <div class="metal-corner corner-br" style="width:20px;height:20px;"></div>
                                     <div class="sim-thumb-inner">
-                                        <img src="images/snap5.jpg" alt="snap5.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=snap5.jpg';">
+                                        <img src="images/snap5.jpg" alt="snap5 — położenie bazowe i współrzędne" loading="lazy" onerror="this.style.display='none';">
                                     </div>
                                 </div>
                             </div>
@@ -374,8 +418,8 @@
                         <h2 class="sec-heading">snap6 — Wysokość przelotowa i wahania</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> Wysokość przelotowa roju (w metrach AGL, max 2000 m), wysokość operatora (domyślnie 5 m, max 10 m), wahania wysokości roju (±% max 25%) oraz wahania rozstawu (±% max 25%).</p>
-                                <p><strong>Wpływ na generator:</strong> Ustala pułap operacyjny formacji nad tłem terenu. Wprowadzenie wahaniowych zakłóceń procentowych sprawia, że pozycje celów w roju nie są statyczne, lecz dynamicznie falują, co uwiarygadnia symulację w systemach rozpoznania i uniemożliwia algorytmom C-UAS łatwe odfiltrowanie sztucznego wzorca.</p>
+                                <p><strong>Co podlega konfiguracji:</strong> Wysokość przelotowa roju (w metrach AGL, maks. 2000 m), wysokość operatora (domyślnie 5 m, maks. 10 m), wahania wysokości roju (±% maks. 25%) oraz wahania rozstawu (±% maks. 25%).</p>
+                                <p><strong>Wpływ na generator:</strong> Ustala pułap operacyjny formacji nad terenem. Wprowadzenie procentowych wahań sprawia, że pozycje obiektów nie są w pełni statyczne, co urealnia przebieg testów w systemach rozpoznania i detekcji.</p>
                             </div>
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap6.jpg', 'snap6 — Wysokość przelotowa i wahania')">
@@ -384,7 +428,7 @@
                                     <div class="metal-corner corner-bl" style="width:20px;height:20px;"></div>
                                     <div class="metal-corner corner-br" style="width:20px;height:20px;"></div>
                                     <div class="sim-thumb-inner">
-                                        <img src="images/snap6.jpg" alt="snap6.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=snap6.jpg';">
+                                        <img src="images/snap6.jpg" alt="snap6 — wysokość przelotowa i wahania" loading="lazy" onerror="this.style.display='none';">
                                     </div>
                                 </div>
                             </div>
@@ -396,8 +440,8 @@
                         <h2 class="sec-heading">snap7 — Geometria szyku i liczebność roju</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> Liczba dronów w roju (1–400 szt.), rozstaw między celami w metrach (max 500 m), kształt formacji (kwadrat, okrąg, chmura, szyk V, random, hex, spiral), kierunek obrotu formacji (0–360°) oraz pole powierzchni (zacienione, wyliczane automatycznie).</p>
-                                <p><strong>Wpływ na generator:</strong> Określa gęstość ugrupowania i zajmowaną przestrzeń powietrzną w kilometrach kwadratowych. Zmiana geometrii drastycznie wpływa na strukturę rozgłaszanych pakietów Remote ID oraz obciążenie czasowe cyklu obliczeniowego procesora.</p>
+                                <p><strong>Co podlega konfiguracji:</strong> Liczba obiektów w formacji (aktualnie do <strong>600 szt.</strong> — limit ten jest powiązany z firmware i może się zmieniać w poszczególnych wersjach oprogramowania), rozstaw między celami w metrach (maks. 500 m), kształt formacji (kwadrat, okrąg, chmura, szyk V, random, hex, spiral), kierunek obrotu formacji (0–360°) oraz pole powierzchni wyliczane automatycznie.</p>
+                                <p><strong>Wpływ na generator:</strong> Określa gęstość ugrupowania i zajmowany obszar. Zmiana geometrii oraz liczby obiektów wpływa na częstotliwość rozgłaszania pakietów Remote ID i obciążenie cyklu obliczeniowego układu; maksymalna obsługiwana liczebność roju zależy od aktualnej wersji firmware.</p>
                             </div>
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap7.jpg', 'snap7 — Geometria szyku i liczebność roju')">
@@ -406,7 +450,7 @@
                                     <div class="metal-corner corner-bl" style="width:20px;height:20px;"></div>
                                     <div class="metal-corner corner-br" style="width:20px;height:20px;"></div>
                                     <div class="sim-thumb-inner">
-                                        <img src="images/snap7.jpg" alt="snap7.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=snap7.jpg';">
+                                        <img src="images/snap7.jpg" alt="snap7 — geometria szyku i liczebność roju" loading="lazy" onerror="this.style.display='none';">
                                     </div>
                                 </div>
                             </div>
@@ -418,8 +462,8 @@
                         <h2 class="sec-heading">snap8 — Tożsamość OpenDroneID i klasyfikacja EU</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> UASID formacji (max 15 znaków), ID operatora, prefiks MAC Wi-Fi, typ drona (multirotor, samolot, helikopter itp.), kategoria OpenDroneID EU (Specific, Open, Certified) oraz klasa EU (domyślnie C6 BVLOS).</p>
-                                <p><strong>Wpływ na generator:</strong> Wprowadza zgodność cyfrową z międzynarodowymi standardami OpenDroneID. Określa, jak urządzenie jest identyfikowane przez skanery cywilne i wojskowe oraz w jakiej klasie operacyjnej symulowany jest nalot.</p>
+                                <p><strong>Co podlega konfiguracji:</strong> UASID formacji (maks. 15 znaków), ID operatora, prefiks MAC Wi-Fi, typ drona (multirotor, samolot, helikopter itp.), kategoria OpenDroneID EU (Specific, Open, Certified) oraz klasa EU (domyślnie C6 BVLOS).</p>
+                                <p><strong>Wpływ na generator:</strong> Określa strukturę pól identyfikacyjnych w nadawanych pakietach OpenDroneID zgodnie z przyjętymi standardami. W testach należy stosować wyłącznie własne lub testowe identyfikatory zgodne z przepisami i zasadami projektu.</p>
                             </div>
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap8.jpg', 'snap8 — Tożsamość OpenDroneID i klasyfikacja EU')">
@@ -428,7 +472,7 @@
                                     <div class="metal-corner corner-bl" style="width:20px;height:20px;"></div>
                                     <div class="metal-corner corner-br" style="width:20px;height:20px;"></div>
                                     <div class="sim-thumb-inner">
-                                        <img src="images/snap8.jpg" alt="snap8.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=snap8.jpg';">
+                                        <img src="images/snap8.jpg" alt="snap8 — tożsamość OpenDroneID i klasyfikacja EU" loading="lazy" onerror="this.style.display='none';">
                                     </div>
                                 </div>
                             </div>
@@ -440,8 +484,8 @@
                         <h2 class="sec-heading">snap9 — Radio i parametry transmisji TX</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> Kanał Wi-Fi w zoptymalizowanym pasmie 2.4 GHz (kanały 1, 6, 11), moc nadawcza TX w dBm zgodnie z możliwościami sprzętowymi (21, 20, 18.5, 17, 15, 13, 11, 8, 5, 2 dBm), interwały min/max (50–500 ms) oraz tryb symulacji awarii.</p>
-                                <p><strong>Wpływ na generator:</strong> Steruje fizyczną warstwą radiową. Interwał 50–80 ms zapewnia szybkie wykrycie, natomiast 150–250 ms zapobiega kolizjom pakietów w eterze przy dużym roju 400 celów. Regulacja mocy pozwala dostosować zasięg emisyjny.</p>
+                                <p><strong>Co podlega konfiguracji:</strong> Kanał Wi-Fi w paśmie 2,4 GHz (kanały 1, 6, 11), moc nadawcza TX w dBm zgodnie z możliwościami sprzętowymi (21, 20, 18.5, 17, 15, 13, 11, 8, 5, 2 dBm), interwały min/max (50–500 ms) oraz tryb symulacji awarii.</p>
+                                <p><strong>Wpływ na generator:</strong> Steruje parametrami emisji radiowej. Krótsze interwały przyspieszają wykrycie w odbiornikach, natomiast dłuższe ograniczają zagęszczenie ramek i kolizje przy dużym roju (do aktualnego limitu firmware, np. 600 obiektów). Moc TX należy dobierać z uwzględnieniem lokalnych przepisów radiowych i warunków testu.</p>
                             </div>
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap9.jpg', 'snap9 — Radio i parametry transmisji TX')">
@@ -450,7 +494,7 @@
                                     <div class="metal-corner corner-bl" style="width:20px;height:20px;"></div>
                                     <div class="metal-corner corner-br" style="width:20px;height:20px;"></div>
                                     <div class="sim-thumb-inner">
-                                        <img src="images/snap9.jpg" alt="snap9.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=snap9.jpg';">
+                                        <img src="images/snap9.jpg" alt="snap9 — radio i parametry transmisji TX" loading="lazy" onerror="this.style.display='none';">
                                     </div>
                                 </div>
                             </div>
@@ -463,7 +507,7 @@
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                             <div class="lg:col-span-7 sec-body">
                                 <p><strong>Co podlega konfiguracji:</strong> Podgląd strumienia logów TX/RX oraz funkcja czyszczenia bufora komunikacji z mikrokontrolerem.</p>
-                                <p><strong>Wpływ na generator:</strong> Umożliwia diagnostykę w czasie rzeczywistym, weryfikację poprawności przesyłanych komend protokołu szeregowego oraz natychmiastowe wychwycenie ewentualnych błędów transmisji.</p>
+                                <p><strong>Wpływ na generator:</strong> Ułatwia bieżącą diagnostykę, kontrolę wysyłanych komend protokołu szeregowego oraz szybkie wykrywanie błędów komunikacji.</p>
                             </div>
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap10.jpg', 'snap10 — Terminal transmisji szeregowej')">
@@ -472,7 +516,7 @@
                                     <div class="metal-corner corner-bl" style="width:20px;height:20px;"></div>
                                     <div class="metal-corner corner-br" style="width:20px;height:20px;"></div>
                                     <div class="sim-thumb-inner">
-                                        <img src="images/snap10.jpg" alt="snap10.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=snap10.jpg';">
+                                        <img src="images/snap10.jpg" alt="snap10 — terminal transmisji szeregowej" loading="lazy" onerror="this.style.display='none';">
                                     </div>
                                 </div>
                             </div>
@@ -484,8 +528,8 @@
                         <h2 class="sec-heading">snap11 — Status modułu i telemetria administratora</h2>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                             <div class="lg:col-span-7 sec-body">
-                                <p><strong>Co podlega konfiguracji:</strong> Panel podglądu statystyk nadawania: przepływność pakietowa (PPS), licznik ramek wysanych (TX OK) i odrzuconych (TX ERR), czas pełnego cyklu roju, wolna pamięć operacyjna (RAM) oraz status fixu satelitarnego GPS.</p>
-                                <p><strong>Wpływ na generator:</strong> Dostarcza kluczowych informacji diagnostycznych o obciążeniu systemu i efektywności emisji radiowej w warunkach polowych.</p>
+                                <p><strong>Co podlega konfiguracji:</strong> Panel podglądu statystyk nadawania: przepływność pakietowa (PPS), licznik ramek wysłanych (TX OK) i odrzuconych (TX ERR), czas pełnego cyklu roju, wolna pamięć operacyjna (RAM) oraz status fixu satelitarnego GPS.</p>
+                                <p><strong>Wpływ na generator:</strong> Dostarcza informacji diagnostycznych o obciążeniu układu i stabilności emisji podczas testów.</p>
                             </div>
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap11.jpg', 'snap11 — Status modułu i telemetria administratora')">
@@ -494,7 +538,7 @@
                                     <div class="metal-corner corner-bl" style="width:20px;height:20px;"></div>
                                     <div class="metal-corner corner-br" style="width:20px;height:20px;"></div>
                                     <div class="sim-thumb-inner">
-                                        <img src="images/snap11.jpg" alt="snap11.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=snap11.jpg';">
+                                        <img src="images/snap11.jpg" alt="snap11 — status modułu i telemetria administratora" loading="lazy" onerror="this.style.display='none';">
                                     </div>
                                 </div>
                             </div>
@@ -507,7 +551,7 @@
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                             <div class="lg:col-span-7 sec-body">
                                 <p><strong>Co podlega konfiguracji:</strong> Wybór aktywnego portu COM oraz inicjalizacja prędkości 115200 bps dla połączenia szeregowego z mikrokontrolerem.</p>
-                                <p><strong>Wpływ na generator:</strong> Umożliwia stabilne nawiązanie i utrzymanie dwukierunkowej sesji komunikacyjnej między aplikacją PC a modułem nadawczym.</p>
+                                <p><strong>Wpływ na generator:</strong> Zapewnia nawiązanie i utrzymanie stabilnej sesji komunikacyjnej między aplikacją konfiguracyjną a modułem nadawczym.</p>
                             </div>
                             <div class="lg:col-span-5 flex justify-center">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/snap12.jpg', 'snap12 — Skanowanie portów szeregowych COM')">
@@ -516,7 +560,7 @@
                                     <div class="metal-corner corner-bl" style="width:20px;height:20px;"></div>
                                     <div class="metal-corner corner-br" style="width:20px;height:20px;"></div>
                                     <div class="sim-thumb-inner">
-                                        <img src="images/snap12.jpg" alt="snap12.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=snap12.jpg';">
+                                        <img src="images/snap12.jpg" alt="snap12 — skanowanie portów szeregowych COM" loading="lazy" onerror="this.style.display='none';">
                                     </div>
                                 </div>
                             </div>
@@ -531,7 +575,7 @@
 
     <!-- STOPKA -->
     <footer class="w-full text-center py-6 mt-8 border-t border-zinc-800 text-xs text-zinc-500 font-mono tracking-widest">
-        MaxGyver 2024 CE EU • RemoteID zgodny z: REG 2019/945 | ASTM F3411-22a | ASD-STAN prEN 4709-002 • all rights reserved
+        MaxGyver • RemoteID zgodny z: REG 2019/945 | ASTM F3411-22a | ASD-STAN prEN 4709-002 • all rights reserved
     </footer>
 
     <!-- === LIGHTBOX === -->
@@ -556,8 +600,10 @@
     <script>
         function openLightbox(src, caption) {
             var lb = document.getElementById('lightbox');
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox-img').alt = caption || '';
+            var img = document.getElementById('lightbox-img');
+            img.style.display = 'block';
+            img.src = src;
+            img.alt = caption || '';
             document.getElementById('lightbox-caption').textContent = caption || '';
             lb.classList.add('active');
             document.body.style.overflow = 'hidden';

@@ -6,8 +6,8 @@
 
     <!-- SEO Google -->
     <title>Inne Projekty – Taktyczne Systemy Zrzutowe Dronów 3D | DroneAtak</title>
-    <meta name="description" content="Autorskie projekty druku 3D systemów zrzutowych dla dronów (granaty 40mm, F1, RG42, RPG-7). Dedykowane dla dronów 10 cali, modeli Talon i Tarot w szkoleniu pilotów.">
-    <meta name="keywords" content="system zrzutu dron, zrzut granatu, druk 3D, Cults3D, Talon, Tarot, drony 10 cali, FPV, DroneAtak">
+    <meta name="description" content="Autorskie projekty druku 3D systemów zrzutowych dla dronów (40mm, F1, RG42, RPG-7). Dedykowane dla dronów 10 cali, modeli Talon i Tarot w szkoleniu pilotów.">
+    <meta name="keywords" content="system zrzutu dron, zrzut 3D, druk 3D, Cults3D, Talon, Tarot, drony 10 cali, FPV, DroneAtak">
     <meta name="robots" content="index, follow">
     <meta name="author" content="DroneAtak">
     <link rel="canonical" href="https://droneatak.pl/inne_projekty.html">
@@ -15,7 +15,7 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Inne Projekty – Taktyczne Systemy Zrzutowe | DroneAtak">
-    <meta property="og:description" content="Kolekcja modeli druku 3D zrzutów amunicji i granatów ćwiczebnych dla dronów FPV i płatowców.">
+    <meta property="og:description" content="Kolekcja modeli druku 3D mechanizmów zrzutowych dla dronów FPV i płatowców szkoleniowych.">
     <meta property="og:url" content="https://droneatak.pl/inne_projekty.html">
     <meta property="og:image" content="https://droneatak.pl/images/g2.png">
     <meta property="og:locale" content="pl_PL">
@@ -195,6 +195,11 @@
             100% { opacity: 1; text-shadow: 0 0 8px #ffaa00, 0 0 15px #ffaa00, 0 0 30px #ffaa00, 0 0 60px #ff6600, 0 0 90px #ff6600; }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            .neon-title { animation: none; }
+            .project-img, .nav-btn, .config-item { transition: none; }
+        }
+
         .config-item {
             border: 1px solid rgba(55, 65, 81, 0.5);
             background: rgba(15, 18, 25, 0.6);
@@ -248,7 +253,7 @@
         <!-- BANER GŁÓWNY -->
         <section class="w-full">
             <div class="main-banner w-full h-auto">
-                <img src="images/g2.png" alt="Główna grafika taktyczna" class="main-graphic">
+                <img src="images/g2.png" alt="Główna grafika taktyczna" class="main-graphic" onerror="this.style.display='none';">
             </div>
         </section>
 
@@ -259,7 +264,7 @@
             <a href="DroneGen.html" class="nav-btn rounded">DroneGen</a>
             <a href="symulator.html" class="nav-btn rounded">Symulator</a>
             <a href="odbiornik.html" class="nav-btn rounded">Odbiornik</a>
-            <a href="police_drone_scanner.html" class="nav-btn rounded">Police drone scanner</a>
+            <a href="scanner.html" class="nav-btn rounded">Police drone scanner</a>
             <a href="pobieranie.html" class="nav-btn rounded">Pobieranie</a>
             <a href="inne_projekty.html" class="nav-btn active rounded">Inne projekty</a>
             <a href="kontakt.html" class="nav-btn rounded">Kontakt</a>
@@ -285,19 +290,27 @@
                         <h1 class="neon-title sm:text-2xl">Projekty powiązane ze szkoleniem pilotów dronów</h1>
                     </div>
 
+                    <!-- ZASADY UŻYCIA -->
+                    <div class="config-item mb-6">
+                        <h2 class="sec-heading">Warunki wykorzystania modeli szkoleniowych</h2>
+                        <div class="sec-body">
+                            <p>Prezentowane modele 3D mechanizmów zrzutowych przeznaczone są wyłącznie do zastosowań szkoleniowych i ćwiczebnych (np. zrzut ładunków lub makiet szkoleniowych) w wyznaczonych strefach za zgodą ich zarządcy. Pełne zasady i ograniczenia opisano na <a href="index.html" class="text-amber-400 underline hover:text-amber-300">stronie głównej</a>.</p>
+                        </div>
+                    </div>
+
                     <!-- PROJEKT 1 -->
                     <div class="config-item mb-6">
                         <h2 class="sec-heading">System zrzutu granatów 40mm (8 x 1) - Szkoleniowy</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-3">
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p01.jpg" alt="Zdjęcie p01.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p01.jpg';">
+                                <img src="images/p01.jpg" alt="System zrzutu 40mm (8 x 1) – widok 1" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p02.jpg" alt="Zdjęcie p02.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p02.jpg';">
+                                <img src="images/p02.jpg" alt="System zrzutu 40mm (8 x 1) – widok 2" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="sec-body">
-                            <p>Prosty i niezawodny system zrzutu 8 sztuk amunicji lub granatów szkoleniowych kalibru 40mm przeznaczony do montażu na dronach. Konstrukcja zoptymalizowana pod kątem łatwego druku 3D oraz bezawaryjnego działania podczas ćwiczeń taktycznych i szkoleń pilotów.</p>
+                            <p>Prosty mechanizm zrzutu 8 ładunków lub makiet szkoleniowych kalibru 40 mm przeznaczony do montażu na dronach. Konstrukcja dostosowana do druku 3D oraz pracy podczas ćwiczeń taktycznych i treningów pilotów.</p>
                             <div class="mt-4 pt-2 border-t border-zinc-800/80">
                                 <a href="https://cults3d.com/en/3d-model/gadget/polnish-drone-drop-grenade-40mm-8-x-1-for-training-wery-simple" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded hover:bg-amber-500/20 hover:border-amber-500 transition-all">
                                     <span>Zobacz projekt na Cults3D</span>
@@ -312,14 +325,14 @@
                         <h2 class="sec-heading">Prosty system zrzutu granatów F1 dla modelu Talon</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-3">
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p03.jpg" alt="Zdjęcie p03.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p03.jpg';">
+                                <img src="images/p03.jpg" alt="System zrzutu dla modelu Talon – widok 1" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p04.jpg" alt="Zdjęcie p04.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p04.jpg';">
+                                <img src="images/p04.jpg" alt="System zrzutu dla modelu Talon – widok 2" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="sec-body">
-                            <p>Lekki i prosty mechanizm zrzutu granatu F1 przeznaczony do montażu na samolocie bezzałogowym / płatowcu Talon. Dedykowany do treningów precyzyjnego zrzutu z modeli samolotów.</p>
+                            <p>Lekki mechanizm zrzutu ładunku szkoleniowego typu F1 przeznaczony do montażu na płatowcu / samolocie bezzałogowym Talon. Dedykowany do treningów zrzutu z modeli samolotów.</p>
                             <div class="mt-4 pt-2 border-t border-zinc-800/80">
                                 <a href="https://cults3d.com/en/3d-model/gadget/a-very-simple-polish-f1-grenade-drop-system-from-a-talon-aircraft-model" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded hover:bg-amber-500/20 hover:border-amber-500 transition-all">
                                     <span>Zobacz projekt na Cults3D</span>
@@ -334,14 +347,14 @@
                         <h2 class="sec-heading">System zrzutu granatów 40mm x 6 Mark4 v2 (Dron 10 cali)</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-3">
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p05.jpg" alt="Zdjęcie p05.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p05.jpg';">
+                                <img src="images/p05.jpg" alt="System zrzutu 40mm x 6 Mark4 v2 – widok 1" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p06.jpg" alt="Zdjęcie p06.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p06.jpg';">
+                                <img src="images/p06.jpg" alt="System zrzutu 40mm x 6 Mark4 v2 – widok 2" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="sec-body">
-                            <p>Zaawansowany moduł zrzutowy na 6 granatów szkoleniowych 40mm, dedykowany do dronów o średnicy ramy 10 cali. Wersja Mark4 v2 zapewnia bezpieczne blokowanie i precyzyjne zwalnianie ładunku.</p>
+                            <p>Moduł zrzutowy na 6 ładunków szkoleniowych 40 mm, dedykowany do dronów o średnicy ramy 10 cali. Wersja Mark4 v2 zapewnia blokowanie oraz zwalnianie ładunku podczas ćwiczeń.</p>
                             <div class="mt-4 pt-2 border-t border-zinc-800/80">
                                 <a href="https://cults3d.com/en/3d-model/tool/polish-drop-system-40mm-grenade-x-6-mark4-v2-10-inch-simple" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded hover:bg-amber-500/20 hover:border-amber-500 transition-all">
                                     <span>Zobacz projekt na Cults3D</span>
@@ -356,14 +369,14 @@
                         <h2 class="sec-heading">Uniwersalny system zrzutu F1 / RGO88 / RG42 (Dron 10 cali)</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-3">
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p07.jpg" alt="Zdjęcie p07.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p07.jpg';">
+                                <img src="images/p07.jpg" alt="Uniwersalny system zrzutu F1 / RGO88 / RG42 – widok 1" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p08.jpg" alt="Zdjęcie p08.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p08.jpg';">
+                                <img src="images/p08.jpg" alt="Uniwersalny system zrzutu F1 / RGO88 / RG42 – widok 2" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="sec-body">
-                            <p>Uniwersalny system zrzutowy kompatybilny z wieloma typami granatów szkoleniowych i ćwiczebnych (F1, RGO-88, RG-42). Zaprojektowany z myślą o uniwersalnych dronach 10-calowych.</p>
+                            <p>Uniwersalny system zrzutowy dostosowany do ładunków lub makiet szkoleniowych typu F1, RGO-88 oraz RG-42, zaprojektowany z myślą o dronach 10-calowych.</p>
                             <div class="mt-4 pt-2 border-t border-zinc-800/80">
                                 <a href="https://cults3d.com/en/3d-model/tool/polish-drop-system-universal-f1-rro88-rg42-10-inch-drone" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded hover:bg-amber-500/20 hover:border-amber-500 transition-all">
                                     <span>Zobacz projekt na Cults3D</span>
@@ -378,14 +391,14 @@
                         <h2 class="sec-heading">System zrzutu granatów 40mm M433 / NGC1-40 x 6 Mark4 v2</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-3">
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p09.jpg" alt="Zdjęcie p09.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p09.jpg';">
+                                <img src="images/p09.jpg" alt="System zrzutu 40mm M433 / NGC1-40 x 6 – widok 1" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p10.jpg" alt="Zdjęcie p10.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p10.jpg';">
+                                <img src="images/p10.jpg" alt="System zrzutu 40mm M433 / NGC1-40 x 6 – widok 2" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="sec-body">
-                            <p>Wyspecjalizowany system zrzutowy na 6 granatów 40mm M433 / NGC1-40 przeznaczony do ciężkich dronów szkoleniowych 10-calowych. Charakteryzuje się wzmocnioną konstrukcją i ergonomicznym montażem.</p>
+                            <p>System zrzutowy na 6 ładunków lub makiet szkoleniowych 40 mm M433 / NGC1-40 przeznaczony do dronów szkoleniowych 10-calowych.</p>
                             <div class="mt-4 pt-2 border-t border-zinc-800/80">
                                 <a href="https://cults3d.com/en/3d-model/gadget/polish-drop-system-40mm-m433-ngc1-40-grenade-x-6-mark4-v2-10-inch" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded hover:bg-amber-500/20 hover:border-amber-500 transition-all">
                                     <span>Zobacz projekt na Cults3D</span>
@@ -400,14 +413,14 @@
                         <h2 class="sec-heading">System zrzutu ładunków RPG-7 Mark4 v2 (Dron 10 cali)</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-3">
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p11.jpg" alt="Zdjęcie p11.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p11.jpg';">
+                                <img src="images/p11.jpg" alt="System zrzutu RPG-7 Mark4 v2 – widok 1" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p12.jpg" alt="Zdjęcie p12.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p12.jpg';">
+                                <img src="images/p12.jpg" alt="System zrzutu RPG-7 Mark4 v2 – widok 2" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="sec-body">
-                            <p>System zrzutowy przystosowany do przenoszenia i zrzutu makiet lub ładunków ćwiczebnych typu RPG-7 za pomocą dronów wielowirnikowych z ramą 10 cali.</p>
+                            <p>System zrzutowy przystosowany do podwieszania i zwalniania makiet lub ładunków ćwiczebnych typu RPG-7 za pomocą dronów wielowirnikowych z ramą 10 cali.</p>
                             <div class="mt-4 pt-2 border-t border-zinc-800/80">
                                 <a href="https://cults3d.com/en/3d-model/tool/polish-drop-system-rpg7-mark4-v2-10-inch" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded hover:bg-amber-500/20 hover:border-amber-500 transition-all">
                                     <span>Zobacz projekt na Cults3D</span>
@@ -422,14 +435,14 @@
                         <h2 class="sec-heading">System zrzutu granatów F1 i RG42 dla ramy Tarot</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-3">
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p13.jpg" alt="Zdjęcie p13.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p13.jpg';">
+                                <img src="images/p13.jpg" alt="System zrzutu dla ramy Tarot – widok 1" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                             <div class="overflow-hidden rounded border border-zinc-700/60 bg-zinc-900/50 flex items-center justify-center">
-                                <img src="images/p14.jpg" alt="Zdjęcie p14.jpg" class="project-img" onerror="this.onerror=null; this.src='https://placehold.co/600x400/182026/f59e0b?text=p14.jpg';">
+                                <img src="images/p14.jpg" alt="System zrzutu dla ramy Tarot – widok 2" loading="lazy" class="project-img" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="sec-body">
-                            <p>System zrzutu granatów F1 oraz RG42 stworzony specjalnie dla popularnej platformy ramy Tarot. Zapewnia stabilny montaż i pewny mechanizm zwalniający.</p>
+                            <p>System zrzutu ładunków szkoleniowych F1 oraz RG-42 przeznaczony dla platformy ramy Tarot. Zapewnia stabilny montaż oraz mechanizm zwalniający.</p>
                             <div class="mt-4 pt-2 border-t border-zinc-800/80">
                                 <a href="https://cults3d.com/en/3d-model/tool/polish-drone-drop-grenade-f1-and-rg42-for-tarot-frame" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-bold uppercase text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded hover:bg-amber-500/20 hover:border-amber-500 transition-all">
                                     <span>Zobacz projekt na Cults3D</span>
@@ -445,9 +458,9 @@
 
     </main>
 
-    <!-- UJEDNOLICONA STOPKA -->
+    <!-- STOPKA -->
     <footer class="w-full text-center py-6 mt-8 border-t border-zinc-800 text-xs text-zinc-500 font-mono tracking-widest">
-        MaxGyver 2024 CE EU • RemoteID zgodny z: REG 2019/945 | ASTM F3411-22a | ASD-STAN prEN 4709-002 • all rights reserved
+        MaxGyver • RemoteID zgodny z: REG 2019/945 | ASTM F3411-22a | ASD-STAN prEN 4709-002 • all rights reserved
     </footer>
 
 </body>

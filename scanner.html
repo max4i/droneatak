@@ -312,7 +312,7 @@
         .lightbox-frame {
             position: relative;
             width: auto;
-            max-width: 92vw;
+            max-width: min(92vw, 1400px);
             max-height: 92vh;
             background: rgba(15, 18, 25, 0.96);
             padding: 20px 24px 16px;
@@ -401,7 +401,7 @@
         <!-- BANER GŁÓWNY -->
         <section class="w-full">
             <div class="main-banner w-full h-auto">
-                <img src="images/g2.png" alt="Główna grafika taktyczna" class="main-graphic" onerror="this.onerror=null; this.src='https://placehold.co/1200x600/182026/e5a93c?text=Baner+Główny';">
+                <img src="images/g2.png" alt="Główna grafika taktyczna" class="main-graphic" onerror="this.onerror=null; this.style.display='none';">
             </div>
         </section>
 
@@ -445,7 +445,7 @@
                         <h2 class="sec-heading">Podstawowe działanie — wyłapywanie dronów policyjnych w trasie</h2>
                         <div class="sec-body">
                             <p>Urządzenie zostało stworzone <strong>dla kierowców</strong> (nie dla służb) jako ostrzeżenie przed dronami wykorzystywanymi w polskiej Policji — przede wszystkim przez <strong>drogówkę</strong>. Baza skupia się na dronach kojarzonych z ruchem drogowym i nie zawiera kodów dronów przeznaczonych do poszukiwań ludzi ani akcji antyterrorystycznych.</p>
-                            <p>Skaner wykrywa wszystkie drony nadające sygnał Remote ID / OpenDroneID w zasięgu odbioru i <strong>nie jest wykrywalny przez służby</strong> — układ nasłuchowy działa wyłącznie jak pasywny odbiornik radiowy (nic nie emituje w eter), a w zwykłej jeździe pracuje w pełni samodzielnie. <strong>Połączenie Wi-Fi z panelem WWW służy wyłącznie do konfiguracji</strong> oraz późniejszego sprawdzenia historii lub mapy i nie jest potrzebne podczas prowadzenia auta.</p>
+                            <p>Skaner wykrywa wszystkie drony nadające sygnał Remote ID / OpenDroneID w zasięgu odbioru i <strong>nie jest wykrywalny przez służby</strong> w zakresie nasłuchu radiowego — tor odbiorczy działa wyłącznie pasywnie (nie emituje sygnałów detekcyjnych w eter), a w zwykłej jeździe urządzenie pracuje w pełni samodzielnie. <strong>Połączenie Wi-Fi z panelem WWW służy wyłącznie do konfiguracji</strong> oraz późniejszego sprawdzenia historii lub mapy i nie jest potrzebne podczas prowadzenia auta.</p>
                             <ul>
                                 <li><strong>Dron z listy znanych dronów policyjnych (drogówka):</strong> zaczyna szybko migać <strong>czerwona dioda LED</strong> (domyślnie <strong>10 Hz</strong>) i słychać <strong>5 dźwięków ostrzegawczych</strong> (domyślny czas impulsu <strong>600 ms</strong>). Oznacza to, że w okolicy znajduje się dron z bazy policyjnej.</li>
                                 <li><strong>Zwykły / inny dron w zasięgu:</strong> szybko miga <strong>zielona dioda LED</strong> (domyślnie <strong>5 Hz</strong>) i rozlegają się <strong>3 dźwięki ostrzegawcze</strong> (domyślny czas impulsu <strong>600 ms</strong>).</li>
@@ -473,7 +473,7 @@
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                 <div class="sim-thumb-inner">
-                                    <img src="images/p1.jpg" alt="p1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=p1.jpg';">
+                                    <img src="images/p1.jpg" alt="p1.jpg" onerror="this.onerror=null; this.style.display='none';">
                                 </div>
                             </div>
                             <div class="sim-thumb-card-framed" onclick="openLightbox('images/p2.jpg', 'Skaner dronów policyjnych — widok z anteną GP 5/8')">
@@ -482,7 +482,7 @@
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                 <div class="sim-thumb-inner">
-                                    <img src="images/p2.jpg" alt="p2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=p2.jpg';">
+                                    <img src="images/p2.jpg" alt="p2.jpg" onerror="this.onerror=null; this.style.display='none';">
                                 </div>
                             </div>
                             <div class="sim-thumb-card-framed" onclick="openLightbox('images/p3.jpg', 'Skaner dronów policyjnych — panel przedni i sygnalizacja LED')">
@@ -491,7 +491,7 @@
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                 <div class="sim-thumb-inner">
-                                    <img src="images/p3.jpg" alt="p3.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=p3.jpg';">
+                                    <img src="images/p3.jpg" alt="p3.jpg" onerror="this.onerror=null; this.style.display='none';">
                                 </div>
                             </div>
                         </div>
@@ -502,7 +502,7 @@
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                 <div class="sim-thumb-inner">
-                                    <img src="images/p4.jpg" alt="p4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=p4.jpg';">
+                                    <img src="images/p4.jpg" alt="p4.jpg" onerror="this.onerror=null; this.style.display='none';">
                                 </div>
                             </div>
                             <div class="sim-thumb-card-framed" onclick="openLightbox('images/p5.jpg', 'Skaner dronów policyjnych — zestaw do auta')">
@@ -511,12 +511,12 @@
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                 <div class="sim-thumb-inner">
-                                    <img src="images/p5.jpg" alt="p5.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=p5.jpg';">
+                                    <img src="images/p5.jpg" alt="p5.jpg" onerror="this.onerror=null; this.style.display='none';">
                                 </div>
                             </div>
                         </div>
                         <div class="sec-body mt-2">
-                            <p><strong>Do czego służy:</strong> to kompaktowy, w 100% pasywny i <strong>niewykrywalny przez służby</strong> odbiornik radiowy stworzony z myślą o kierowcach, który nasłuchuje eter pod kątem sygnałów Remote ID / OpenDroneID — ze szczególnym naciskiem na drony policyjne (drogówka), przy jednoczesnym wykrywaniu wszystkich dronów nadających ten sygnał. Własna sieć Wi-Fi i panel WWW pod adresem <code>192.168.4.1</code> służą wyłącznie do konfiguracji parametrów oraz przeglądania historii i mapy — do zwykłego działania w trasie nie są potrzebne.</p>
+                            <p><strong>Do czego służy:</strong> to kompaktowy, w 100% pasywny i <strong>niewykrywalny przez służby</strong> odbiornik radiowy stworzony z myślą o kierowcach, który nasłuchuje eter pod kątem sygnałów Remote ID / OpenDroneID — ze szczególnym naciskiem na drony policyjne (drogówka), przy jednoczesnym wykrywaniu wszystkich dronów nadających ten sygnał. Lokalny punkt dostępowy Wi-Fi i panel WWW pod adresem <code>192.168.4.1</code> służą wyłącznie do konfiguracji parametrów oraz przeglądania historii i mapy — do zwykłego działania w trasie nie są potrzebne.</p>
                             <p><strong>Dla kogo:</strong> dla kierowców pokonujących trasy, którzy chcą mieć dyskretne, bezwzrokowe, dźwiękowo-świetlne ostrzeżenie w kabinie bez ekranu rozpraszającego uwagę w nocy.</p>
                             <div class="mt-3">
                                 <span class="badge-tech">100% pasywny • niewykrywalny</span>
@@ -532,7 +532,7 @@
                     <div class="config-item">
                         <h2 class="sec-heading">Szczegóły techniczne odbioru i pełna dyskrecja</h2>
                         <div class="sec-body">
-                            <p>Urządzenie działa pasywnie — wyłącznie odbiera pakiety radiowe, nic nie nadaje w eter i nie zakłóca elektroniki pojazdu, dzięki czemu <strong>nie jest wykrywalne przez służby</strong> (nie emituje sygnałów radarowych ani radiowych zdradzających obecność skanera w aucie). Nasłuchuje sygnałów <strong>Wi-Fi</strong> oraz <strong>Bluetooth</strong> w standardzie <strong>Remote ID / OpenDroneID</strong> (zgodnie z przepisami UE i ASTM F3411), dekodując dane nadawane przez drony, takie jak numer ID drona, identyfikator operatora, pozycja GPS, wysokość, prędkość i kierunek lotu.</p>
+                            <p>Urządzenie działa pasywnie — wyłącznie odbiera pakiety radiowe, nie wysyła żadnych sygnałów detekcyjnych w eter i nie zakłóca elektroniki pojazdu, dzięki czemu w zakresie odbioru <strong>nie jest wykrywalne przez służby</strong>. Nasłuchuje sygnałów <strong>Wi-Fi</strong> oraz <strong>Bluetooth</strong> w standardzie <strong>Remote ID / OpenDroneID</strong> (zgodnie z przepisami UE i ASTM F3411), dekodując dane nadawane przez drony, takie jak numer ID drona, identyfikator operatora, pozycja GPS, wysokość, prędkość i kierunek lotu.</p>
                             <p>Po wyjściu drona z zasięgu i zaniku sygnału skaner po <strong>30 s</strong> wraca do stanu początkowego. Do podstawowej pracy w pojeździe wystarczy zasilanie (np. ładowarka USB do gniazda zapalniczki lub powerbank) — połączenie z telefonem przez Wi-Fi uruchamiasz tylko wtedy, gdy chcesz zmienić ustawienia, dopisać wpis do bazy lub przejrzeć zapisane loty.</p>
                             <p><strong>Co dokładnie odbiera:</strong></p>
                             <ul>
@@ -614,7 +614,7 @@
                                     <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                     <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                     <div class="sim-thumb-inner">
-                                        <img src="images/l1.jpg" alt="l1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=l1.jpg';">
+                                        <img src="images/l1.jpg" alt="l1.jpg" loading="lazy" onerror="this.onerror=null; this.style.display='none';">
                                     </div>
                                 </div>
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/l2.jpg', 'Panel konfiguracji — historia wykryć i eksport danych')">
@@ -623,7 +623,7 @@
                                     <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                     <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                     <div class="sim-thumb-inner">
-                                        <img src="images/l2.jpg" alt="l2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=l2.jpg';">
+                                        <img src="images/l2.jpg" alt="l2.jpg" loading="lazy" onerror="this.onerror=null; this.style.display='none';">
                                     </div>
                                 </div>
                             </div>
@@ -635,7 +635,7 @@
                         <h2 class="sec-heading">Obsługa w aucie i konfiguracja — krok po kroku</h2>
                         <div class="sec-body">
                             <ul>
-                                <li><strong>Krok 1.</strong> Podłącz zasilanie 5V (np. zasilacz w gnieździe zapalniczki). Skaner działa w trybie pasywnym, nie jest wykrywalny przez służby i do zwykłej jazdy nie potrzebuje telefonu ani panelu WWW.</li>
+                                <li><strong>Krok 1.</strong> Podłącz zasilanie 5V (np. zasilacz w gnieździe zapalniczki). Skaner działa w trybie pasywnym, nie jest wykrywalny przez służby w zakresie odbioru i do zwykłej jazdy nie potrzebuje telefonu ani panelu WWW.</li>
                                 <li><strong>Krok 2.</strong> W trasie obserwuj sygnalizację: zwykły dron to szybkie miganie zielonej LED (5 Hz) i 3 dźwięki; dron z listy policyjnej (drogówka) to szybkie miganie czerwonej LED (10 Hz) i 5 dźwięków.</li>
                                 <li><strong>Krok 3.</strong> Gdy wyjdziesz z zasięgu drona, po 30 s urządzenie wraca do stanu początkowego.</li>
                                 <li><strong>Krok 4.</strong> Jeśli chcesz coś skonfigurować lub sprawdzić historię na postoju, połącz się z siecią Wi-Fi „Police drone scanner” (hasło domyślne „12345678”) i otwórz w przeglądarce adres <code>192.168.4.1</code> (domyślnie <code>admin</code> / <code>policja123</code>).</li>
@@ -677,8 +677,10 @@
     <script>
         function openLightbox(src, caption) {
             var lb = document.getElementById('lightbox');
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox-img').alt = caption || '';
+            var img = document.getElementById('lightbox-img');
+            img.style.display = 'block';
+            img.src = src;
+            img.alt = caption || '';
             document.getElementById('lightbox-caption').textContent = caption || '';
             lb.classList.add('active');
             document.body.style.overflow = 'hidden';

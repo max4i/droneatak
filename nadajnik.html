@@ -15,7 +15,7 @@
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Nadajnik Remote ID Mx ECHO – Swarm Engine & ASTM F3411 | DroneAtak">
-    <meta property="og:description" content="Osobisty nadajnik Remote ID z funkcją echa Swarm Engine, możliwością lotu na dowolnych danych tożsamości i integracją z systemem ATAK.">
+    <meta property="og:description" content="Osobisty nadajnik Remote ID z funkcją echa Swarm Engine, konfiguracją danych tożsamości do celów szkoleniowych oraz integracją z systemem ATAK.">
     <meta property="og:url" content="https://droneatak.pl/nadajnik.html">
     <meta property="og:image" content="https://droneatak.pl/images/g2.png">
     <meta property="og:locale" content="pl_PL">
@@ -32,7 +32,7 @@
       "@context": "https://schema.org",
       "@type": "Product",
       "name": "Nadajnik Remote ID DroneAtak MX",
-      "description": "Osobisty nadajnik Remote ID z funkcją echa Swarm Engine, symulacją tożsamości drona i pełną zgodnością ze standardami ASTM F3411 oraz ASD-STAN.",
+      "description": "Osobisty nadajnik Remote ID z funkcją echa Swarm Engine, konfiguracją tożsamości do celów szkoleniowych i zgodnością ze standardami ASTM F3411 oraz ASD-STAN.",
       "brand": {
         "@type": "Brand",
         "name": "DroneAtak"
@@ -102,7 +102,9 @@
             background: linear-gradient(180deg, #2a2215 0%, #18130a 100%);
             border-color: #f59e0b;
             color: #f59e0b;
-            box-shadow: inset 0 0 8px rgba(245, 158, 11, 0.4), 0 0 10px rgba(245, 158, 11, 0.2);
+            box-shadow:
+                inset 0 0 8px rgba(245, 158, 11, 0.4),
+                0 0 10px rgba(245, 158, 11, 0.2);
         }
 
         .metal-frame-container {
@@ -110,7 +112,9 @@
             box-sizing: border-box;
             background: rgba(15, 18, 25, 0.85);
             padding: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.8), inset 0 0 15px rgba(0,0,0,0.5);
+            box-shadow:
+                0 15px 35px rgba(0,0,0,0.8),
+                inset 0 0 15px rgba(0,0,0,0.5);
             height: auto;
         }
 
@@ -347,19 +351,26 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
+            overflow: auto;
         }
         .lightbox-overlay.active { display: flex; }
 
         .lightbox-frame {
             position: relative;
-            width: 75vw;
-            max-width: 1400px;
-            background: rgba(15, 18, 25, 0.95);
-            padding: 20px;
+            width: auto;
+            max-width: min(92vw, 1400px);
+            max-height: 92vh;
+            background: rgba(15, 18, 25, 0.96);
+            padding: 20px 24px 16px;
             box-shadow: 0 25px 60px rgba(0,0,0,0.95), inset 0 0 20px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
         }
         @media (max-width: 900px) {
-            .lightbox-frame { width: 95vw; padding: 12px; }
+            .lightbox-frame { max-width: 95vw; max-height: 92vh; padding: 14px 16px 12px; }
         }
 
         .lightbox-frame .metal-corner { width: 32px; height: 32px; }
@@ -370,7 +381,9 @@
 
         .lightbox-img-wrapper {
             position: relative;
-            width: 100%;
+            width: auto;
+            max-width: 100%;
+            max-height: calc(92vh - 115px);
             border-radius: 4px;
             overflow: hidden;
             background-image: url('images/tlo_okna.jpg');
@@ -378,45 +391,53 @@
             background-position: center;
             box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
             padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
         }
 
         .lightbox-img-wrapper img {
-            width: 100%;
-            height: auto;
             display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: calc(92vh - 135px);
+            object-fit: contain;
             border-radius: 2px;
             border: 1px solid rgba(245, 158, 11, 0.3);
         }
 
         .lightbox-caption {
+            width: 100%;
             text-align: center;
             color: #fbbf24;
             font-family: ui-monospace, monospace;
             font-size: 0.78rem;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            margin-top: 12px;
-            padding: 8px;
+            margin-top: 10px;
+            padding: 6px 8px 2px;
             border-top: 1px solid rgba(245, 158, 11, 0.25);
         }
 
         .lightbox-close {
             position: absolute;
-            top: 10px;
-            right: 10px;
+            top: 8px;
+            right: 8px;
             width: 40px;
             height: 40px;
-            background: rgba(20, 24, 32, 0.95);
-            border: 1px solid #f59e0b;
+            background: rgba(20, 24, 32, 0.98);
+            border: 2px solid #f59e0b;
             border-radius: 4px;
             color: #f59e0b;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 900;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 30;
+            z-index: 40;
             transition: all 0.2s ease;
             font-family: monospace;
             line-height: 1;
@@ -426,6 +447,11 @@
             border-color: #dc2626;
             color: #fff;
             box-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .neon-title { animation: none; }
+            .nav-btn, .sim-thumb-card, .config-item, .lightbox-close { transition: none; }
         }
     </style>
 </head>
@@ -439,7 +465,7 @@
                 <img src="images/g2.png"
                      alt="Główna grafika taktyczna DroneAtak"
                      class="main-graphic"
-                     onerror="this.onerror=null; this.src='https://placehold.co/1200x600/182026/e5a93c?text=g2.png';">
+                     onerror="this.style.display='none';">
             </div>
         </section>
 
@@ -475,23 +501,31 @@
                     <div class="w-full pb-4 border-b border-amber-500/20 mb-6">
                         <h1 class="neon-title sm:text-2xl">Nadajnik Remote ID dla Pilota Drona</h1>
                         <p class="text-center text-zinc-400 font-mono text-xs mt-2 tracking-widest">
-                            DRONE ATAK MX • osobisty nadajnik Remote ID z funkcją echa i trybem poszukiwania treningowego.
+                            DRONE ATAK MX • osobisty nadajnik Remote ID z funkcją echa i trybem szkoleniowym.
                         </p>
+                    </div>
+
+                    <!-- ZASADY UŻYCIA -->
+                    <div class="config-item mb-6">
+                        <h2 class="sec-heading">Warunki wykorzystania w szkoleniach i testach</h2>
+                        <div class="sec-body">
+                            <p>Urządzenie przeznaczone jest wyłącznie do celów szkoleniowych, ćwiczeń operatorów oraz testów odbiorników i systemów C-UAS w wyznaczonych strefach za zgodą ich zarządcy. Zabronione jest podszywanie się pod inne podmioty, wykorzystywanie cudzych danych lub imitowanie służb — szczegółowe zasady znajdziesz na <a href="index.html" class="text-amber-400 underline hover:text-amber-300">stronie głównej</a>.</p>
+                        </div>
                     </div>
 
                     <!-- === ZDJĘCIA NADAJNIKA NA GÓRZE (n1.jpg do n4.jpg obok siebie) === -->
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 w-full">
                         <div class="sim-thumb-card" onclick="openLightbox('images/n1.jpg', 'Nadajnik Remote ID — zdjęcie 1')">
-                            <img src="images/n1.jpg" alt="n1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=n1.jpg';">
+                            <img src="images/n1.jpg" alt="Nadajnik Remote ID — widok 1" loading="lazy" onerror="this.style.display='none';">
                         </div>
                         <div class="sim-thumb-card" onclick="openLightbox('images/n2.jpg', 'Nadajnik Remote ID — zdjęcie 2')">
-                            <img src="images/n2.jpg" alt="n2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=n2.jpg';">
+                            <img src="images/n2.jpg" alt="Nadajnik Remote ID — widok 2" loading="lazy" onerror="this.style.display='none';">
                         </div>
                         <div class="sim-thumb-card" onclick="openLightbox('images/n3.jpg', 'Nadajnik Remote ID — zdjęcie 3')">
-                            <img src="images/n3.jpg" alt="n3.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=n3.jpg';">
+                            <img src="images/n3.jpg" alt="Nadajnik Remote ID — widok 3" loading="lazy" onerror="this.style.display='none';">
                         </div>
                         <div class="sim-thumb-card" onclick="openLightbox('images/n4.jpg', 'Nadajnik Remote ID — zdjęcie 4')">
-                            <img src="images/n4.jpg" alt="n4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=n4.jpg';">
+                            <img src="images/n4.jpg" alt="Nadajnik Remote ID — widok 4" loading="lazy" onerror="this.style.display='none';">
                         </div>
                     </div>
 
@@ -499,36 +533,36 @@
                     <div class="config-item mb-6">
                         <h2 class="sec-heading">O nadajniku — ogólne informacje</h2>
                         <div class="sec-body">
-                            <p><strong>Nadajnik Remote ID DroneAtak</strong> to osobiste urządzenie dla pojedynczego pilota drona, przeznaczone do szkolenia, testowania odbiorników Remote ID oraz prowadzenia ćwiczeń z zakresu świadomości sytuacyjnej. Urządzenie emituje rzeczywisty sygnał Remote ID zgodny z normami <strong>ASTM F3411</strong> i <strong>ASD-STAN</strong>, a jednocześnie pozwala na <strong>latania na dowolnych danych Remote ID</strong> — czyli na symulowanie tożsamości innego drona bez modyfikacji samej platformy latającej.</p>
-                            <p>Nadajnik jest kompaktowy, zasilany z 5 V (powerbank / telefon / ładowarka / FC) i może być zamontowany na dowolnym dronie treningowym. Dzięki niemu pilot ćwiczy procedury identyfikacji, a obsługa naziemna widzi na swoich odbiornikach dokładnie taki obraz, jaki zobaczyłaby w realnej sytuacji operacyjnej.</p>
+                            <p><strong>Nadajnik Remote ID DroneAtak</strong> to osobiste urządzenie dla pilota drona, przeznaczone do szkolenia, testowania odbiorników Remote ID oraz prowadzenia ćwiczeń z zakresu świadomości sytuacyjnej. Nadajnik emituje sygnał Remote ID zgodny z normami <strong>ASTM F3411</strong> i <strong>ASD-STAN</strong>, a jednocześnie pozwala na <strong>loty z wykorzystaniem zadanych danych Remote ID</strong> do celów szkoleniowych i testowych.</p>
+                            <p>Urządzenie jest kompaktowe, zasilane napięciem 5 V (powerbank, zasilacz, FC) i może być zamontowane na platformie treningowej. Dzięki niemu pilot ćwiczy procedury identyfikacji, a obsługa naziemna obserwuje na odbiornikach zadany obraz sytuacji.</p>
                         </div>
                     </div>
 
                     <!-- === FUNKCJA ECHA === -->
                     <div class="config-item mb-6">
-                        <h2 class="sec-heading">Funkcja echa — mylenie śladu i Swarm Engine</h2>
+                        <h2 class="sec-heading">Funkcja echa — cele pozorne i Swarm Engine</h2>
                         <div class="sec-body">
-                            <p>Jedną z kluczowych funkcji nadajnika jest <strong>tryb echa (Swarm Engine)</strong>. Po jego włączeniu nadajnik emituje dodatkowe, fałszywe pakiety Remote ID, które wyglądają jak kolejne drony znajdujące się w pobliżu rzeczywistej pozycji pilota. Obsługa naziemna widzi wtedy całą grupę obiektów jednocześnie — oryginalny dron pilota oraz rój celów pozornych.</p>
+                            <p>Jedną z kluczowych funkcji nadajnika jest <strong>tryb echa (Swarm Engine)</strong>. Po jego włączeniu nadajnik emituje dodatkowe pakiety Remote ID imitujące kolejne obiekty w pobliżu rzeczywistej pozycji drona. Obsługa naziemna widzi wtedy grupę celów: obiekt rzeczywisty oraz wygenerowane cele pozorne.</p>
                             <ul>
-                                <li><strong>Liczba ech:</strong> płynnie regulowana suwakiem w zakresie od 0 do 50 celów pozornych.</li>
-                                <li><strong>Rozrzut odległości:</strong> dystans pomiędzy dronami regulowany od 25 do 300 metrów.</li>
-                                <li><strong>Szyk roju / Ugrupowanie:</strong> wybór formacji taktycznej (np. Kwadrat / Siatka z dronem w środku).</li>
-                                <li><strong>Tożsamość i OPSEC:</strong> każde echo posiada unikalny adres MAC i sygnaturę UAS ID zsynchronizowaną z kursem. Dane ech generowane są w Pamięci RAM i nie obciążają logów.</li>
+                                <li><strong>Liczba ech:</strong> regulowana w zakresie od 0 do 50 celów pozornych.</li>
+                                <li><strong>Rozrzut odległości:</strong> dystans między obiektami regulowany od 25 do 300 metrów.</li>
+                                <li><strong>Szyk roju / ugrupowanie:</strong> wybór formacji (np. Kwadrat / Siatka z dronem w środku).</li>
+                                <li><strong>Tożsamość i OPSEC:</strong> każde echo ma własny adres MAC i sygnaturę UAS ID zsynchronizowaną z kursem. Dane ech generowane są w pamięci RAM i nie trafiają do logów lotu.</li>
                             </ul>
                         </div>
                     </div>
 
                     <!-- === TRYB RZECZYWISTEGO LOTU === -->
                     <div class="config-item mb-6">
-                        <h2 class="sec-heading">Tryb rzeczywistego lotu na dowolnych danych Remote ID</h2>
+                        <h2 class="sec-heading">Tryb rzeczywistego lotu z konfiguracją danych Remote ID</h2>
                         <div class="sec-body">
-                            <p>Nadajnik można zamontować na dowolnym dronie treningowym. Urządzenie wysyła rzeczywistą pozycję z wbudowanego modułu GPS oraz <strong>dowolne dane tożsamości Remote ID</strong> ustawione w panelu konfiguracyjnym.</p>
-                            <p>Oznacza to, że pilot może ćwiczyć lot jako:</p>
+                            <p>Nadajnik można zamontować na dronie treningowym. Urządzenie przekazuje rzeczywistą pozycję z wbudowanego modułu GNSS/GPS oraz <strong>skonfigurowane dane tożsamości Remote ID</strong> ustawione w panelu.</p>
+                            <p>W ramach testów i ćwiczeń można skonfigurować m.in.:</p>
                             <ul>
-                                <li><strong>dowolny typ statku i klasa UE</strong> — np. Quadcopter / Multirotor w klasie C6 (STS-02),</li>
-                                <li><strong>dowolny numer seryjny</strong> — np. <code>MaxGyver2024-2026</code>,</li>
-                                <li><strong>dowolny zarejestrowany operator</strong> — np. <code>POL_MAXIIII001-9x2</code> z chronionym PIN-em (OPSEC Privacy Guard),</li>
-                                <li><strong>dowolny opis misji / Self ID</strong> — np. <code>WKP</code>.</li>
+                                <li><strong>typ statku i klasę UE</strong> — np. Multirotor / Quadcopter w klasie C6 (STS-02),</li>
+                                <li><strong>numer seryjny testowy</strong> — np. <code>MaxGyver2024-2026</code>,</li>
+                                <li><strong>identyfikator operatora</strong> — np. <code>POL_MAXIIII001-9x2</code> z odcinanym przed emisją PIN-em (OPSEC Privacy Guard),</li>
+                                <li><strong>opis misji / Self ID</strong> — np. <code>WKP</code>.</li>
                             </ul>
                         </div>
                     </div>
@@ -537,26 +571,26 @@
                     <div class="config-item mb-6">
                         <h2 class="sec-heading">Dane techniczne</h2>
                         <div class="sec-body">
-                            <p><strong>Platforma mikroprocesorowa:</strong> Espressif <strong>ESP32-C3-MINI-1</strong> — procesor RISC-V 160 MHz, <strong>4 MB Flash</strong>, 400 KB SRAM, obsługa Wi-Fi 802.11 b/g/n (2,4 GHz) oraz Bluetooth 5 LE / Legacy. Interfejs USB-Serial/JTAG. Zasilanie 5 V.</p>
+                            <p><strong>Platforma mikroprocesorowa:</strong> Espressif <strong>ESP32-C3-MINI-1</strong> — procesor RISC-V 160 MHz, <strong>4 MB Flash</strong>, 400 KB SRAM, obsługa Wi-Fi 802.11 b/g/n (2,4 GHz) oraz Bluetooth 5 LE / Legacy. Interfejs USB-Serial/JTAG, zasilanie 5 V.</p>
 
-                            <p><strong>Moduł pozycjonowania GNSS / GPS:</strong> Wbudowany wysokowydajny odbiornik <strong>HT1818Z3G5L</strong> oparty na układowym rozwiązaniu <strong>AT6558R</strong> (Zhongke Micro 32-bit RISC CPU z dedykowanym blokiem cyfrowym i RF).</p>
+                            <p><strong>Moduł pozycjonowania GNSS / GPS:</strong> Wbudowany odbiornik <strong>HT1818Z3G5L</strong> oparty na układzie <strong>AT6558R</strong> (32-bit RISC CPU z blokiem cyfrowym i RF).</p>
                             <ul>
-                                <li><strong>Częstotliwość odświeżania:</strong> Ultraszybki pomiar pozycji z częstotliwością <strong>10 Hz</strong> (10 odczytów na sekundę), idealny dla wysoce dynamicznych platform FPV oraz statków powietrznych.</li>
-                                <li><strong>Interfejs i predkość UART:</strong> Magistrala szeregowa strojona na prędkość <strong>115200 bps</strong>, gwarantująca brak opóźnień i buforowania ramek NMEA.</li>
-                                <li><strong>Obsługa systemów satelitarnych:</strong> Jednoczesny, równoległy odbiór sygnałów z 6 konstelacji: <strong>BDS (BeiDou), GPS, GLONASS, GALILEO, QZSS oraz SBAS (WAAS/EGNOS/MSAS)</strong>.</li>
-                                <li><strong>Czułość i dynamika:</strong> Czułość śledzenia na poziomie <strong>-162 dBm</strong>, akwizycja na zimno -148 dBm, odporność na zakłócenia (anti-jamming) oraz ultra-szybki zimny start (&le;32 s) i gorący start (&le;1 s).</li>
+                                <li><strong>Częstotliwość odświeżania:</strong> pomiar pozycji z częstotliwością <strong>10 Hz</strong> (10 odczytów na sekundę), przydatny przy dynamicznych platformach FPV i BSP.</li>
+                                <li><strong>Interfejs i prędkość UART:</strong> magistrala szeregowa <strong>115200 bps</strong>.</li>
+                                <li><strong>Obsługa systemów satelitarnych:</strong> równoległy odbiór z konstelacji <strong>BDS (BeiDou), GPS, GLONASS, GALILEO, QZSS oraz SBAS (WAAS/EGNOS/MSAS)</strong>.</li>
+                                <li><strong>Czułość i start:</strong> czułość śledzenia na poziomie <strong>-162 dBm</strong>, akwizycja na zimno -148 dBm, odporność na zakłócenia oraz krótki czas zimnego i gorącego startu.</li>
                             </ul>
 
                             <p><strong>Moc i pasmo RF:</strong></p>
                             <ul>
-                                <li><strong>Pasmo Wi-Fi:</strong> Wybór kanału (1–13, domyślnie 6), moc nadawcza regulowana do +20 dBm (np. +8 dBm).</li>
-                                <li><strong>Moc BLE:</strong> Regulowana od 0 dBm do +21 dBm.</li>
+                                <li><strong>Pasmo Wi-Fi:</strong> wybór kanału (1–13, domyślnie 6), regulowana moc nadawcza (np. do +20 dBm / +8 dBm).</li>
+                                <li><strong>Moc BLE:</strong> regulowana w zakresie od 0 dBm do +21 dBm.</li>
                                 <li><strong>Obsługiwane protokoły:</strong> Wi-Fi Beacon 802.11, BLE 4.2 Legacy, BLE 5.0 Extended (Coded PHY).</li>
-                                <li><strong>Interwał emisji:</strong> Konfigurowalny (od 20 ms do 500 ms).</li>
+                                <li><strong>Interwał emisji:</strong> konfigurowalny (od 20 ms do 500 ms).</li>
                             </ul>
 
                             <div class="mt-4">
-                                <h3 class="sec-heading" style="font-size:0.8rem; margin-top:1rem;">Certyfikaty ESP32-C3-MINI-1</h3>
+                                <h3 class="sec-heading" style="font-size:0.8rem; margin-top:1rem;">Certyfikaty modułu ESP32-C3-MINI-1</h3>
                                 <table class="spec-table">
                                     <thead>
                                         <tr>
@@ -595,7 +629,7 @@
                     <div class="config-item mb-6">
                         <h2 class="sec-heading">Panel WWW — interfejs konfiguracyjny</h2>
                         <div class="sec-body">
-                            <p>Poniżej znajdują się zrzuty ekranu z poszczególnych modułów panelu konfiguracyjnego nadajnika. Interfejs jest dostępny przez przeglądarkę WWW pod adresem <code>http://192.168.4.1</code> po połączeniu z punktem dostępowym Wi-Fi. Kliknij wybraną grafikę, aby otworzyć powiększenie w taktycznej ramce.</p>
+                            <p>Poniżej znajdują się zrzuty ekranu z modułów panelu konfiguracyjnego nadajnika. Interfejs dostępny jest przez przeglądarkę WWW pod adresem <code>http://192.168.4.1</code> po połączeniu z punktem dostępowym Wi-Fi. Kliknij wybraną grafikę, aby otworzyć powiększenie.</p>
                         </div>
                     </div>
 
@@ -603,18 +637,18 @@
                     <div class="config-item grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mb-4">
                         <div class="lg:col-span-6 flex justify-center lg:justify-start">
                             <div class="sim-thumb-card screen" onclick="openLightbox('images/tytul.jpg', 'Nagłówek panelu oraz odczyty GPS w czasie rzeczywistym')">
-                                <img src="images/tytul.jpg" alt="tytul.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x200/111827/f59e0b?text=tytul.jpg';">
+                                <img src="images/tytul.jpg" alt="Nagłówek panelu oraz odczyty GPS" loading="lazy" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="lg:col-span-6">
                             <h3 class="sec-heading">Nagłówek systemu & Dane GPS</h3>
                             <div class="sec-body">
-                                <p>Główna sekcja informacyjna nadajnika prezentuje aktualny status oprogramowania oraz precyzyjne odczyty z modułu GNSS/GPS.</p>
+                                <p>Główna sekcja informacyjna nadajnika prezentuje status oprogramowania oraz odczyty z modułu GNSS/GPS.</p>
                                 <ul>
                                     <li><strong>Oznaczenie modułu:</strong> <code>RemoteID_MX - BSP/UAV/Kamikaze/FPV</code> (wersja oprogramowania np. 0.2025.03.27.01).</li>
-                                    <li><strong>Wybór języka:</strong> Szybkie przełączanie języka interfejsu (np. Polski).</li>
-                                    <li><strong>Dane pozycji GNSS:</strong> Szerokość i długość geograficzna, wysokość n.p.m. (ASL) oraz aktualna prędkość.</li>
-                                    <li><strong>Status Fixa:</strong> Informacja o liczbie śledzonych satelitów (np. <code>FIX OK (17 sat)</code>) oraz zapamiętanej pozycji startowej.</li>
+                                    <li><strong>Wybór języka:</strong> przełączanie języka interfejsu (np. Polski).</li>
+                                    <li><strong>Dane pozycji GNSS:</strong> szerokość i długość geograficzna, wysokość n.p.m. (ASL) oraz prędkość.</li>
+                                    <li><strong>Status Fixa:</strong> liczba śledzonych satelitów (np. <code>FIX OK (17 sat)</code>) oraz zapisana pozycja startowa.</li>
                                 </ul>
                             </div>
                         </div>
@@ -624,20 +658,20 @@
                     <div class="config-item grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mb-4">
                         <div class="lg:col-span-6 flex justify-center lg:justify-start">
                             <div class="sim-thumb-card screen" onclick="openLightbox('images/identyfikacja.jpg', 'Identyfikacja statku i operatora (zgodność z EU 2019/945)')">
-                                <img src="images/identyfikacja.jpg" alt="identyfikacja.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x300/111827/f59e0b?text=identyfikacja.jpg';">
+                                <img src="images/identyfikacja.jpg" alt="Identyfikacja statku i operatora" loading="lazy" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="lg:col-span-6">
                             <h3 class="sec-heading">Identyfikacja statku i operatora</h3>
                             <div class="sec-body">
-                                <p>Sekcja odpowiedzialna za oficjalne parametry tożsamości Remote ID emitowane w pasmie 2.4 GHz zgodnie z normami unijnymi EU 2019/945 i 2019/947.</p>
+                                <p>Sekcja odpowiedzialna za parametry tożsamości Remote ID emitowane w paśmie 2,4 GHz zgodnie z wymaganiami EU 2019/945 i 2019/947.</p>
                                 <ul>
-                                    <li><strong>Nazwa Bluetooth:</strong> Rozgłaszana nazwa urządzenia w pakietach rozgłoszeniowych (np. <code>RemoteID_MX</code>).</li>
-                                    <li><strong>Numer seryjny drona:</strong> Unikalny identyfikator sprzętowy (np. <code>MaxGyver2024-2026</code>).</li>
-                                    <li><strong>EU Operator Registration ID:</strong> Numer rejestracyjny operatora wraz z Tajnym PIN-em.</li>
-                                    <li><strong>OPSEC Privacy Guard:</strong> Wbudowana ochrona prywatności — Tajny PIN jest automatycznie odcinany i usuwany przed emisją radiową.</li>
-                                    <li><strong>Typ statku i klasa UE:</strong> Wybór konstrukcji (np. Multirotor / Quadcopter) oraz kategorii (np. Klasa C6 STS-02).</li>
-                                    <li><strong>Self ID / Opis misji:</strong> Dowolny tekst misji lub identyfikator taktyczny (np. <code>WKP</code>).</li>
+                                    <li><strong>Nazwa Bluetooth:</strong> rozgłaszana nazwa urządzenia w pakietach reklamowych (np. <code>RemoteID_MX</code>).</li>
+                                    <li><strong>Numer seryjny drona:</strong> identyfikator w pakiecie (np. <code>MaxGyver2024-2026</code>).</li>
+                                    <li><strong>EU Operator Registration ID:</strong> numer rejestracyjny operatora wraz z PIN-em.</li>
+                                    <li><strong>OPSEC Privacy Guard:</strong> PIN jest odcinany i nie jest emitowany w pakietach radiowych.</li>
+                                    <li><strong>Typ statku i klasa UE:</strong> wybór konstrukcji (np. Multirotor / Quadcopter) oraz kategorii (np. Klasa C6 STS-02).</li>
+                                    <li><strong>Self ID / Opis misji:</strong> tekst misji lub identyfikator szkoleniowy (np. <code>WKP</code>).</li>
                                 </ul>
                             </div>
                         </div>
@@ -646,20 +680,20 @@
                     <!-- ELEMENT 2B: GENERATOR NUMERU SERYJNEGO I MARKI DRONA -->
                     <div class="config-item grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mb-4">
                         <div class="lg:col-span-6 flex justify-center lg:justify-start">
-                            <div class="sim-thumb-card screen" onclick="openLightbox('images/dji.jpg', 'Generator numeru seryjnego i wybór marki drona (DJI, Autel, Parrot itp.)')">
-                                <img src="images/dji.jpg" alt="dji.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x600/111827/f59e0b?text=dji.jpg';">
+                            <div class="sim-thumb-card screen" onclick="openLightbox('images/dji.jpg', 'Generator numeru seryjnego i wybór marki drona')">
+                                <img src="images/dji.jpg" alt="Generator numeru seryjnego i wybór marki drona" loading="lazy" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="lg:col-span-6">
                             <h3 class="sec-heading">Generator numeru seryjnego & Wybór marki</h3>
                             <div class="sec-body">
-                                <p>Narzędzie wbudowane w panel, pozwalające na natychmiastowe wybranie produkcyjnej marki drona lub modułu Remote ID, pod jakną dany obiekt będzie widoczny na skanerach przestrzeni.</p>
+                                <p>Narzędzie wbudowane w panel, pozwalające na wybór formatu numeru seryjnego powiązanego z określoną marką drona lub modułu Remote ID na potrzeby testów.</p>
                                 <ul>
-                                    <li><strong>14 fabrycznych marek dronów:</strong> Szybki wybór dedykowanego prefiksu (np. DJI, Autel Robotics, Parrot, Skydio, Yuneec, Hubsan, FIMI Xiaomi, senseFly, Wingtra, Quantum-Systems, Delair, AeroVironment, Teal Drones, BRINC).</li>
-                                    <li><strong>6 marek modułów Remote ID:</strong> Dedykowane prefiksy modułów zewnętrznych (Dronetag, BlueMark, Aerobits, uAvionix, Sagetech, Pierce Aerospace).</li>
-                                    <li><strong>Własny numer seryjny:</strong> Opcja ręcznego wprowadzenia dowolnego autorskiego ciągu znaków.</li>
-                                    <li><strong>Brak zewnętrznych baz danych:</strong> Oprogramowanie układowe generuje poprawną strukturę i prefiksy całkowicie autonomicznie, bez połączenia z siecią Internet.</li>
-                                    <li><strong>Specyfika odbiorników i skanerów:</strong> Programy konsumenckie DJI odczytują wyłącznie własne numery seryjne DJI, podczas gdy profesjonalne stacje detekcji oraz systemy C-UAS dekodują pakiety wszystkich producentów.</li>
+                                    <li><strong>14 marek dronów:</strong> wybór prefiksu (m.in. DJI, Autel Robotics, Parrot, Skydio, Yuneec, Hubsan, FIMI Xiaomi, senseFly, Wingtra, Quantum-Systems, Delair, AeroVironment, Teal Drones, BRINC).</li>
+                                    <li><strong>6 marek modułów Remote ID:</strong> prefiksy modułów zewnętrznych (Dronetag, BlueMark, Aerobits, uAvionix, Sagetech, Pierce Aerospace).</li>
+                                    <li><strong>Własny numer seryjny:</strong> ręczne wpisanie dowolnego ciągu znaków.</li>
+                                    <li><strong>Praca autonomiczna:</strong> generowanie prefiksów i struktury odbywa się lokalnie bez dostępu do internetu.</li>
+                                    <li><strong>Specyfika odbiorników i skanerów:</strong> różne aplikacje i stacje detekcji mogą inaczej filtrować lub dekodować pakiety poszczególnych producentów.</li>
                                 </ul>
                             </div>
                         </div>
@@ -669,18 +703,18 @@
                     <div class="config-item grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mb-4">
                         <div class="lg:col-span-6 flex justify-center lg:justify-start">
                             <div class="sim-thumb-card screen" onclick="openLightbox('images/protokoly.jpg', 'Protokoły radiowe (2.4GHz) & parametry obszaru')">
-                                <img src="images/protokoly.jpg" alt="protokoly.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x350/111827/f59e0b?text=protokoly.jpg';">
+                                <img src="images/protokoly.jpg" alt="Protokoły radiowe (2.4GHz) i parametry obszaru" loading="lazy" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="lg:col-span-6">
                             <h3 class="sec-heading">Protokoły radiowe (2.4GHz) & Obszar</h3>
                             <div class="sec-body">
-                                <p>Moduł umożliwiający pełne zarządzanie warstwą radiową RF nadajnika oraz parametrami strefy operacyjnej.</p>
+                                <p>Moduł umożliwiający zarządzanie warstwą RF nadajnika oraz parametrami strefy operacyjnej.</p>
                                 <ul>
-                                    <li><strong>Aktywacja protokołów:</strong> Niezależne przełączniki dla <code>Wi-Fi Beacon 802.11</code>, <code>BLE 4.2 Legacy</code> oraz <code>BLE 5.0 Extended (Coded PHY)</code>.</li>
-                                    <li><strong>Dostrajanie RF:</strong> Wybór kanału Wi-Fi, interwału nadawania (np. 500 ms) oraz mocy wyjściowej dla BLE (0 to +21 dBm) i Wi-Fi (np. +8 dBm).</li>
-                                    <li><strong>Wi-Fi Access Point:</strong> Konfiguracja nazwy sieci (SSID) oraz hasła zabezpieczającego do interfejsu WWW.</li>
-                                    <li><strong>Definiowanie strefy:</strong> Promień obszaru operacyjnego wokół punktu startu, pułap oraz dno obszaru w metrach.</li>
+                                    <li><strong>Aktywacja protokołów:</strong> przełączniki dla <code>Wi-Fi Beacon 802.11</code>, <code>BLE 4.2 Legacy</code> oraz <code>BLE 5.0 Extended (Coded PHY)</code>.</li>
+                                    <li><strong>Dostrajanie RF:</strong> wybór kanału Wi-Fi, interwału nadawania (np. 500 ms) oraz mocy wyjściowej dla BLE (0 do +21 dBm) i Wi-Fi (np. +8 dBm).</li>
+                                    <li><strong>Wi-Fi Access Point:</strong> konfiguracja nazwy sieci (SSID) oraz hasła do panelu WWW.</li>
+                                    <li><strong>Definiowanie strefy:</strong> promień obszaru wokół punktu startu, pułap oraz dolna granica w metrach.</li>
                                 </ul>
                             </div>
                         </div>
@@ -689,19 +723,19 @@
                     <!-- ELEMENT 4: TOŻSAMOŚĆ TAKTYCZNA -->
                     <div class="config-item grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mb-4">
                         <div class="lg:col-span-6 flex justify-center lg:justify-start">
-                            <div class="sim-thumb-card screen" onclick="openLightbox('images/tozsamosc.jpg', 'Tożsamość taktyczna (dane zabezpieczone lokalnie)')">
-                                <img src="images/tozsamosc.jpg" alt="tozsamosc.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x200/111827/f59e0b?text=tozsamosc.jpg';">
+                            <div class="sim-thumb-card screen" onclick="openLightbox('images/tozsamosc.jpg', 'Tożsamość taktyczna (dane zapisywane lokalnie)')">
+                                <img src="images/tozsamosc.jpg" alt="Tożsamość taktyczna" loading="lazy" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="lg:col-span-6">
                             <h3 class="sec-heading">Tożsamość taktyczna</h3>
                             <div class="sec-body">
-                                <p>Sekcja służąca do wprowadzania wewnętrznych danych personalnych operatora i przynależności organizacyjnej.</p>
+                                <p>Sekcja służąca do wpisania wewnętrznych danych szkoleniowych operatora i przynależności organizacyjnej.</p>
                                 <ul>
-                                    <li><strong>Stopień pilota:</strong> Dowolny stopień wojskowy lub funkcja (np. <code>szer.</code>).</li>
-                                    <li><strong>Imię i nazwisko:</strong> Dane identyfikacyjne pilota (np. <code>Jasiu Trąbka</code>).</li>
-                                    <li><strong>Przydział:</strong> Kod jednostki lub pododdziału (np. <code>15LBOT</code>).</li>
-                                    <li><strong>Ochrona danych:</strong> Informacje w tej sekcji są przechowywane <strong>wyłącznie w lokalnej pamięci Flash</strong> nadajnika i NIE SĄ emitowane przez sygnały radiowe Wi-Fi/BLE.</li>
+                                    <li><strong>Stopień pilota:</strong> np. <code>szer.</code></li>
+                                    <li><strong>Imię i nazwisko:</strong> np. <code>Jasiu Trąbka</code>.</li>
+                                    <li><strong>Przydział:</strong> kod jednostki lub pododdziału (np. <code>15LBOT</code>).</li>
+                                    <li><strong>Ochrona danych:</strong> dane te są przechowywane <strong>wyłącznie w lokalnej pamięci Flash</strong> nadajnika i nie są emitowane w sygnałach radiowych Wi-Fi/BLE.</li>
                                 </ul>
                             </div>
                         </div>
@@ -710,20 +744,20 @@
                     <!-- ELEMENT 5: ECHO DRONA (SYMULACJA ROJU) -->
                     <div class="config-item grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mb-4">
                         <div class="lg:col-span-6 flex justify-center lg:justify-start">
-                            <div class="sim-thumb-card screen" onclick="openLightbox('images/echo.jpg', 'Echo drona — symulacja roju celów pozorowanych (Swarm Engine)')">
-                                <img src="images/echo.jpg" alt="echo.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x300/111827/f59e0b?text=echo.jpg';">
+                            <div class="sim-thumb-card screen" onclick="openLightbox('images/echo.jpg', 'Echo drona — symulacja roju celów pozornych (Swarm Engine)')">
+                                <img src="images/echo.jpg" alt="Echo drona — Swarm Engine" loading="lazy" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="lg:col-span-6">
                             <h3 class="sec-heading">Echo drona — Swarm Engine (Rój 0–50)</h3>
                             <div class="sec-body">
-                                <p>Zaawansowany moduł generowania taktycznych celów pozornych do mylenia systemów rozpoznania naziemnego.</p>
+                                <p>Moduł generowania celów pozornych na potrzeby testów systemów rozpoznania i detekcji.</p>
                                 <ul>
-                                    <li><strong>Aktywacja celów pozornych:</strong> Generuje wirtualne obiekty z unikalnymi adresami MAC i sygnaturami UAS ID zsynchronizowanymi z kursem drona.</li>
-                                    <li><strong>Ilość ech:</strong> Płynna regulacja od 0 do 50 imitowanych obiektów.</li>
-                                    <li><strong>Odległość międzysieciowa:</strong> Ustala dystans w przestrzeni poziomej od 25 do 300 metrów wokół drona faktycznego.</li>
-                                    <li><strong>Geometria szyku:</strong> Wybór ugrupowania (np. Kwadrat / Siatka z dronem rzeczywistym w środku).</li>
-                                    <li><strong>Wydajność OPSEC:</strong> Wszystkie dane ech są tworzone w Pamięci RAM w locie — logi CSV rejestrują wyłącznie realny ślad GPS.</li>
+                                    <li><strong>Aktywacja celów pozornych:</strong> generuje wirtualne obiekty z własnymi adresami MAC i sygnaturami UAS ID zsynchronizowanymi z kursem.</li>
+                                    <li><strong>Ilość ech:</strong> regulacja od 0 do 50 obiektów pozornych.</li>
+                                    <li><strong>Rozrzut odległości:</strong> dystans w poziomie od 25 do 300 metrów względem pozycji rzeczywistej.</li>
+                                    <li><strong>Geometria szyku:</strong> wybór ugrupowania (np. Kwadrat / Siatka z dronem rzeczywistym w środku).</li>
+                                    <li><strong>OPSEC i logi:</strong> dane ech generowane są w pamięci RAM w locie, a pliki CSV zapisują wyłącznie rzeczywisty ślad GPS.</li>
                                 </ul>
                             </div>
                         </div>
@@ -733,17 +767,17 @@
                     <div class="config-item grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mb-4">
                         <div class="lg:col-span-6 flex justify-center lg:justify-start">
                             <div class="sim-thumb-card screen" onclick="openLightbox('images/pobieranie.jpg', 'Rejestrator historii GPS i pobieranie logów CSV')">
-                                <img src="images/pobieranie.jpg" alt="pobieranie.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x300/111827/f59e0b?text=pobieranie.jpg';">
+                                <img src="images/pobieranie.jpg" alt="Rejestrator historii GPS i pobieranie logów CSV" loading="lazy" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="lg:col-span-6">
                             <h3 class="sec-heading">Pobieranie logów lotu</h3>
                             <div class="sec-body">
-                                <p>Zintegrowana czarna skrzynka rejestrująca historię parametrów lotu bezpośrednio w nieulotnej pamięci Flash nadajnika.</p>
+                                <p>Rejestrator zapisujący historię parametrów lotu w pamięci nieulotnej Flash urządzenia.</p>
                                 <ul>
-                                    <li><strong>Zabezpieczenie dostępu:</strong> Wymaga podania hasła administratora (strefa <code>SECURED</code>).</li>
-                                    <li><strong>Monitor zasobów:</strong> Bieżące wskazanie zużycia pamięci Flash urządzenia.</li>
-                                    <li><strong>Pliki CSV:</strong> Przejrzysta lista zapisanych lotów z sygnaturą czasową i nazwiskiem pilota, z opcją szybkiego pobierania na urządzenie.</li>
+                                    <li><strong>Zabezpieczenie dostępu:</strong> wymaga podania hasła administratora (strefa <code>SECURED</code>).</li>
+                                    <li><strong>Monitor zasobów:</strong> bieżący podgląd wykorzystania pamięci Flash.</li>
+                                    <li><strong>Pliki CSV:</strong> lista zapisanych lotów ze znacznikiem czasu i danymi pilota z możliwością pobrania.</li>
                                 </ul>
                             </div>
                         </div>
@@ -753,17 +787,17 @@
                     <div class="config-item grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mb-4">
                         <div class="lg:col-span-6 flex justify-center lg:justify-start">
                             <div class="sim-thumb-card screen" onclick="openLightbox('images/aktualne.jpg', 'Potwierdzenie hasłem i zmiana hasła administratora')">
-                                <img src="images/aktualne.jpg" alt="aktualne.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x200/111827/f59e0b?text=aktualne.jpg';">
+                                <img src="images/aktualne.jpg" alt="Potwierdzenie hasłem i zmiana hasła administratora" loading="lazy" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="lg:col-span-6">
                             <h3 class="sec-heading">Potwierdzenie hasłem & Zapis</h3>
                             <div class="sec-body">
-                                <p>Moduł zabezpieczający przed nieautoryzowaną modyfikacją parametrów operacyjnych nadajnika.</p>
+                                <p>Sekcja zabezpieczająca zapis zmian w konfiguracji nadajnika.</p>
                                 <ul>
-                                    <li><strong>Weryfikacja:</strong> Wprowadzenie aktualnego hasła administratora wymogiem zatwierdzenia zmian.</li>
-                                    <li><strong>Zmiana credentiali:</strong> Opcjonalna zmiana hasła administracyjnego.</li>
-                                    <li><strong>Przycisk zapisu:</strong> Przycisk <code>ZAPISZ KONFIGURACJĘ</code> trwale zapisuje ustawienia w rejestrze EEPROM/NVS.</li>
+                                    <li><strong>Weryfikacja:</strong> podanie aktualnego hasła administratora przed zatwierdzeniem ustawień.</li>
+                                    <li><strong>Zmiana hasła:</strong> opcjonalna aktualizacja hasła administracyjnego.</li>
+                                    <li><strong>Zapis ustawień:</strong> przycisk <code>ZAPISZ KONFIGURACJĘ</code> zapisuje parametry w pamięci nieulotnej.</li>
                                 </ul>
                             </div>
                         </div>
@@ -773,17 +807,17 @@
                     <div class="config-item grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mb-4">
                         <div class="lg:col-span-6 flex justify-center lg:justify-start">
                             <div class="sim-thumb-card screen" onclick="openLightbox('images/aktywacja.jpg', 'Aktywacja trybu lotu — przełączenie w tryb emisji operacyjnej')">
-                                <img src="images/aktywacja.jpg" alt="aktywacja.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x200/111827/f59e0b?text=aktywacja.jpg';">
+                                <img src="images/aktywacja.jpg" alt="Aktywacja trybu lotu" loading="lazy" onerror="this.style.display='none';">
                             </div>
                         </div>
                         <div class="lg:col-span-6">
                             <h3 class="sec-heading">Aktywacja trybu lotu</h3>
                             <div class="sec-body">
-                                <p>Przełącznik przechodzenia ze stanu konfiguracji naziemnej w stan ciągłego wykonywania zadania taktycznego.</p>
+                                <p>Przełączenie urządzenia z trybu konfiguracji naziemnej do trybu emisji w locie.</p>
                                 <ul>
-                                    <li><strong>Wyłączenie AP Wi-Fi:</strong> Po kliknięciu <code>URUCHOM TRYB LOTU</code> panel konfiguracyjny zostaje wyłączony, a sieć Wi-Fi zamknięta w celu redukcji sygnatury elektromagnetycznej.</li>
-                                    <li><strong>Emisja Remote ID:</strong> Urządzenie przechodzi w autonomiczny tryb nadawania pakietów identyfikacyjnych.</li>
-                                    <li><strong>Zabezpieczenie:</strong> Procedura nieodwracalna bez fizycznego restartu zasilania nadajnika.</li>
+                                    <li><strong>Wyłączenie AP Wi-Fi:</strong> po kliknięciu <code>URUCHOM TRYB LOTU</code> punkt dostępowy Wi-Fi zostaje wyłączony.</li>
+                                    <li><strong>Emisja Remote ID:</strong> nadajnik pracuje w trybie nadawania pakietów identyfikacyjnych.</li>
+                                    <li><strong>Powrót do konfiguracji:</strong> wymaga ponownego zasilenia/restartu urządzenia.</li>
                                 </ul>
                             </div>
                         </div>
@@ -793,25 +827,24 @@
                     <div class="config-item mt-6 mb-6" id="wersja-minimalna">
                         <h2 class="sec-heading">Wersja minimalna nadajnika — Ultra-Light 13g</h2>
                         <div class="sec-body mb-4">
-                            <p>Dla miniaturowych dronów FPV oraz zastosowań specjalnych przygotowana została <strong>wersja minimalna nadajnika</strong>. Posiada ona dokładnie ten sam zestaw funkcji, pełny panel konfiguracyjny WWW oraz wsparcie dla protokołów BLE 5 i Wi-Fi Beacon, zredukowane do absolutnego minimum wagowego.</p>
+                            <p>Dla mniejszych platform FPV oraz konstrukcji o ścisłym limicie masy przygotowano <strong>wersję minimalną nadajnika</strong>. Udostępnia ten sam zestaw funkcji, panel konfiguracyjny WWW oraz obsługę BLE 5 i Wi-Fi Beacon w lekkiej formie.</p>
                             <ul>
-                                <li><strong>Zasilanie:</strong> Direct 5 V (z kontrolera lotu FC lub dedykowanego BEC).</li>
-                                <li><strong>Masa całkowita:</strong> Zaledwie <strong>13,1 grama</strong> (włączając moduł, okablowanie i elastyczną antenę).</li>
-                                <li><strong>Pełna funkcjonalność:</strong> Zapewnia obsługę trybu echa (Swarm Engine), zmianę danych tożsamości, integrację z systemem TAK/ATAK oraz rejestrator logów GPS.</li>
+                                <li><strong>Zasilanie:</strong> 5 V (np. z kontrolera lotu FC lub BEC).</li>
+                                <li><strong>Masa całkowita:</strong> <strong>13,1 grama</strong> (z modułem, przewodami i anteną).</li>
+                                <li><strong>Funkcjonalność:</strong> obsługa trybu echa (Swarm Engine), konfiguracja danych, integracja TAK/ATAK oraz rejestrator logów GPS.</li>
                             </ul>
                         </div>
 
-                        <!-- 2 zdjęcia wersji minimalnej -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="flex flex-col items-center">
                                 <div class="sim-thumb-card" onclick="openLightbox('images/mini1.jpg', 'Moduł nadajnika w osłonie termokurczliwej z anteną')">
-                                    <img src="images/mini1.jpg" alt="mini1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=mini1.jpg';">
+                                    <img src="images/mini1.jpg" alt="Moduł nadajnika w osłonie termokurczliwej z anteną" loading="lazy" onerror="this.style.display='none';">
                                 </div>
                                 <span class="text-xs text-amber-500 font-mono mt-2">Moduł nadajnika w osłonie termokurczliwej z anteną</span>
                             </div>
                             <div class="flex flex-col items-center">
                                 <div class="sim-thumb-card" onclick="openLightbox('images/mini2.jpg', 'Pomiar masy: 13,1 g z zasilaniem 5V')">
-                                    <img src="images/mini2.jpg" alt="mini2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=mini2.jpg';">
+                                    <img src="images/mini2.jpg" alt="Pomiar masy: 13,1 g z zasilaniem 5V" loading="lazy" onerror="this.style.display='none';">
                                 </div>
                                 <span class="text-xs text-amber-500 font-mono mt-2">Pomiar masy: 13,1 g z zasilaniem 5V</span>
                             </div>
@@ -822,47 +855,45 @@
                     <div class="config-item mt-2 mb-6">
                         <h2 class="sec-heading">Widok symulacji echa w systemach skanujących przestrzeń (C-UAS / Remote ID)</h2>
                         <div class="sec-body mb-4">
-                            <p>Poniżej przedstawiono przykładowy widok echa generowanego w eterze, obserwowany od strony odbiorników, stacji detekcji radiowej oraz oprogramowania skanującego przestrzeń powietrzną (np. skanery OpenDroneID, stacje antydronowe C-UAS, systemy dowodzenia ATAK/TAK):</p>
+                            <p>Poniżej przedstawiono przykładowy obraz echa obserwowany w odbiornikach, stacjach detekcji radiowej oraz oprogramowaniu skanującym przestrzeń (np. skanery OpenDroneID, stacje C-UAS, ATAK/TAK):</p>
                             <ul>
-                                <li><strong>Montaż na fizycznym dronie:</strong> Nadajnik musi być fizycznie podczepiony pod prawdziwego drona w locie i pobierać jego rzeczywiste odczyty z GPS.</li>
-                                <li><strong>Jeden dron realny, reszta to cienie:</strong> Spośród wszystkich wykrytych obiektów na ekranach stacji monitorujących <strong>tylko jeden obiekt jest fizycznym, latającym dronem</strong>. Pozostałe obiekty (aż do 50 sztuk) stanowią wyłącznie cyfrowe "cienie" / cele pozorne generowane radiowo przez silnik <em>Swarm Engine</em>.</li>
-                                <li><strong>Dynamiczne ugrupowanie:</strong> Cele pozorne poruszają się w zadanym w konfiguracji szyku (np. kwadrat, siatka, promień rozrzutu 25–300 m), podążając idealnie za śladem nawigującym prawdziwej maszyny i myląc systemy rozpoznania stacji naziemnych.</li>
+                                <li><strong>Montaż na fizycznym dronie:</strong> nadajnik jest zamontowany na dronie i pobiera rzeczywiste dane z GNSS/GPS.</li>
+                                <li><strong>Jeden obiekt fizyczny, pozostałe to cele pozorne:</strong> spośród wykrytych obiektów <strong>tylko jeden odpowiada fizycznemu dronowi</strong>, a pozostałe (do 50) to wirtualne cele generowane przez silnik <em>Swarm Engine</em>.</li>
+                                <li><strong>Dynamiczne ugrupowanie:</strong> cele pozorne zmieniają pozycje zgodnie z zadaną formacją i rozrzutem (25–300 m) w odniesieniu do ruchu obiektu rzeczywistego.</li>
                             </ul>
                         </div>
 
-                        <!-- Górny wiersz: 3 zdjęcia (widok1 do widok3) -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
                             <div class="flex flex-col items-center">
                                 <div class="sim-thumb-card screen" onclick="openLightbox('images/widok1.jpg', 'Wykrycie roju ech w skanerze')">
-                                    <img src="images/widok1.jpg" alt="widok1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=widok1.jpg';">
+                                    <img src="images/widok1.jpg" alt="Wykrycie roju ech w skanerze" loading="lazy" onerror="this.style.display='none';">
                                 </div>
                                 <span class="text-xs text-amber-500 font-mono mt-2 text-center">Wykrycie roju ech w skanerze</span>
                             </div>
                             <div class="flex flex-col items-center">
                                 <div class="sim-thumb-card screen" onclick="openLightbox('images/widok2.jpg', 'Rozrzut przestrzenny celów pozornych')">
-                                    <img src="images/widok2.jpg" alt="widok2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=widok2.jpg';">
+                                    <img src="images/widok2.jpg" alt="Rozrzut przestrzenny celów pozornych" loading="lazy" onerror="this.style.display='none';">
                                 </div>
                                 <span class="text-xs text-amber-500 font-mono mt-2 text-center">Rozrzut przestrzenny celów pozornych</span>
                             </div>
                             <div class="flex flex-col items-center">
-                                <div class="sim-thumb-card screen" onclick="openLightbox('images/widok3.jpg', 'Pozycje i ślady dronów-cieni')">
-                                    <img src="images/widok3.jpg" alt="widok3.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=widok3.jpg';">
+                                <div class="sim-thumb-card screen" onclick="openLightbox('images/widok3.jpg', 'Pozycje i ślady celów pozornych')">
+                                    <img src="images/widok3.jpg" alt="Pozycje i ślady celów pozornych" loading="lazy" onerror="this.style.display='none';">
                                 </div>
-                                <span class="text-xs text-amber-500 font-mono mt-2 text-center">Pozycje i ślady dronów-cieni</span>
+                                <span class="text-xs text-amber-500 font-mono mt-2 text-center">Pozycje i ślady celów pozornych</span>
                             </div>
                         </div>
 
-                        <!-- Dolny wiersz: 2 zdjęcia (widok4 i widok5) - wycentrowane -->
                         <div class="flex flex-col sm:flex-row justify-center gap-4 max-w-4xl mx-auto w-full">
                             <div class="flex flex-col items-center w-full sm:w-1/2 lg:w-1/3">
                                 <div class="sim-thumb-card screen" onclick="openLightbox('images/widok4.jpg', 'Wizualizacja na mapie sytuacyjnej')">
-                                    <img src="images/widok4.jpg" alt="widok4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=widok4.jpg';">
+                                    <img src="images/widok4.jpg" alt="Wizualizacja na mapie sytuacyjnej" loading="lazy" onerror="this.style.display='none';">
                                 </div>
                                 <span class="text-xs text-amber-500 font-mono mt-2 text-center">Wizualizacja na mapie sytuacyjnej</span>
                             </div>
                             <div class="flex flex-col items-center w-full sm:w-1/2 lg:w-1/3">
                                 <div class="sim-thumb-card screen" onclick="openLightbox('images/widok5.jpg', 'Zagęszczenie sygnałów w eterze')">
-                                    <img src="images/widok5.jpg" alt="widok5.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=widok5.jpg';">
+                                    <img src="images/widok5.jpg" alt="Zagęszczenie sygnałów w eterze" loading="lazy" onerror="this.style.display='none';">
                                 </div>
                                 <span class="text-xs text-amber-500 font-mono mt-2 text-center">Zagęszczenie sygnałów w eterze</span>
                             </div>
@@ -874,73 +905,73 @@
                         <h2 class="sec-heading">REAL PHOTO</h2>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 w-full">
                             <div class="sim-thumb-card" onclick="openLightbox('images/nr1.jpg', 'REAL PHOTO — Zdjęcie 1')">
-                                <img src="images/nr1.jpg" alt="nr1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=nr1.jpg';">
+                                <img src="images/nr1.jpg" alt="REAL PHOTO — Zdjęcie 1" loading="lazy" onerror="this.style.display='none';">
                             </div>
                             <div class="sim-thumb-card" onclick="openLightbox('images/nr2.jpg', 'REAL PHOTO — Zdjęcie 2')">
-                                <img src="images/nr2.jpg" alt="nr2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=nr2.jpg';">
+                                <img src="images/nr2.jpg" alt="REAL PHOTO — Zdjęcie 2" loading="lazy" onerror="this.style.display='none';">
                             </div>
                             <div class="sim-thumb-card" onclick="openLightbox('images/nr3.jpg', 'REAL PHOTO — Zdjęcie 3')">
-                                <img src="images/nr3.jpg" alt="nr3.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=nr3.jpg';">
+                                <img src="images/nr3.jpg" alt="REAL PHOTO — Zdjęcie 3" loading="lazy" onerror="this.style.display='none';">
                             </div>
                             <div class="sim-thumb-card" onclick="openLightbox('images/nr4.jpg', 'REAL PHOTO — Zdjęcie 4')">
-                                <img src="images/nr4.jpg" alt="nr4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x450/111827/f59e0b?text=nr4.jpg';">
+                                <img src="images/nr4.jpg" alt="REAL PHOTO — Zdjęcie 4" loading="lazy" onerror="this.style.display='none';">
                             </div>
                         </div>
                     </div>
 
                     <!-- === OCENA PROJEKTU AI === -->
                     <div class="config-item mb-6">
-                        <h2 class="sec-heading">Ocena projektu AI — Audyt techniczny oprogramowania i architektury układowej</h2>
+                        <h2 class="sec-heading">Przegląd architektury oprogramowania i założeń projektu</h2>
                         <div class="sec-body">
-                            <p>Oprogramowanie układowe nadajnika stanowi zaawansowane rozwiązanie w dziedzinie projektowania systemów wbudowanych (Embedded System Engineering) oraz walki informacyjnej i rozpoznania C-UAS. Połączenie pełnej zgodności cywilnej z modułem walki radioelektronicznej (Swarm Engine) czyni to urządzenie unikatowym rozwiązaniem w skali światowej.</p>
+                            <p>Oprogramowanie układowe nadajnika łączy standardowe ramki Remote ID z funkcją generowania celów pozornych (Swarm Engine) na potrzeby testów odbiorników, stacji detekcji i ćwiczeń szkoleniowych.</p>
 
-                            <h3 class="sec-heading text-amber-400 mt-4" style="font-size:0.8rem;">1. Architektura Silnika Roju (Swarm Engine - 0–50 Ech)</h3>
-                            <p>Moduł generowania celów pozornych wykorzystuje zaawansowaną trygonometrię sferyczną opartą na promieniu Ziemi ($R = 6371000\text{ m}$) do wyliczania współrzędnych geograficznych ($Lat, Lng, Alt$) celów w czasie rzeczywistym z częstotliwością odświeżania pętli RTOS. Każde echo otrzymuje unikalną tożsamość RF (adres MAC, UAS ID oraz Self ID) tworzoną dynamicznie w pamięci RAM, co wyklucza obciążenie zasobów Flash oraz nie pozostawia śladów w logach czarnej skrzynki.</p>
+                            <h3 class="sec-heading text-amber-400 mt-4" style="font-size:0.8rem;">1. Silnik Roju (Swarm Engine — 0–50 Ech)</h3>
+                            <p>Moduł celów pozornych oblicza współrzędne geograficzne (szerokość, długość, wysokość) obiektów w oparciu o model sferyczny Ziemi ($R = 6371000\text{ m}$) w pętli czasu rzeczywistego. Każde echo otrzymuje unikalny adres MAC oraz identyfikatory generowane w pamięci RAM, bez zapisu do logów czarnej skrzynki.</p>
 
-                            <h3 class="sec-heading text-amber-400 mt-4" style="font-size:0.8rem;">2. Bezpieczeństwo, Stabilność RTOS i OPSEC</h3>
+                            <h3 class="sec-heading text-amber-400 mt-4" style="font-size:0.8rem;">2. Bezpieczeństwo danych i OPSEC</h3>
                             <ul>
-                                <li><strong>Bezpieczeństwo Wątkowe (Thread Safety):</strong> Wszystkie odczyty i zapisy do struktur telemetrycznych GPS chronione są sprzętowymi sekcjami krytycznymi (<code>telemetryMux</code>), wykluczając ryzyko wyścigu danych (Race Condition) przy równoległej pracy wątków transmisyjnych i logera CSV.</li>
-                                <li><strong>Ochrona Kryptograficzna:</strong> Podsystem weryfikacji haseł wykorzystuje funkcję skrótu SHA-256 z biblioteki <code>mbedtls</code> ze stałoczasowym porównaniem bajtowym (*constant-time XOR comparison*), co zabezpiecza urządzenie przed atakami typu <i>Timing Attack</i>.</li>
-                                <li><strong>OPSEC Privacy Guard:</strong> Tajny PIN rejestracji operatora jest bezwzględnie odcinany przed generowaniem ramek radiowych, chroniąc prywatność użytkownika w eterze.</li>
+                                <li><strong>Synchronizacja danych telemetrycznych:</strong> dostęp do struktur pozycji chroniony jest mechanizmami synchronizacji wątkowej przy jednoczesnej pracy transmisji i rejestratora CSV.</li>
+                                <li><strong>Weryfikacja dostępu:</strong> hasła weryfikowane są przy użyciu funkcji skrótu SHA-256 i porównania o stałym czasie wykonania.</li>
+                                <li><strong>OPSEC Privacy Guard:</strong> PIN operatora jest odcinany przed przygotowaniem ramek nadawczych.</li>
                             </ul>
 
                             <!-- CZEŚĆ 3: PODSUMOWANIE WSKAŹNIKÓW JAKOŚCIOWYCH -->
                             <div class="mt-6 pt-4 border-t border-amber-500/20">
-                                <h3 class="sec-heading text-amber-400">3. Podsumowanie Wskaźników Jakościowych</h3>
+                                <h3 class="sec-heading text-amber-400">3. Podsumowanie cech projektu</h3>
                                 <div class="sec-body overflow-x-auto">
                                     <table class="spec-table w-full mt-2">
                                         <thead>
                                             <tr>
-                                                <th style="width: 35%;">Kryterium Oceny</th>
-                                                <th style="width: 15%; text-align: center;">Ocena</th>
-                                                <th style="width: 50%;">Komentarz Inżynierski</th>
+                                                <th style="width: 35%;">Obszar</th>
+                                                <th style="width: 15%; text-align: center;">Status</th>
+                                                <th style="width: 50%;">Opis</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr>
-                                                <th>Unikalność i Funkcjonalność C-UAS</th>
-                                                <td style="text-align: center; font-weight: 800; color: #10b981;">10 / 10</td>
-                                                <td>Silnik <em>Swarm Engine</em> (0–50 ech) z nawigacją sferyczną jest rozwiązaniem bez precedensu w projektach nadajników Remote ID na świecie.</td>
+                                                <th>Funkcja Swarm Engine (0–50 ech)</th>
+                                                <td style="text-align: center; font-weight: 800; color: #10b981;">TAK</td>
+                                                <td>Generowanie celów pozornych z nawigacją sferyczną w powiązaniu z pozycją obiektu bazowego.</td>
                                             </tr>
                                             <tr>
-                                                <th>Zgodność ze Standardami EU / USA</th>
-                                                <td style="text-align: center; font-weight: 800; color: #10b981;">10 / 10</td>
-                                                <td>Pełna zgodność cywilna dla EU (ASD-STAN / EU 2019/945) oraz USA (FAA Part 89 / ASTM F3411-22a) na łączach Wi-Fi Beacon, NAN oraz BLE.</td>
+                                                <th>Standardy EU / USA</th>
+                                                <td style="text-align: center; font-weight: 800; color: #10b981;">TAK</td>
+                                                <td>Obsługa trybów zgodnych z wymaganiami EU (ASD-STAN / REG 2019/945) oraz USA (FAA Part 89 / ASTM F3411-22a) na Wi-Fi i BLE.</td>
                                             </tr>
                                             <tr>
-                                                <th>Wydajność Kodowa i RTOS</th>
-                                                <td style="text-align: center; font-weight: 800; color: #10b981;">9.5 / 10</td>
-                                                <td>Optymalne zarządzanie RAM, brak wycieków pamięci, sekcje krytyczne <code>telemetryMux</code> oraz zaawansowany wielowątkowy podsystem transmisji.</td>
+                                                <th>Praca wielowątkowa i logi</th>
+                                                <td style="text-align: center; font-weight: 800; color: #10b981;">TAK</td>
+                                                <td>Rozdzielenie generowania ech w RAM od rejestrowania rzeczywistego śladu w plikach CSV.</td>
                                             </tr>
                                             <tr>
-                                                <th>Ergonomia i Panel WWW</th>
-                                                <td style="text-align: center; font-weight: 800; color: #10b981;">10 / 10</td>
-                                                <td>Generator numerów seryjnych 14 marek produkcyjnych, obsługa wielojęzyczna, integracja z systemem ATAK / CoT oraz prostota obsługi.</td>
+                                                <th>Panel WWW i konfiguracja</th>
+                                                <td style="text-align: center; font-weight: 800; color: #10b981;">TAK</td>
+                                                <td>Konfiguracja prefiksów/numerów seryjnych, parametrów RF, strefy, logów oraz trybu lotu.</td>
                                             </tr>
                                             <tr>
-                                                <th>Bezpieczeństwo i OPSEC</th>
-                                                <td style="text-align: center; font-weight: 800; color: #10b981;">9.5 / 10</td>
-                                                <td>Kryptografia SHA-256 w czasie stałym, ochrona Tajnego PIN-u operatora, nagłówki OWASP dla HTTP oraz automatyczne zarządzanie pamięcią Flash.</td>
+                                                <th>Ochrona PIN i ustawień</th>
+                                                <td style="text-align: center; font-weight: 800; color: #10b981;">TAK</td>
+                                                <td>Odcinanie PIN-u przed emisją radiową oraz autoryzacja zmian hasłem administratora.</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -957,18 +988,18 @@
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mt-4 pb-6 border-b border-amber-500/20">
                             <div class="lg:col-span-5 flex flex-col items-center">
                                 <div class="sim-thumb-card screen" onclick="openLightbox('images/led.jpg', 'Obsługa zielonego oświetlenia błyskowego w warunkach nocnych')">
-                                    <img src="images/led.jpg" alt="led.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x350/111827/f59e0b?text=led.jpg';">
+                                    <img src="images/led.jpg" alt="Moduł zielonego oświetlenia błyskowego LED" loading="lazy" onerror="this.style.display='none';">
                                 </div>
                                 <span class="text-xs text-amber-500 font-mono mt-2 text-center">Moduł zielonego oświetlenia błyskowego LED</span>
                             </div>
                             <div class="lg:col-span-7">
                                 <h3 class="sec-heading" style="font-size:0.85rem;">Obsługa zielonego oświetlenia błyskowego</h3>
                                 <div class="sec-body">
-                                    <p>Wprowadzono pełną obsługę <strong>obowiązkowego w warunkach nocnych zielonego oświetlenia błyskowego</strong>, spełniającego rygorystyczne wymagania operacyjne i przepisowe dotyczące lotów UAV po zmroku.</p>
+                                    <p>Dodano obsługę <strong>zielonego oświetlenia błyskowego</strong>, przydatnego przy lotach nocnych i szkoleniowych wymagających dobrej widoczności statku powietrznego.</p>
                                     <ul>
-                                        <li><strong>Wybór trybu pracy:</strong> Istnieje pełna możliwość włączenia lub wyłączenia oświetlenia bezpośrednio z poziomu oprogramowania i panelu sterowania.</li>
-                                        <li><strong>Częstotliwość błysków:</strong> Płynnie regulowana częstotliwość generowanych błysków <strong>do 5 Hz</strong>.</li>
-                                        <li><strong>Nadawanie alfabetem Morse’a:</strong> Unikalna funkcja pozwalająca na nadawanie dowolnego wpisanego tekstu lub numeru operatora za pomocą sygnalizacji świetlnej alfabetem Morse’a.</li>
+                                        <li><strong>Wybór trybu pracy:</strong> włączanie lub wyłączanie oświetlenia z poziomu panelu i oprogramowania.</li>
+                                        <li><strong>Częstotliwość błysków:</strong> regulowana częstotliwość błysków <strong>do 5 Hz</strong>.</li>
+                                        <li><strong>Nadawanie alfabetem Morse’a:</strong> możliwość sygnalizacji zadanego tekstu lub identyfikatora alfabetem Morse’a.</li>
                                     </ul>
                                 </div>
                             </div>
@@ -978,22 +1009,22 @@
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start mt-6">
                             <div class="lg:col-span-5 flex flex-col items-center">
                                 <div class="sim-thumb-card screen" onclick="openLightbox('images/usa1.jpg', 'Przełącznik trybu regionu EU / USA w panelu konfiguracyjnym')">
-                                    <img src="images/usa1.jpg" alt="usa1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x350/111827/f59e0b?text=usa1.jpg';">
+                                    <img src="images/usa1.jpg" alt="Wybór regionu operacyjnego w panelu WWW" loading="lazy" onerror="this.style.display='none';">
                                 </div>
                                 <span class="text-xs text-amber-500 font-mono mt-2 text-center">Wybór regionu operacyjnego w panelu WWW</span>
                             </div>
                             <div class="lg:col-span-7">
                                 <h3 class="sec-heading" style="font-size:0.85rem;">Wybór standardu emisyjnego — Unia Europejska (EU) vs USA (FAA)</h3>
                                 <div class="sec-body">
-                                    <p>Nadajnik Remote ID posiada wbudowaną obsługę jurysdykcji radiowej, umożliwiającą przełączanie struktury transmitowanych ramek w zależności od strefy geograficznej i wytycznych organizacyjnych.</p>
+                                    <p>Nadajnik obsługuje przełączanie struktury nadawanych ramek w zależności od wybranego standardu regionalnego.</p>
 
-                                    <p><strong>Główne różnice pomiędzy normą Unii Europejskiej a przepisami USA:</strong></p>
+                                    <p><strong>Główne różnice pomiędzy trybem EU a trybem USA:</strong></p>
                                     <ul>
                                         <li><strong>Unia Europejska (ASD-STAN prEN 4709-002 / REG 2019/945):</strong>
-                                            Wymaga bezwzględnej emisji jawnego identyfikatora rejestracyjnego operatora (<code>Operator ID</code> — 16 znaków bez kodu PIN). Dane te są dołączane do wszystkich pakietów Wi-Fi Beacon, Wi-Fi NAN oraz cyklu Bluetooth Low Energy.
+                                            uwzględnia emisję identyfikatora rejestracyjnego operatora (<code>Operator ID</code> — bez kodu PIN) w pakietach Wi-Fi Beacon, Wi-Fi NAN oraz BLE.
                                         </li>
                                         <li><strong>Stany Zjednoczone (FAA 14 CFR Part 89 / ASTM F3411-22a):</strong>
-                                            Ze względów ochrony prywatności cywilnej przepis FAA kategorycznie zabrania emisji numeru rejestracyjnego operatora w sygnaturze radiowej. W trybie <code>REGION_USA</code> urządzenie automatycznie wyklucza ramkę <code>OPERATOR_ID</code> z paczek Wi-Fi, a w paśmie BLE w jej miejsce emituje dodatkową ramkę z pozycją (<code>LOCATION</code>), podnosząc częstotliwość odświeżania danych nawigacyjnych drona.
+                                            w trybie <code>REGION_USA</code> pomijany jest <code>OPERATOR_ID</code> w ramkach Wi-Fi, a w paśmie BLE zamiast niego wysyłana jest dodatkowa ramka z pozycją (<code>LOCATION</code>) w celu zwiększenia częstotliwości aktualizacji danych nawigacyjnych.
                                         </li>
                                     </ul>
                                 </div>
@@ -1006,8 +1037,8 @@
                     <div class="config-item mt-2">
                         <h2 class="sec-heading">Podsumowanie</h2>
                         <div class="sec-body">
-                            <p>Nadajnik Remote ID DroneAtak to kompletne narzędzie szkoleniowe i operacyjne. Łączy rzeczywistą emisję sygnału Remote ID z możliwością ustawienia dowolnych danych tożsamości, zaawansowaną funkcją echa (Swarm Engine) oraz obsługą oprogramowania taktycznego TAK/ATAK.</p>
-                            <p>Dzięki dostępności wersji standardowej oraz ultra-lekkiej wersji minimalnej (13,1 g / 5 V) nadajnik może być stosowany na dowolnym typie bezzałogowca.</p>
+                            <p>Nadajnik Remote ID DroneAtak to narzędzie szkoleniowe i testowe łączące emisję sygnałów Remote ID z konfiguracją danych tożsamości, funkcją echa (Swarm Engine) oraz obsługą systemów TAK/ATAK.</p>
+                            <p>Dostępność wersji standardowej oraz ultra-lekkiej (13,1 g / 5 V) pozwala na dopasowanie modułu do różnych platform bezzałogowych.</p>
                         </div>
                     </div>
 
@@ -1019,7 +1050,7 @@
 
     <!-- STOPKA -->
     <footer class="w-full text-center py-6 mt-8 border-t border-zinc-800 text-xs text-zinc-500 font-mono tracking-widest">
-        MaxGyver 2024 CE EU • RemoteID zgodny z: REG 2019/945 | ASTM F3411-22a | ASD-STAN prEN 4709-002 • all rights reserved
+        MaxGyver • RemoteID zgodny z: REG 2019/945 | ASTM F3411-22a | ASD-STAN prEN 4709-002 • all rights reserved
     </footer>
 
     <!-- === LIGHTBOX === -->
@@ -1047,8 +1078,10 @@
     <script>
         function openLightbox(src, caption) {
             var lb = document.getElementById('lightbox');
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox-img').alt = caption || '';
+            var img = document.getElementById('lightbox-img');
+            img.style.display = 'block';
+            img.src = src;
+            img.alt = caption || '';
             document.getElementById('lightbox-caption').textContent = caption || '';
             lb.classList.add('active');
             document.body.style.overflow = 'hidden';

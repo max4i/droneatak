@@ -248,23 +248,42 @@
             backdrop-filter: blur(6px);
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 16px;
+            box-sizing: border-box;
+            overflow: hidden;
         }
         .lightbox-overlay.active { display: flex; }
         .lightbox-frame {
             position: relative;
-            width: 75vw;
-            max-width: 1400px;
-            background: rgba(15, 18, 25, 0.95);
-            padding: 20px;
+            width: fit-content;
+            max-width: calc(100vw - 32px);
+            max-height: calc(100dvh - 32px);
+            background: rgba(15, 18, 25, 0.96);
+            padding: 22px 26px 14px;
             box-shadow: 0 25px 60px rgba(0,0,0,0.95), inset 0 0 20px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
         }
         @media (max-width: 900px) {
-            .lightbox-frame { width: 95vw; padding: 12px; }
+            .lightbox-frame {
+                max-width: calc(100vw - 20px);
+                max-height: calc(100dvh - 20px);
+                padding: 18px 16px 12px;
+            }
         }
+        .lightbox-frame .metal-corner { width: 32px; height: 32px; }
+        .lightbox-frame .bar-top,
+        .lightbox-frame .bar-bottom { left: 32px; right: 32px; height: 16px; }
+        .lightbox-frame .bar-left,
+        .lightbox-frame .bar-right { top: 32px; bottom: 32px; width: 16px; }
         .lightbox-img-wrapper {
             position: relative;
-            width: 100%;
+            width: fit-content;
+            max-width: 100%;
+            max-height: calc(100dvh - 135px);
             border-radius: 4px;
             overflow: hidden;
             background-image: url('images/tlo_okna.jpg');
@@ -272,42 +291,61 @@
             background-position: center;
             box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
             padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
         }
         .lightbox-img-wrapper img {
-            width: 100%;
-            height: auto;
             display: block;
+            width: auto;
+            height: auto;
+            max-width: calc(100vw - 96px);
+            max-height: calc(100dvh - 155px);
+            object-fit: contain;
             border-radius: 2px;
             border: 1px solid rgba(245, 158, 11, 0.3);
         }
+        @media (max-width: 900px) {
+            .lightbox-img-wrapper {
+                max-height: calc(100dvh - 125px);
+                padding: 6px;
+            }
+            .lightbox-img-wrapper img {
+                max-width: calc(100vw - 64px);
+                max-height: calc(100dvh - 140px);
+            }
+        }
         .lightbox-caption {
+            width: 100%;
             text-align: center;
             color: #fbbf24;
             font-family: ui-monospace, monospace;
             font-size: 0.78rem;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            margin-top: 12px;
-            padding: 8px;
+            margin-top: 8px;
+            padding: 6px 8px 2px;
             border-top: 1px solid rgba(245, 158, 11, 0.25);
+            box-sizing: border-box;
         }
         .lightbox-close {
             position: absolute;
-            top: 10px;
-            right: 10px;
+            top: 8px;
+            right: 8px;
             width: 40px;
             height: 40px;
-            background: rgba(20, 24, 32, 0.95);
-            border: 1px solid #f59e0b;
+            background: rgba(20, 24, 32, 0.98);
+            border: 2px solid #f59e0b;
             border-radius: 4px;
             color: #f59e0b;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 900;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 30;
+            z-index: 40;
             transition: all 0.2s ease;
             font-family: monospace;
             line-height: 1;
@@ -339,6 +377,9 @@
             color: #ffd166;
             box-shadow: 0 0 18px rgba(245, 158, 11, 0.6);
         }
+        @media (prefers-reduced-motion: reduce) {
+            .nav-btn, .sim-thumb-card-framed, .lightbox-close, .download-btn { transition: none; }
+        }
     </style>
 </head>
 <body class="p-4 md:p-8 flex flex-col min-h-screen">
@@ -348,7 +389,7 @@
         <!-- BANER GŁÓWNY -->
         <section class="w-full">
             <div class="main-banner w-full h-auto">
-                <img src="images/g2.png" alt="Główna grafika taktyczna" class="main-graphic" onerror="this.onerror=null; this.src='https://placehold.co/1200x600/182026/e5a93c?text=Baner+Główny';">
+                <img src="images/g2.png" alt="Główna grafika taktyczna" class="main-graphic" onerror="this.style.display='none';">
             </div>
         </section>
 
@@ -397,7 +438,7 @@
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                 <div class="sim-thumb-inner">
-                                    <img src="images/o1.jpg" alt="o1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=o1.jpg';">
+                                    <img src="images/o1.jpg" alt="Odbiornik Remote ID Mx — widok obudowy" loading="lazy" onerror="this.style.display='none';">
                                 </div>
                             </div>
                             <div class="sim-thumb-card-framed" onclick="openLightbox('images/o2.jpg', 'Odbiornik Remote ID Mx — widok układu i anteny GP 5/8')">
@@ -406,13 +447,13 @@
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                 <div class="sim-thumb-inner">
-                                    <img src="images/o2.jpg" alt="o2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=o2.jpg';">
+                                    <img src="images/o2.jpg" alt="Odbiornik Remote ID Mx — widok układu i anteny GP 5/8" loading="lazy" onerror="this.style.display='none';">
                                 </div>
                             </div>
                         </div>
                         <div class="sec-body mt-2">
-                            <p><strong>Do czego służy:</strong> Odbiornik Mx to przenośne urządzenie nasłuchowe, które w czasie rzeczywistym wykrywa drony emitujące sygnał Remote ID (OpenDroneID). Urządzenie dekoduje pakiety identyfikacyjne nadawane przez bezzałogowce i przekazuje je do komputera przez port USB. Dzięki temu operator na bieżąco widzi, jakie drony znajdują się w pobliżu, skąd nadlatują i jakimi parametrami lotu.</p>
-                            <p><strong>Zastosowanie:</strong> mobilne zespoły C-UAS, jednostki WOT, ochrona imprez masowych, straż pożarna, służby ratownicze oraz wszędzie tam, gdzie potrzebna jest szybka identyfikacja bezzałogowców w promieniu kilkuset metrów.</p>
+                            <p><strong>Do czego służy:</strong> Odbiornik Mx to przenośne urządzenie nasłuchowe, które w czasie rzeczywistym wykrywa drony emitujące sygnał Remote ID (OpenDroneID). Urządzenie dekoduje pakiety identyfikacyjne nadawane przez bezzałogowce i przekazuje je do komputera przez port USB. Dzięki temu operator na bieżąco widzi, jakie drony znajdują się w pobliżu, skąd nadlatują oraz jakie mają parametry lotu.</p>
+                            <p><strong>Zastosowanie:</strong> mobilne zespoły C-UAS, jednostki WOT, ochrona imprez masowych, straż pożarna, służby ratownicze oraz wszędzie tam, gdzie potrzebna jest szybka identyfikacja bezzałogowców w ramach dozwolonych działań i ćwiczeń.</p>
                             <div class="mt-3">
                                 <span class="badge-tech">ESP32-C3</span>
                                 <span class="badge-tech">Wi-Fi 2.4 GHz</span>
@@ -450,7 +491,7 @@
 
                             <p><strong>Interfejs:</strong> USB-C (port szeregowy COM, 921600 bps) — przesyła dane w formacie JSON do programu na Windows. Zasilanie 5 V z USB.</p>
 
-                            <p><strong>Antena:</strong> GP 5/8 dla pasma 2,4 GHz — zysk <strong>6 dBi</strong>, współczynnik fali stojącej <strong>SWR 1.01</strong> (praktycznie idealne dopasowanie). Antena typu ground plane z promiennikiem 5/8 fali zapewnia dookólny charakterystyki w płaszczyźnie poziomej i zwiększony zasięg w porównaniu do standardowego dipola.</p>
+                            <p><strong>Antena:</strong> GP 5/8 dla pasma 2,4 GHz — zysk <strong>6 dBi</strong>, współczynnik fali stojącej <strong>SWR 1.01</strong> (praktycznie idealne dopasowanie). Antena typu ground plane z promiennikiem 5/8 fali zapewnia dookólną charakterystykę w płaszczyźnie poziomej i zwiększony zasięg w porównaniu do standardowego dipola.</p>
 
                             <div class="mt-3">
                                 <span class="badge-tech">Wi-Fi kanał 6</span>
@@ -486,7 +527,7 @@
                                 <li><strong>Szczegóły OpenDroneID</strong> — pełna specyfikacja ASTM F3411 dla wybranego drona: Basic ID, Operator ID, Self-ID, Location/Vector, System/Area, Authentication.</li>
                                 <li><strong>Terminal szeregowy</strong> — podgląd surowych ramek JSON przychodzących z odbiornika (do diagnostyki).</li>
                                 <li><strong>Statystyki</strong> — liczba odebranych pakietów Wi-Fi, BLE, trafień RID, aktywnych i zaginionych celów, obciążenie łącza.</li>
-                                <li><strong>Kolorowanie celów</strong> — drony znanych marek (DJI, Autel, Parrot itd.) na zielono, drony policyjne (KWP, KGP, POL) na czerwono, cele zaginione na pomarańczowo.</li>
+                                <li><strong>Kolorowanie celów</strong> — identyfikatory dopasowane do znanych marek (DJI, Autel, Parrot itd.) na zielono, prefiksy powiązane z oznaczeniami służb (KWP, KGP, POL) na czerwono, cele zaginione na pomarańczowo.</li>
                             </ul>
 
                             <p><strong>Pliki do pobrania:</strong> najnowsza wersja programu oraz firmware odbiornika dostępne są w repozytorium GitHub:</p>
@@ -511,7 +552,7 @@
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                 <div class="sim-thumb-inner">
-                                    <img src="images/o3.jpg" alt="o3.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=o3.jpg';">
+                                    <img src="images/o3.jpg" alt="Program Odbiornik Mx — mapa taktyczna i lista celów" loading="lazy" onerror="this.style.display='none';">
                                 </div>
                             </div>
                             <div class="sim-thumb-card-framed" onclick="openLightbox('images/o4.jpg', 'Program Odbiornik Mx — szczegóły OpenDroneID wybranego drona')">
@@ -520,12 +561,12 @@
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-br" style="width:18px;height:18px;"></div>
                                 <div class="sim-thumb-inner">
-                                    <img src="images/o4.jpg" alt="o4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=o4.jpg';">
+                                    <img src="images/o4.jpg" alt="Program Odbiornik Mx — szczegóły OpenDroneID wybranego drona" loading="lazy" onerror="this.style.display='none';">
                                 </div>
                             </div>
                         </div>
                         <div class="sec-body mt-2">
-                            <p>Powyżej: widok mapy taktycznej z naniesionymi pozycjami dronów (po lewej) oraz panel szczegółów OpenDroneID dla wybranego celu (po prawej). Kliknięcie miniatury otwiera powiększenie.</p>
+                            <p>Powyżej: widok mapy taktycznej z naniesionymi pozycjami dronów (po lewej) oraz panel szczegółów OpenDroneID dla wybranego celu (po prawej). Kliknięcie miniatury otwiera dopasowane powiększenie.</p>
                         </div>
                     </div>
 
@@ -537,7 +578,7 @@
 
     <!-- STOPKA -->
     <footer class="w-full text-center py-6 mt-8 border-t border-zinc-800 text-xs text-zinc-500 font-mono tracking-widest">
-        MaxGyver 2024 CE EU • RemoteID zgodny z: REG 2019/945 | ASTM F3411-22a | ASD-STAN prEN 4709-002 • all rights reserved
+        MaxGyver • RemoteID zgodny z: REG 2019/945 | ASTM F3411-22a | ASD-STAN prEN 4709-002 • all rights reserved
     </footer>
 
     <!-- === LIGHTBOX === -->
@@ -562,8 +603,10 @@
     <script>
         function openLightbox(src, caption) {
             var lb = document.getElementById('lightbox');
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox-img').alt = caption || '';
+            var img = document.getElementById('lightbox-img');
+            img.style.display = 'block';
+            img.src = src;
+            img.alt = caption || '';
             document.getElementById('lightbox-caption').textContent = caption || '';
             lb.classList.add('active');
             document.body.style.overflow = 'hidden';
