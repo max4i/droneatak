@@ -5,25 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO Google -->
-    <title>Police Drone Scanner – przenośny skaner Remote ID z panelem WWW | DroneAtak</title>
-    <meta name="description" content="Przenośny skaner Remote ID z własnym punktem dostępowym Wi-Fi i panelem WWW. Wykrywa drony emitujące OpenDroneID, pokazuje mapę, historię wykryć i pozwala konfigurować alarmy.">
-    <meta name="keywords" content="skaner Remote ID, Police drone scanner, wykrywanie dronów, OpenDroneID, C-UAS, panel WWW, Wi-Fi AP, historia wykryć, mapa dronów">
+    <title>Skaner dronów policyjnych – przenośny skaner Remote ID dla kierowców | DroneAtak</title>
+    <meta name="description" content="Pasywny skaner Remote ID dla kierowców ostrzegający przed dronami policji (drogówki). Niewykrywalny przez służby, sygnalizacja LED i dźwiękowa w trasie, powrót po 30 s oraz panel WWW 192.168.4.1 do konfiguracji.">
+    <meta name="keywords" content="skaner dronów policyjnych, dron drogówka, skaner Remote ID, OpenDroneID, dla kierowców, niewykrywalny odbiornik, panel WWW, historia wykryć, mapa dronów">
     <meta name="robots" content="index, follow">
     <meta name="author" content="DroneAtak">
     <link rel="canonical" href="https://droneatak.pl/scanner.html">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Police Drone Scanner – przenośny skaner Remote ID | DroneAtak">
-    <meta property="og:description" content="Skaner Remote ID z panelem WWW, mapą, historią wykryć i konfiguracją alarmów. Wykrywa drony emitujące OpenDroneID.">
+    <meta property="og:title" content="Skaner dronów policyjnych – skaner Remote ID dla kierowców | DroneAtak">
+    <meta property="og:description" content="Pasywny, niewykrywalny przez służby skaner Remote ID dla kierowców: 3 sygnały i zielona LED dla zwykłych dronów, 5 sygnałów i czerwona LED dla dronów policji, powrót po 30 s.">
     <meta property="og:url" content="https://droneatak.pl/scanner.html">
     <meta property="og:image" content="https://droneatak.pl/images/g2.png">
     <meta property="og:locale" content="pl_PL">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Police Drone Scanner – przenośny skaner Remote ID | DroneAtak">
-    <meta name="twitter:description" content="Skaner Remote ID z panelem WWW, mapą i historią wykryć.">
+    <meta name="twitter:title" content="Skaner dronów policyjnych | DroneAtak">
+    <meta name="twitter:description" content="Pasywny, niewykrywalny przez służby skaner Remote ID dla kierowców z sygnalizacją LED/dźwiękową i panelem WWW 192.168.4.1 do konfiguracji.">
     <meta name="twitter:image" content="https://droneatak.pl/images/g2.png">
 
     <!-- Schema.org JSON-LD -->
@@ -31,8 +31,8 @@
     {
       "@context": "https://schema.org",
       "@type": "Product",
-      "name": "Police Drone Scanner",
-      "description": "Przenośny skaner Remote ID z własnym punktem dostępowym Wi-Fi i panelem WWW do wykrywania dronów emitujących OpenDroneID.",
+      "name": "Skaner dronów policyjnych",
+      "description": "Pasywny, niewykrywalny przez służby skaner Remote ID / OpenDroneID dla kierowców ostrzegający przed dronami policji (drogówki), z sygnalizacją LED i dźwiękową oraz panelem WWW do konfiguracji.",
       "brand": { "@type": "Brand", "name": "DroneAtak" },
       "category": "Electronics > Communications > Radio Receivers",
       "url": "https://droneatak.pl/scanner.html"
@@ -147,6 +147,27 @@
             text-transform: uppercase;
             text-align: center;
             text-shadow: 0 0 5px #ffaa00, 0 0 10px #ffaa00, 0 0 20px #ffaa00, 0 0 40px #ff6600;
+            animation: neonFlicker 2.6s infinite;
+        }
+        @keyframes neonFlicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                color: #ffbb22;
+                opacity: 1;
+                text-shadow: 0 0 5px #ffaa00, 0 0 12px #ffaa00, 0 0 24px #ff8800, 0 0 42px #ff5500;
+            }
+            20%, 24%, 55% {
+                color: #c97a00;
+                opacity: 0.55;
+                text-shadow: 0 0 2px #aa5500, 0 0 5px #773300;
+            }
+            72% {
+                color: #ff9900;
+                opacity: 0.82;
+                text-shadow: 0 0 4px #ffaa00, 0 0 10px #ff6600, 0 0 22px #ff4400;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .neon-title { animation: none; }
         }
         .config-item {
             border: 1px solid rgba(55, 65, 81, 0.5);
@@ -231,6 +252,9 @@
             background-position: center;
             box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.7);
             padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .sim-thumb-inner img {
             width: 100%;
@@ -238,6 +262,39 @@
             display: block;
             border-radius: 2px;
             border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        .pair-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .pair-row .sim-thumb-card-framed {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .pair-row .sim-thumb-inner {
+            width: 100%;
+        }
+        .pair-row .sim-thumb-inner img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            object-position: center;
+        }
+        @media (min-width: 768px) {
+            .pair-row .sim-thumb-card-framed {
+                width: calc(50% - 0.5rem);
+                max-width: 460px;
+            }
+            .pair-row .sim-thumb-inner img {
+                height: 225px;
+            }
         }
         .lightbox-overlay {
             display: none;
@@ -248,23 +305,32 @@
             backdrop-filter: blur(6px);
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 16px;
+            overflow: auto;
         }
         .lightbox-overlay.active { display: flex; }
         .lightbox-frame {
             position: relative;
-            width: 75vw;
-            max-width: 1400px;
-            background: rgba(15, 18, 25, 0.95);
-            padding: 20px;
+            width: auto;
+            max-width: 92vw;
+            max-height: 92vh;
+            background: rgba(15, 18, 25, 0.96);
+            padding: 20px 24px 16px;
             box-shadow: 0 25px 60px rgba(0,0,0,0.95), inset 0 0 20px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
         }
         @media (max-width: 900px) {
-            .lightbox-frame { width: 95vw; padding: 12px; }
+            .lightbox-frame { max-width: 95vw; max-height: 92vh; padding: 14px 16px 12px; }
         }
         .lightbox-img-wrapper {
             position: relative;
-            width: 100%;
+            width: auto;
+            max-width: 100%;
+            max-height: calc(92vh - 115px);
             border-radius: 4px;
             overflow: hidden;
             background-image: url('images/tlo_okna.jpg');
@@ -272,42 +338,50 @@
             background-position: center;
             box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
             padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
         }
         .lightbox-img-wrapper img {
-            width: 100%;
-            height: auto;
             display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: calc(92vh - 135px);
+            object-fit: contain;
             border-radius: 2px;
             border: 1px solid rgba(245, 158, 11, 0.3);
         }
         .lightbox-caption {
+            width: 100%;
             text-align: center;
             color: #fbbf24;
             font-family: ui-monospace, monospace;
             font-size: 0.78rem;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            margin-top: 12px;
-            padding: 8px;
+            margin-top: 10px;
+            padding: 6px 8px 2px;
             border-top: 1px solid rgba(245, 158, 11, 0.25);
         }
         .lightbox-close {
             position: absolute;
-            top: 10px;
-            right: 10px;
+            top: 8px;
+            right: 8px;
             width: 40px;
             height: 40px;
-            background: rgba(20, 24, 32, 0.95);
-            border: 1px solid #f59e0b;
+            background: rgba(20, 24, 32, 0.98);
+            border: 2px solid #f59e0b;
             border-radius: 4px;
             color: #f59e0b;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 900;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 30;
+            z-index: 40;
             transition: all 0.2s ease;
             font-family: monospace;
             line-height: 1;
@@ -360,17 +434,40 @@
 
                     <!-- NAGŁÓWEK NEONOWY -->
                     <div class="w-full pb-4 border-b border-amber-500/20 mb-6">
-                        <h1 class="neon-title sm:text-2xl">Police Drone Scanner</h1>
-                        <p class="text-center text-zinc-400 font-mono text-xs mt-2 tracking-widest">
-                            Przenośny skaner Remote ID z panelem WWW • wykrywanie dronów w zasięgu Wi-Fi.
+                        <h1 class="neon-title sm:text-2xl">Skaner dronów policyjnych</h1>
+                        <p class="text-center text-zinc-300 font-mono text-sm sm:text-base mt-2 tracking-wider">
+                            Pasywny skaner Remote ID dla kierowców • ostrzeganie przed dronami policji (drogówki)
                         </p>
+                    </div>
+
+                    <!-- === PODSTAWOWE DZIAŁANIE WYŁAPYWANIA DRONÓW POLICYJNYCH (NA GÓRZE) === -->
+                    <div class="config-item">
+                        <h2 class="sec-heading">Podstawowe działanie — wyłapywanie dronów policyjnych w trasie</h2>
+                        <div class="sec-body">
+                            <p>Urządzenie zostało stworzone <strong>dla kierowców</strong> (nie dla służb) jako ostrzeżenie przed dronami wykorzystywanymi w polskiej Policji — przede wszystkim przez <strong>drogówkę</strong>. Baza skupia się na dronach kojarzonych z ruchem drogowym i nie zawiera kodów dronów przeznaczonych do poszukiwań ludzi ani akcji antyterrorystycznych.</p>
+                            <p>Skaner wykrywa wszystkie drony nadające sygnał Remote ID / OpenDroneID w zasięgu odbioru i <strong>nie jest wykrywalny przez służby</strong> — układ nasłuchowy działa wyłącznie jak pasywny odbiornik radiowy (nic nie emituje w eter), a w zwykłej jeździe pracuje w pełni samodzielnie. <strong>Połączenie Wi-Fi z panelem WWW służy wyłącznie do konfiguracji</strong> oraz późniejszego sprawdzenia historii lub mapy i nie jest potrzebne podczas prowadzenia auta.</p>
+                            <ul>
+                                <li><strong>Dron z listy znanych dronów policyjnych (drogówka):</strong> zaczyna szybko migać <strong>czerwona dioda LED</strong> (domyślnie <strong>10 Hz</strong>) i słychać <strong>5 dźwięków ostrzegawczych</strong> (domyślny czas impulsu <strong>600 ms</strong>). Oznacza to, że w okolicy znajduje się dron z bazy policyjnej.</li>
+                                <li><strong>Zwykły / inny dron w zasięgu:</strong> szybko miga <strong>zielona dioda LED</strong> (domyślnie <strong>5 Hz</strong>) i rozlegają się <strong>3 dźwięki ostrzegawcze</strong> (domyślny czas impulsu <strong>600 ms</strong>).</li>
+                                <li><strong>Wyjście z zasięgu drona:</strong> po ustaniu sygnału z drona urządzenie po <strong>30 s</strong> automatycznie wraca do stanu początkowego.</li>
+                                <li><strong>Jak to wygląda z perspektywy kierowcy:</strong> podczas jazdy nie musisz odrywać wzroku od drogi ani patrzeć w ekran. Słyszysz sygnał dźwiękowy i widzisz błysk diody — od razu rozróżniasz sygnał zwykłego drona (3 dźwięki, zielona LED) od ostrzeżenia związanego z dronem policyjnym (5 dźwięków, czerwona LED). Gdy odjedziesz poza zasięg i sygnał zniknie, po 30 sekundach skaner wraca do stanu początkowego, a szczegóły możesz sprawdzić później na postoju.</li>
+                            </ul>
+                            <div class="mt-3">
+                                <span class="badge-tech">Niewykrywalny przez służby</span>
+                                <span class="badge-tech">Dla kierowców • nie dla służb</span>
+                                <span class="badge-tech">Drony policji (drogówka)</span>
+                                <span class="badge-tech">Dron policyjny: czerwona LED + 5 dźwięków</span>
+                                <span class="badge-tech">Zwykły dron: zielona LED + 3 dźwięki</span>
+                                <span class="badge-tech">Powrót po 30 s</span>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- === GALERIA: 3 W LINII + 2 W DRUGIEJ (p1.jpg – p5.jpg) === -->
                     <div class="config-item mb-6">
                         <h2 class="sec-heading">Prezentacja sprzętowa</h2>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-2">
-                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/p1.jpg', 'Police Drone Scanner — widok obudowy')">
+                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/p1.jpg', 'Skaner dronów policyjnych — widok obudowy')">
                                 <div class="metal-corner corner-tl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-tr" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
@@ -379,7 +476,7 @@
                                     <img src="images/p1.jpg" alt="p1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=p1.jpg';">
                                 </div>
                             </div>
-                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/p2.jpg', 'Police Drone Scanner — widok z anteną GP 5/8')">
+                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/p2.jpg', 'Skaner dronów policyjnych — widok z anteną GP 5/8')">
                                 <div class="metal-corner corner-tl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-tr" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
@@ -388,7 +485,7 @@
                                     <img src="images/p2.jpg" alt="p2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=p2.jpg';">
                                 </div>
                             </div>
-                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/p3.jpg', 'Police Drone Scanner — panel przedni i sygnalizacja LED')">
+                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/p3.jpg', 'Skaner dronów policyjnych — panel przedni i sygnalizacja LED')">
                                 <div class="metal-corner corner-tl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-tr" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
@@ -398,8 +495,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-2">
-                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/p4.jpg', 'Police Drone Scanner — zasilanie i porty')">
+                        <div class="pair-row">
+                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/p4.jpg', 'Skaner dronów policyjnych — zasilanie i porty')">
                                 <div class="metal-corner corner-tl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-tr" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
@@ -408,7 +505,7 @@
                                     <img src="images/p4.jpg" alt="p4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/f59e0b?text=p4.jpg';">
                                 </div>
                             </div>
-                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/p5.jpg', 'Police Drone Scanner — zestaw przenośny')">
+                            <div class="sim-thumb-card-framed" onclick="openLightbox('images/p5.jpg', 'Skaner dronów policyjnych — zestaw do auta')">
                                 <div class="metal-corner corner-tl" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-tr" style="width:18px;height:18px;"></div>
                                 <div class="metal-corner corner-bl" style="width:18px;height:18px;"></div>
@@ -419,11 +516,11 @@
                             </div>
                         </div>
                         <div class="sec-body mt-2">
-                            <p><strong>Do czego służy:</strong> Police Drone Scanner to niewielkie, przenośne urządzenie, które nasłuchuje eter w poszukiwaniu dronów emitujących sygnał Remote ID (OpenDroneID). Po włączeniu tworzy własną sieć Wi-Fi — wystarczy połączyć się z nią telefonem, tabletem lub laptopem, otworzyć przeglądarkę i wpisać adres <code>192.168.4.1</code>, aby zobaczyć panel sterowania. Nie potrzeba żadnej aplikacji ani internetu.</p>
-                            <p><strong>Dla kogo:</strong> dla kierowców patroli, operatorów bezzałogowców, służb ochrony, straży miejskiej, straży pożarnej i wszystkich, którzy chcą szybko sprawdzić, czy w pobliżu lata jakiś dron. Obsługa jest prosta — włączasz, łączysz się przez Wi-Fi, patrzysz na ekran.</p>
+                            <p><strong>Do czego służy:</strong> to kompaktowy, w 100% pasywny i <strong>niewykrywalny przez służby</strong> odbiornik radiowy stworzony z myślą o kierowcach, który nasłuchuje eter pod kątem sygnałów Remote ID / OpenDroneID — ze szczególnym naciskiem na drony policyjne (drogówka), przy jednoczesnym wykrywaniu wszystkich dronów nadających ten sygnał. Własna sieć Wi-Fi i panel WWW pod adresem <code>192.168.4.1</code> służą wyłącznie do konfiguracji parametrów oraz przeglądania historii i mapy — do zwykłego działania w trasie nie są potrzebne.</p>
+                            <p><strong>Dla kogo:</strong> dla kierowców pokonujących trasy, którzy chcą mieć dyskretne, bezwzrokowe, dźwiękowo-świetlne ostrzeżenie w kabinie bez ekranu rozpraszającego uwagę w nocy.</p>
                             <div class="mt-3">
-                                <span class="badge-tech">Własny AP Wi-Fi</span>
-                                <span class="badge-tech">Panel WWW w przeglądarce</span>
+                                <span class="badge-tech">100% pasywny • niewykrywalny</span>
+                                <span class="badge-tech">WWW tylko do konfiguracji</span>
                                 <span class="badge-tech">OpenDroneID / ASTM F3411</span>
                                 <span class="badge-tech">Mapa + historia wykryć</span>
                                 <span class="badge-tech">Antena GP 5/8</span>
@@ -433,18 +530,19 @@
 
                     <!-- === OPIS DZIAŁANIA === -->
                     <div class="config-item">
-                        <h2 class="sec-heading">Jak to działa — w skrócie</h2>
+                        <h2 class="sec-heading">Szczegóły techniczne odbioru i pełna dyskrecja</h2>
                         <div class="sec-body">
-                            <p>Urządzenie cały czas nasłuchuje dwóch rodzajów sygnałów radiowych: <strong>Wi-Fi</strong> oraz <strong>Bluetooth</strong>. Współczesne drony (zgodnie z przepisami UE i ASTM F3411) są zobowiązane do nadawania tzw. <strong>Remote ID</strong> — czyli cyfrowej wizytówki, w której znajduje się numer seryjny drona, identyfikator operatora, pozycja GPS, wysokość, prędkość i kierunek lotu. Skaner odbiera te pakiety, dekoduje je i pokazuje w czytelnej formie na ekranie.</p>
-                            <p>Wszystko dzieje się w czasie rzeczywistym — nowy dron pojawia się na liście w ciągu kilku sekund od pierwszego odebrania jego sygnału. Urządzenie nie wymaga internetu ani żadnej zewnętrznej infrastruktury. Wystarczy zasilanie (powerbank lub ładowarka USB) i telefon z przeglądarką.</p>
+                            <p>Urządzenie działa pasywnie — wyłącznie odbiera pakiety radiowe, nic nie nadaje w eter i nie zakłóca elektroniki pojazdu, dzięki czemu <strong>nie jest wykrywalne przez służby</strong> (nie emituje sygnałów radarowych ani radiowych zdradzających obecność skanera w aucie). Nasłuchuje sygnałów <strong>Wi-Fi</strong> oraz <strong>Bluetooth</strong> w standardzie <strong>Remote ID / OpenDroneID</strong> (zgodnie z przepisami UE i ASTM F3411), dekodując dane nadawane przez drony, takie jak numer ID drona, identyfikator operatora, pozycja GPS, wysokość, prędkość i kierunek lotu.</p>
+                            <p>Po wyjściu drona z zasięgu i zaniku sygnału skaner po <strong>30 s</strong> wraca do stanu początkowego. Do podstawowej pracy w pojeździe wystarczy zasilanie (np. ładowarka USB do gniazda zapalniczki lub powerbank) — połączenie z telefonem przez Wi-Fi uruchamiasz tylko wtedy, gdy chcesz zmienić ustawienia, dopisać wpis do bazy lub przejrzeć zapisane loty.</p>
                             <p><strong>Co dokładnie odbiera:</strong></p>
                             <ul>
                                 <li><strong>Wi-Fi 2,4 GHz</strong> — ramki Beacon oraz ramki akcji Wi-Fi NAN, w których drony rozgłaszają swoje Remote ID.</li>
                                 <li><strong>Bluetooth 5 LE</strong> — pakiety reklamowe (advertising) zarówno w standardzie BLE 4.2, jak i BLE 5.0 (extended advertising).</li>
                             </ul>
-                            <p><strong>Co pokazuje:</strong> numer ID drona (UAS ID), identyfikator operatora, model/markę, pasmo (Wi-Fi lub BLE), siłę sygnału, wysokość, prędkość, pozycję GPS drona oraz pozycję pilota. Wszystko w jednej tabeli, z możliwością kliknięcia w wiersz i zobaczenia obiektu na mapie.</p>
-                            <p><strong>Antena:</strong> urządzenie korzysta z anteny typu <strong>GP 5/8</strong> dla pasma 2,4 GHz. To antena dookólna z promiennikiem o długości 5/8 fali, zysk <strong>6 dBi</strong>, współczynnik fali stojącej <strong>SWR 1.01</strong> — czyli praktycznie idealne dopasowanie do nadajnika/odbiornika. Dzięki temu zasięg wykrywania jest większy niż w przypadku typowej anteny prętowej, a charakterystyka pozostaje dookólna w płaszczyźnie poziomej — nie trzeba celować w konkretny kierunek.</p>
+                            <p><strong>Co pokazuje w panelu WWW (po połączeniu w celu konfiguracji/podglądu):</strong> numer ID drona (UAS ID), identyfikator operatora, model/markę, pasmo (Wi-Fi lub BLE), siłę sygnału, wysokość, prędkość, pozycję GPS drona oraz pozycję pilota.</p>
+                            <p><strong>Antena:</strong> urządzenie korzysta z anteny typu <strong>GP 5/8</strong> dla pasma 2,4 GHz. To antena dookólna z promiennikiem o długości 5/8 fali, zysk <strong>6 dBi</strong>, współczynnik fali stojącej <strong>SWR 1.01</strong> — zapewnia stabilny odbiór w warunkach drogowych bez konieczności wymiany.</p>
                             <div class="mt-3">
+                                <span class="badge-tech">Niewykrywalny odbiornik pasywny</span>
                                 <span class="badge-tech">Wi-Fi 2,4 GHz</span>
                                 <span class="badge-tech">BLE 4.2 / 5.0</span>
                                 <span class="badge-tech">Antena GP 5/8 • 6 dBi • SWR 1.01</span>
@@ -455,68 +553,61 @@
 
                     <!-- === KONFIGURACJA === -->
                     <div class="config-item">
-                        <h2 class="sec-heading">Konfiguracja — co do czego służy</h2>
+                        <h2 class="sec-heading">Konfiguracja w panelu WWW (192.168.4.1)</h2>
                         <div class="sec-body">
-                            <p>Panel konfiguracji znajduje się w dolnej części strony WWW. Wszystkie ustawienia są zapisywane w pamięci urządzenia — po restarcie pozostają takie same. Poniżej opis najważniejszych opcji.</p>
+                            <p>Połączenie z siecią Wi-Fi urządzenia i wejście do panelu WWW (<code>192.168.4.1</code>) służy <strong>tylko do konfiguracji</strong>, zarządzania bazą oraz przeglądania zapisanej historii i mapy. W codziennej jeździe panel nie jest wymagany. Wszystkie zmiany są zapisywane w pamięci urządzenia i pozostają po restarcie.</p>
 
                             <p><strong>1. Sygnalizacja LED</strong></p>
                             <ul>
-                                <li><strong>Zielona LED [Hz]</strong> — jak szybko ma migać zielona dioda, gdy w pobliżu jest jakikolwiek dron. Wartość w hercach: 1 Hz = jedno mignięcie na sekundę, 5 Hz = pięć mignięć na sekundę. Domyślnie 5.</li>
-                                <li><strong>Czerwona LED [Hz]</strong> — jak szybko ma migać czerwona dioda, gdy wykryty dron zostanie rozpoznany jako „swój" (np. policyjny, z bazy). Domyślnie 10.</li>
-                                <li>Gdy w pobliżu nie ma żadnego drona, zielona dioda co jakiś czas pojedynczo mignie — to znak, że urządzenie żyje i pracuje.</li>
+                                <li><strong>Zielona LED [Hz]</strong> — częstotliwość szybkiego migania zielonej diody przy wykryciu zwykłego drona (domyślnie <strong>5 Hz</strong>).</li>
+                                <li><strong>Czerwona LED [Hz]</strong> — częstotliwość szybkiego migania czerwonej diody przy wykryciu drona z listy policyjnej (domyślnie <strong>10 Hz</strong>).</li>
+                                <li>W stanie czuwania (brak drona w zasięgu oraz po 30 s od wyjścia z zasięgu drona) urządzenie wraca do stanu początkowego, a pojedynczy błysk zielonej diody potwierdza pracę skanera.</li>
                             </ul>
 
                             <p><strong>2. Buzzer (sygnał dźwiękowy)</strong></p>
                             <ul>
-                                <li><strong>Buzzer włączony/wyłączony</strong> — czy urządzenie ma piszczeć przy wykryciu nowego drona. Można wyłączyć, gdy pracujesz w miejscu, gdzie dźwięk przeszkadza.</li>
-                                <li><strong>Piknięcia — zwykły dron</strong> — ile razy ma piknąć przy wykryciu zwykłego drona (0–20). Domyślnie 3.</li>
-                                <li><strong>Piknięcia — dron sprawdzony</strong> — ile razy ma piknąć przy wykryciu drona rozpoznanego jako „swój" (0–20). Domyślnie 5 — żeby zwrócić większą uwagę.</li>
-                                <li><strong>Czas impulsu [ms]</strong> — jak długo trwa jedno piknięcie (100–5000 ms). Domyślnie 600 ms.</li>
+                                <li><strong>Buzzer włączony/wyłączony</strong> — możliwość włączenia lub wyłączenia sygnałów dźwiękowych.</li>
+                                <li><strong>Piknięcia — zwykły dron</strong> — liczba dźwięków ostrzegawczych przy wykryciu zwykłego drona (0–20, domyślnie <strong>3</strong>).</li>
+                                <li><strong>Piknięcia — dron policyjny</strong> — liczba dźwięków ostrzegawczych przy wykryciu drona z listy policyjnej (0–20, domyślnie <strong>5</strong>).</li>
+                                <li><strong>Czas impulsu [ms]</strong> — długość pojedynczego sygnału dźwiękowego (100–5000 ms, domyślnie <strong>600 ms</strong>).</li>
                             </ul>
 
                             <p><strong>3. Moc nadawania Wi-Fi</strong></p>
                             <ul>
-                                <li>Wybór mocy (2, 5, 10, 15 lub 18 dBm) wpływa na zasięg Twojej własnej sieci Wi-Fi, do której łączy się telefon. Większa moc = dalszy zasięg panelu, ale szybsze zużycie baterii. Domyślnie 2 dBm — wystarczy do pracy z telefonem w promieniu kilku metrów.</li>
+                                <li>Wybór mocy (2, 5, 10, 15 lub 18 dBm) dla własnej sieci konfiguracyjnej Wi-Fi. Domyślnie <strong>2 dBm</strong> — minimalna moc wystarczająca do połączenia z telefonem wewnątrz auta podczas konfiguracji.</li>
                             </ul>
 
                             <p><strong>4. Ustawienia sieci Wi-Fi urządzenia</strong></p>
                             <ul>
-                                <li><strong>SSID AP</strong> — nazwa sieci Wi-Fi, którą tworzy skaner. Domyślnie „Police drone scanner". Możesz zmienić na własną, np. „Patrol-01".</li>
-                                <li><strong>Hasło AP</strong> — hasło do tej sieci. Minimum 8 znaków. Domyślnie „12345678" — warto zmienić.</li>
+                                <li><strong>SSID AP</strong> — nazwa sieci Wi-Fi skanera (domyślnie „Police drone scanner”).</li>
+                                <li><strong>Hasło AP</strong> — hasło do sieci Wi-Fi (minimum 8 znaków, domyślnie „12345678”).</li>
                             </ul>
 
                             <p><strong>5. Logowanie do panelu WWW</strong></p>
                             <ul>
-                                <li><strong>Login WWW</strong> — nazwa użytkownika do logowania w panelu (domyślnie <code>admin</code>).</li>
-                                <li><strong>Hasło WWW</strong> — hasło do panelu (minimum 8 znaków, domyślnie <code>policja123</code>). Po zmianie trzeba będzie się zalogować ponownie. Przy pierwszym uruchomieniu panel wyświetla czerwone ostrzeżenie, dopóki nie zmienisz domyślnych danych.</li>
+                                <li><strong>Login WWW</strong> — nazwa użytkownika (domyślnie <code>admin</code>).</li>
+                                <li><strong>Hasło WWW</strong> — hasło do panelu (minimum 8 znaków, domyślnie <code>policja123</code>).</li>
                             </ul>
 
                             <p><strong>6. Historia wykryć</strong></p>
                             <ul>
-                                <li>Urządzenie zapamiętuje do <strong>50 ostatnich dronów</strong>. Wpisy są zapisywane w pamięci trwałej — przetrwają restart i odłączenie zasilania.</li>
-                                <li>Każdy wiersz tabeli pokazuje: czas obserwacji, pasmo (Wi-Fi/BLE), numer ID drona, operatora, model, klasyfikację, wysokość, prędkość i pozycję GPS.</li>
-                                <li>Drony aktualnie widoczne w eterze mają znacznik <strong>AKTYWNY</strong> i są na górze listy. Drony, które zniknęły, pozostają w historii jako wpisy archiwalne (z żółtym tłem).</li>
-                                <li><strong>Eksport TXT</strong> — pobiera całą historię jako plik tekstowy (czytelny w Notatniku).</li>
-                                <li><strong>Eksport KML</strong> — pobiera historię jako plik mapy Google (można otworzyć w Google Earth lub Google Maps).</li>
-                                <li><strong>Usuń zaznaczone</strong> — usuwa wybrane wiersze (zaznacz checkbox po lewej).</li>
-                                <li><strong>Usuń wszystkie</strong> — czyści całą historię.</li>
+                                <li>Urządzenie zapamiętuje do <strong>50 ostatnich dronów</strong> w pamięci trwałej.</li>
+                                <li>Wiersz pokazuje czas obserwacji, pasmo (Wi-Fi/BLE), numer ID drona, operatora, model, klasyfikację, wysokość, prędkość i pozycję GPS.</li>
+                                <li>Dostępne opcje: <strong>Eksport TXT</strong>, <strong>Eksport KML</strong>, <strong>Usuń zaznaczone</strong> oraz <strong>Usuń wszystkie</strong>.</li>
                             </ul>
 
                             <p><strong>7. Mapa</strong></p>
                             <ul>
-                                <li>Po kliknięciu wiersza drona z pozycją GPS, mapa pokazuje jego położenie. Można przełączać się między widokiem mapy (OpenStreetMap) a zdjęciem satelitarnym.</li>
-                                <li>Gdy urządzenie nie ma dostępu do internetu (a zwykle nie ma — bo tworzy własną sieć bez dostępu do sieci zewnętrznej), mapa działa w trybie offline: wyświetla siatkę z zaznaczonym punktem i współrzędnymi geograficznymi. Współrzędne można przepisać do dowolnej innej mapy.</li>
-                                <li>Kliknięcie w wiersz drona automatycznie ustawia mapę na jego pozycji.</li>
+                                <li>Po kliknięciu wiersza z pozycją GPS mapa wskazuje położenie drona (widok mapy lub satelitarny).</li>
+                                <li>Przy braku dostępu do internetu mapa przełącza się w tryb offline (siatka z celownikiem i współrzędnymi geograficznymi).</li>
                             </ul>
 
                             <p><strong>8. Dodawanie drona do bazy</strong></p>
                             <ul>
-                                <li>Zaznacz drona (radio „Wybór"), wpisz jego nazwę / opis i kliknij „Dodaj zaznaczonego do bazy". Od tej pory urządzenie będzie rozpoznawać tego drona jako „swojego" (czerwona dioda, dłuższy sygnał dźwiękowy).</li>
-                                <li>Możesz też ręcznie dodać wpis: wzorzec (numer seryjny lub fragment ID), marka, model, nazwa. Wzorzec to ciąg znaków, po którym urządzenie rozpoznaje drona — np. początek numeru seryjnego.</li>
-                                <li>Wszystkie wpisy można usunąć przyciskiem „Usuń" przy danym wierszu.</li>
+                                <li>Możesz dodać wykryty obiekt jednym zaznaczeniem i kliknięciem („Dodaj zaznaczonego do bazy”) lub wpisać ręcznie wzorzec (np. fragment numeru seryjnego / ID), markę, model i nazwę.</li>
                             </ul>
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div class="pair-row mt-4">
                                 <div class="sim-thumb-card-framed" onclick="openLightbox('images/l1.jpg', 'Panel konfiguracji — ustawienia LED, buzzera i sieci Wi-Fi')">
                                     <div class="metal-corner corner-tl" style="width:18px;height:18px;"></div>
                                     <div class="metal-corner corner-tr" style="width:18px;height:18px;"></div>
@@ -541,15 +632,14 @@
 
                     <!-- === OBSŁUGA KROK PO KROKU === -->
                     <div class="config-item">
-                        <h2 class="sec-heading">Obsługa krok po kroku</h2>
+                        <h2 class="sec-heading">Obsługa w aucie i konfiguracja — krok po kroku</h2>
                         <div class="sec-body">
                             <ul>
-                                <li><strong>Krok 1.</strong> Podłącz zasilanie (powerbank lub ładowarka USB). Urządzenie zacznie migać zieloną diodą — to znak, że pracuje.</li>
-                                <li><strong>Krok 2.</strong> W telefonie lub laptopie wyszukaj sieć Wi-Fi o nazwie „Police drone scanner" (lub własnej, jeśli zmieniłeś). Połącz się hasłem (domyślnie „12345678").</li>
-                                <li><strong>Krok 3.</strong> Otwórz przeglądarkę i wpisz adres <code>192.168.4.1</code>. Pojawi się okno logowania — domyślnie <code>admin</code> / <code>policja123</code>.</li>
-                                <li><strong>Krok 4.</strong> Na stronie zobaczysz listę wykrytych dronów. Kliknij wiersz, aby zobaczyć szczegóły i pozycję na mapie.</li>
-                                <li><strong>Krok 5.</strong> W razie potrzeby zmień ustawienia w sekcji „Konfiguracja" (LED, buzzer, hasła, nazwa sieci).</li>
-                                <li><strong>Krok 6.</strong> Po zakończeniu pracy wyłącz zasilanie. Historia wykryć zostanie zapisana.</li>
+                                <li><strong>Krok 1.</strong> Podłącz zasilanie 5V (np. zasilacz w gnieździe zapalniczki). Skaner działa w trybie pasywnym, nie jest wykrywalny przez służby i do zwykłej jazdy nie potrzebuje telefonu ani panelu WWW.</li>
+                                <li><strong>Krok 2.</strong> W trasie obserwuj sygnalizację: zwykły dron to szybkie miganie zielonej LED (5 Hz) i 3 dźwięki; dron z listy policyjnej (drogówka) to szybkie miganie czerwonej LED (10 Hz) i 5 dźwięków.</li>
+                                <li><strong>Krok 3.</strong> Gdy wyjdziesz z zasięgu drona, po 30 s urządzenie wraca do stanu początkowego.</li>
+                                <li><strong>Krok 4.</strong> Jeśli chcesz coś skonfigurować lub sprawdzić historię na postoju, połącz się z siecią Wi-Fi „Police drone scanner” (hasło domyślne „12345678”) i otwórz w przeglądarce adres <code>192.168.4.1</code> (domyślnie <code>admin</code> / <code>policja123</code>).</li>
+                                <li><strong>Krok 5.</strong> Po zakończeniu konfiguracji rozłącz się z Wi-Fi — skaner nadal działa samodzielnie w oparciu o zapisane ustawienia.</li>
                             </ul>
                         </div>
                     </div>
